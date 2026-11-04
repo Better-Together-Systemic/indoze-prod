@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom'
 import { cadastrar, forcaDaSenha, validarEmail, validarWhatsapp } from '../lib/auth'
 import { detectarGenero } from '../lib/linguagem'
 import { LogoIndoze } from '../components/LogoIndoze'
-import IconeGoogle from '../components/IconeGoogle'
 
 const CORES_FORCA = ['#e8dcc0', '#d64545', '#e08a2e', '#c8952a', '#2e7d32']
 
@@ -54,10 +53,9 @@ export default function Cadastro() {
       <div className="tela-auth">
         <div className="modal">
           <div style={{ fontSize: 52, textAlign: 'center' }}>🥚</div>
-          <h2>Seu ninho está quase pronto</h2>
+          <h2>Está quase pronto</h2>
           <p>
-            Mandamos um e-mail para <strong>{email}</strong>. Abra e confirme — é como
-            colocar a última palhinha no ninho. Depois disso, você entra.
+            Mandamos um e-mail para <strong>{email}</strong>. Abra e confirme.
           </p>
           <Link className="btn btn-ouro" style={{ width: '100%', textAlign: 'center', marginTop: 20 }} to="/entrar">
             Já confirmei, quero entrar
@@ -75,14 +73,6 @@ export default function Cadastro() {
         </div>
         <h2>Faça seu ninho</h2>
 
-        <button type="button" className="btn-google" disabled title="Em breve">
-          <IconeGoogle />
-          Continuar com Google
-        </button>
-        <p className="aviso-msg" style={{ textAlign: 'center', marginTop: -8 }}>Em breve</p>
-
-        <div className="divisor-ou"><span>ou crie com e-mail</span></div>
-
         <div className="campo">
           <label htmlFor="cad-nome">Seu nome completo</label>
           <input
@@ -93,7 +83,7 @@ export default function Cadastro() {
         </div>
 
         <div className="campo">
-          <label>Como você quer que o ninho fale com você?</label>
+          <label>Como você prefere ser identificado(a)?</label>
           <div className="opcoes-genero">
             {[
               { g: 'f', titulo: 'No feminino', sub: 'incluída, acolhida' },

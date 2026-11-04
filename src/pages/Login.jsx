@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { entrar, pedirNovaSenha } from '../lib/auth'
 import { LogoIndoze } from '../components/LogoIndoze'
-import IconeGoogle from '../components/IconeGoogle'
 
 export default function Login() {
   const navegar = useNavigate()
@@ -45,14 +44,6 @@ export default function Login() {
           <LogoIndoze variante="topo" />
         </div>
         <h2>Entrar no ninho</h2>
-
-        <button type="button" className="btn-google" disabled title="Em breve">
-          <IconeGoogle />
-          Continuar com Google
-        </button>
-        <p className="aviso-msg" style={{ textAlign: 'center', marginTop: -8 }}>Em breve</p>
-
-        <div className="divisor-ou"><span>ou entre com e-mail</span></div>
 
         <div className="campo">
           <label htmlFor="login-email">E-mail</label>

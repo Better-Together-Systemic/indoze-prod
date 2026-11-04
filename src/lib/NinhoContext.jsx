@@ -78,7 +78,13 @@ export function NinhoProvider({ children }) {
     carregando,
     logado: Boolean(sessao),
     genero: perfil?.genero ?? 'n',
-    nome: perfil?.nome ?? '',
+    // Se o perfil não veio do banco, usa o nome que a pessoa digitou no cadastro
+    // (fica guardado no próprio login, em user_metadata).
+    nome:
+      perfil?.nome?.trim() ||
+      sessao?.user?.user_metadata?.nome?.trim() ||
+      sessao?.user?.user_metadata?.full_name?.trim() ||
+      '',
     guardarReflexao,
     recarregar,
     setPerfil,
