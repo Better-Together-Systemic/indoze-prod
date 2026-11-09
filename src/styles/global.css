@@ -606,3 +606,82 @@ textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff
 /* acessibilidade */
 :focus-visible{outline:2px solid var(--foco);outline-offset:2px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ====== COMO O INDOZE NASCEU ====== */
+.origem{max-width:760px;margin:0 auto;color:var(--tinta)}
+.origem-topo{text-align:center;padding:8px 0 36px;border-bottom:1px solid var(--linha);margin-bottom:40px}
+.origem-selo{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dourado);background:rgba(184,134,58,.1);padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.origem-titulo{font-size:clamp(30px,5vw,44px);line-height:1.12;margin-bottom:14px}
+.origem-sub{font-size:var(--txt-medio);color:var(--tinta-suave);line-height:1.5;max-width:600px;margin:0 auto 26px}
+.origem-trilha{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.origem-trilha button{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--linha-forte);
+  background:var(--papel);font-size:15px;font-weight:600;color:var(--tinta);
+  transition:border-color .15s,background .15s,color .15s;
+}
+.origem-trilha button:hover{border-color:var(--dourado);color:var(--dourado)}
+
+.origem-capitulo{display:grid;grid-template-columns:56px 1fr;gap:22px;position:relative;padding-bottom:44px;scroll-margin-top:84px}
+.origem-capitulo::before{
+  content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;
+  background:linear-gradient(var(--dourado-claro),transparent);opacity:.5;
+}
+.origem-marcador{position:relative}
+.origem-numero{
+  display:flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(155deg,var(--dourado-claro),var(--dourado));
+  color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;
+  box-shadow:0 8px 20px rgba(184,134,58,.28);
+}
+.origem-corpo h3{font-size:clamp(23px,3.4vw,28px);line-height:1.25;margin:10px 0 18px}
+.origem-etapa{color:var(--dourado);font-weight:700}
+.origem-corpo p{font-size:var(--txt-base);line-height:1.75;color:#3a3a3f;margin-bottom:16px}
+.origem-fala{
+  font-style:italic;color:var(--tinta)!important;
+  padding:14px 18px;background:var(--areia);border-radius:var(--raio-m);
+}
+.origem-citacao{
+  margin:24px 0;padding:22px 26px;border-left:4px solid var(--dourado);
+  background:linear-gradient(90deg,rgba(184,134,58,.10),rgba(184,134,58,.02));
+  border-radius:0 var(--raio-m) var(--raio-m) 0;
+  font-size:clamp(21px,3vw,25px);font-weight:700;line-height:1.4;color:var(--tinta);letter-spacing:-.01em;
+}
+.origem-fim{font-weight:700;color:var(--tinta)!important}
+.origem-def{display:grid;gap:12px;margin:8px 0 8px}
+.origem-def > div{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+  padding:18px 20px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio-m);
+}
+.origem-def dt{font-size:24px;font-weight:800;color:var(--dourado);letter-spacing:.02em}
+.origem-def dd{font-size:var(--txt-base);line-height:1.6;color:#3a3a3f}
+
+.origem-fechamento{
+  text-align:center;margin-top:8px;padding:36px 28px;border-radius:var(--raio-xl);
+  background:var(--marinho);color:var(--areia);
+}
+.origem-fechamento p{font-size:var(--txt-medio);line-height:1.6;margin-bottom:12px;color:rgba(245,245,247,.88)}
+.origem-fechamento p:last-child{margin-bottom:0;color:var(--dourado-claro);font-weight:700}
+.origem-ovo{display:block;font-size:44px;margin-bottom:14px}
+
+/* versão em janela (tela de login) */
+.modal.modal-origem{max-width:820px;padding:36px 40px 40px}
+.modal.modal-origem .origem-corpo p{color:#3a3a3f}
+.modal.modal-origem .origem-fechamento p{color:rgba(245,245,247,.88)}
+.modal.modal-origem .origem-fechamento p:last-child{color:var(--dourado-claro)}
+.link-origem{margin-top:4px}
+
+@media(max-width:600px){
+  .origem-capitulo{grid-template-columns:40px 1fr;gap:14px}
+  .origem-capitulo::before{left:19px;top:40px}
+  .origem-numero{width:40px;height:40px;font-size:15px}
+  .origem-corpo h3{margin-top:4px}
+  .origem-citacao{padding:18px 18px}
+  .origem-def > div{grid-template-columns:1fr;gap:4px}
+  .modal.modal-origem{padding:28px 20px 24px}
+  .item-aba-movel{min-width:0;padding:4px 2px;font-size:10.5px}
+}

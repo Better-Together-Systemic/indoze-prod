@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { entrar, pedirNovaSenha } from '../lib/auth'
 import { LogoIndoze } from '../components/LogoIndoze'
+import ModalOrigem from '../components/ModalOrigem'
 
 export default function Login() {
   const navegar = useNavigate()
+  const [origemAberta, setOrigemAberta] = useState(false)
+  const fecharOrigem = useCallback(() => setOrigemAberta(false), [])
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
@@ -69,8 +72,12 @@ export default function Login() {
         <div style={{ textAlign: 'center', marginTop: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <button type="button" className="link-texto" onClick={esqueci}>Esqueci minha senha</button>
           <Link className="link-texto" to="/criar-ninho">Ainda não tenho conta</Link>
+          <button type="button" className="link-texto link-origem" onClick={() => setOrigemAberta(true)}>
+            🥚 Como o INDOZE nasceu
+          </button>
         </div>
       </form>
+      {origemAberta && <ModalOrigem aoFechar={fecharOrigem} />}
     </div>
   )
 }

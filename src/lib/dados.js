@@ -21,8 +21,19 @@ export async function buscarPerfil() {
     .eq('id', user.id)
     .maybeSingle()
 
-  if (error) throw error
-  return data
+  if (!error) return data
+
+  // Se alguma coluna pedida ainda não existe no banco (ex.: migração não rodada),
+  // não deixa a pessoa sem nome: busca o que houver na linha dela.
+  console.error('Perfil: busca completa falhou, tentando de novo com todas as colunas:', error)
+  const { data: dataSimples, error: erroSimples } = await supabase
+    .from('perfis')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle()
+
+  if (erroSimples) throw erroSimples
+  return dataSimples
 }
 
 export async function atualizarPerfil({ nome, instagram, genero }) {

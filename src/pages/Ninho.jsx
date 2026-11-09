@@ -8,6 +8,7 @@ import DozeDias from '../components/DozeDias'
 import ChatIndez from '../components/ChatIndez'
 import MeuNinho from '../components/MeuNinho'
 import Historias from '../components/Historias'
+import HistoriaOrigem from '../components/HistoriaOrigem'
 
 const ICONE = {
   sala: (
@@ -22,6 +23,9 @@ const ICONE = {
   'meu-ninho': (
     <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="10.5" rx="5.5" ry="7" stroke="currentColor" strokeWidth="1.8"/><path d="M4 18.5c2.5 1.7 13.5 1.7 16 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
   ),
+  origem: (
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c-3.6 0-6 4.3-6 8.5a6 6 0 0 0 12 0c0-4.2-2.4-8.5-6-8.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M9.5 13.5 11 15l3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  ),
   historias: (
     <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v14l-6-2.5-6 2.5V7a2.5 2.5 0 0 1 2.5-2.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M9 9h4M9 12.3h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
   ),
@@ -33,6 +37,7 @@ const ABAS = [
   { id: 'indez', rotulo: 'O Indez' },
   { id: 'meu-ninho', rotulo: 'Meu Ninho' },
   { id: 'historias', rotulo: 'Histórias' },
+  { id: 'origem', rotulo: 'Como nasceu', rotuloLongo: 'Como o INDOZE nasceu' },
 ]
 
 export default function Ninho() {
@@ -77,7 +82,7 @@ export default function Ninho() {
               onClick={() => irPara(a.id)}
             >
               {ICONE[a.id]}
-              {a.rotulo}
+              {a.rotuloLongo ?? a.rotulo}
             </button>
           ))}
         </nav>
@@ -116,6 +121,11 @@ export default function Ninho() {
         {aba === 'indez' && <ChatIndez diaDaConversa={diaDaConversa} setDiaDaConversa={setDiaDaConversa} />}
         {aba === 'meu-ninho' && <MeuNinho />}
         {aba === 'historias' && <Historias />}
+        {aba === 'origem' && (
+          <div className="painel ativa container">
+            <HistoriaOrigem />
+          </div>
+        )}
       </main>
 
       <nav className="abas-movel">
