@@ -86,6 +86,7 @@ export default function Ninho() {
             </button>
           ))}
         </nav>
+        
 
         <div className="rodape-lateral">
           <button className="perfil-btn" onClick={() => setMenuAberto((v) => !v)}>
