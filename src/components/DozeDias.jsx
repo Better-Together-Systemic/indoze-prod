@@ -233,7 +233,7 @@ function DetalheDoDia({ n, aoVoltar, aoConversar }) {
             </button>
           )}
           <button className="btn btn-linha" onClick={() => aoConversar(n)}>
-            Conversar com o Indez sobre este dia
+            Conversar com o Espelho da Mente sobre este dia
           </button>
         </div>
       </div>

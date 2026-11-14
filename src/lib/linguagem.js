@@ -62,12 +62,12 @@ export function textoAcolhida(genero) {
   }
 }
 
-/** Saudação do Indez, já no tratamento certo. */
+/** Saudação do Espelho da Mente, já no tratamento certo. */
 export function saudacaoIndez(nome, genero) {
   const primeiro = (nome ?? '').split(' ')[0]
   const incl = g(genero, 'incluído', 'incluída', 'parte do ninho')
   const seg = g(genero, 'seguro', 'segura', 'em segurança')
-  return `Oi, ${primeiro}. Que bom que você chegou no ninho. 🥚 Aqui você existe, está ${incl} e pode se sentir ${seg}. Me conta: o que está passando dentro de você hoje?`
+  return `Oi, ${primeiro}. Eu sou o Espelho da Mente. Que bom que você chegou no ninho. 🥚 Aqui você existe, está ${incl} e pode se sentir ${seg}. Me conta: o que está passando dentro de você hoje?`
 }
 
 /** Instrução de tratamento que vai junto no pedido ao Indez. */

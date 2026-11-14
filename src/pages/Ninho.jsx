@@ -34,7 +34,7 @@ const ICONE = {
 const ABAS = [
   { id: 'sala', rotulo: 'A Sala' },
   { id: 'dias', rotulo: 'Os 12 Dias' },
-  { id: 'indez', rotulo: 'O Indez' },
+  { id: 'indez', rotulo: 'O Espelho', rotuloLongo: 'O Espelho da Mente' },
   { id: 'meu-ninho', rotulo: 'Meu Ninho' },
   { id: 'historias', rotulo: 'Histórias' },
   { id: 'origem', rotulo: 'Como nasceu', rotuloLongo: 'Como o INDOZE nasceu' },

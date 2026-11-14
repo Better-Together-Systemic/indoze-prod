@@ -13,12 +13,12 @@ const PROXY_URL = import.meta.env.VITE_INDEZ_PROXY_URL
  */
 export async function perguntarAoIndez({ historico, nome, genero }) {
   if (!PROXY_URL) {
-    throw new Error('O ninho ainda não sabe onde encontrar o Indez (falta VITE_INDEZ_PROXY_URL).')
+    throw new Error('O ninho ainda não sabe onde encontrar o Espelho da Mente (falta VITE_INDEZ_PROXY_URL).')
   }
 
   // O crachá da pessoa logada: o proxy usa isto para saber que o pedido é legítimo.
   const { data: { session } } = await supabase.auth.getSession()
-  if (!session) throw new Error('Entre no ninho para conversar com o Indez.')
+  if (!session) throw new Error('Entre no ninho para conversar com o Espelho da Mente.')
 
   const resposta = await fetch(PROXY_URL, {
     method: 'POST',
@@ -29,7 +29,7 @@ export async function perguntarAoIndez({ historico, nome, genero }) {
     },
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
-      max_tokens: 1000,
+      max_tokens: 2000,
       system: SYS_INDEZ + instrucaoGenero(nome, genero),
       messages: historico.map((m) => ({ role: m.role, content: m.content })),
     }),
@@ -37,12 +37,12 @@ export async function perguntarAoIndez({ historico, nome, genero }) {
 
   if (!resposta.ok) {
     if (resposta.status === 401 || resposta.status === 403) {
-      throw new Error('O Indez não reconheceu seu crachá. Tente sair e entrar de novo.')
+      throw new Error('O Espelho da Mente não reconheceu seu crachá. Tente sair e entrar de novo.')
     }
     if (resposta.status === 429) {
-      throw new Error('O Indez está com muitas conversas ao mesmo tempo. Respire e tente de novo em instantes.')
+      throw new Error('O Espelho da Mente está com muitas conversas ao mesmo tempo. Respire e tente de novo em instantes.')
     }
-    throw new Error('O Indez está sem sinal agora. Tente de novo daqui a pouco.')
+    throw new Error('O Espelho da Mente está sem sinal agora. Tente de novo daqui a pouco.')
   }
 
   const dados = await resposta.json()
@@ -52,6 +52,6 @@ export async function perguntarAoIndez({ historico, nome, genero }) {
     .join('\n')
     .trim()
 
-  if (!texto) throw new Error('O Indez ficou em silêncio. Tente perguntar de novo.')
+  if (!texto) throw new Error('O Espelho da Mente ficou em silêncio. Tente perguntar de novo.')
   return texto
 }

@@ -15,13 +15,13 @@ export default function Sala() {
       <div className="grade-cards">
         <div className="card">
           <div className="icone">🥚</div>
-          <h3>O Ninho e o Indez</h3>
-          <p>O ninho é esta plataforma: um lugar seguro. O Indez é o ovinho que mostra o caminho — aqui, ele é a inteligência que conversa com você e te ajuda a chocar suas próprias descobertas.</p>
+          <h3>O Ninho, o Indez e o Espelho</h3>
+          <p>O ninho é esta plataforma: um lugar seguro. O Indez é o ovinho que mostra o caminho — aqui, ele é cada pequena ação concreta que você leva para o seu dia. E o Espelho da Mente é a inteligência que conversa com você e te ajuda a chocar suas próprias descobertas.</p>
         </div>
         <div className="card">
           <div className="icone">❓</div>
           <h3>As 4 Perguntas</h3>
-          <p>Como uma lanterninha que ilumina o escuro, o Indez faz quatro perguntas simples que ajudam a desatar os nós dos pensamentos que doem.</p>
+          <p>Como uma lanterninha que ilumina o escuro, o Espelho da Mente faz quatro perguntas simples que ajudam a desatar os nós dos pensamentos que doem.</p>
         </div>
         <div className="card">
           <div className="icone">🌱</div>

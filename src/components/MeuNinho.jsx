@@ -36,7 +36,7 @@ export default function MeuNinho() {
           <div className="emoji">🪺</div>
           <p>
             Seu ninho ainda está vazio. Conforme você atravessa os dias, planta seus indezes
-            e conversa com o Indez, tudo aparece aqui.
+            e conversa com o Espelho da Mente, tudo aparece aqui.
           </p>
         </div>
       )}
@@ -60,7 +60,7 @@ export default function MeuNinho() {
 
       {conversas.length > 0 && (
         <>
-          <h3 className="sub-ninho">Suas conversas com o Indez</h3>
+          <h3 className="sub-ninho">Suas conversas com o Espelho da Mente</h3>
           <div className="indez-lista">
             {conversas.map((c) => {
               const d = DIAS.find((x) => x.n === c.dia)

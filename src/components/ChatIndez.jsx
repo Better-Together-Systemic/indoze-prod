@@ -13,6 +13,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
   const [erro, setErro] = useState('')
   const [guardando, setGuardando] = useState(false)
   const fimDaLista = useRef(null)
+  const campo = useRef(null)
 
   // Abre a conversa: retoma a do dia, se já existir; senão, saúda.
   useEffect(() => {
@@ -43,6 +44,14 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
   }, [diaDaConversa, reflexoes])
 
   useEffect(() => { fimDaLista.current?.scrollIntoView({ behavior: 'smooth' }) }, [historico, pensando])
+
+  // A caixa de texto cresce conforme a pessoa escreve (até um limite; depois rola).
+  useEffect(() => {
+    const el = campo.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = Math.min(el.scrollHeight, 180) + 'px'
+  }, [entrada])
 
   async function enviar() {
     const texto = entrada.trim()
@@ -82,18 +91,18 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
 
   return (
     <div className="painel ativa container">
-      <h2 className="titulo-painel">O Indez</h2>
+      <h2 className="titulo-painel">O Espelho da Mente</h2>
       <p className="intro">
-        O Indez é o guia que mora no ninho. Ele não te dá respostas prontas —
-        ele escuta e faz perguntas que ajudam você a encontrar o que já está dentro de você.
+        O Espelho da Mente é a mentora sistêmica que mora no ninho. Não te dá respostas prontas:
+        escuta, acolhe e faz perguntas que ajudam você a encontrar o que já está dentro de você.
       </p>
 
       <div className="chat">
         <div className="chat-topo">
           <div className="chat-ovo" aria-hidden="true" />
           <div>
-            <strong>Indez</strong>
-            <small>seu guia residente · escuta e acolhe</small>
+            <strong>Espelho da Mente</strong>
+            <small>sua mentora sistêmica · escuta e acolhe</small>
           </div>
         </div>
 
@@ -103,7 +112,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
               {m.content}
             </div>
           ))}
-          {pensando && <div className="msg indez pensando">O Indez está pensando…</div>}
+          {pensando && <div className="msg indez pensando">Aguarde…</div>}
           {erro && <div className="erro-msg" role="alert">{erro}</div>}
           <div ref={fimDaLista} />
         </div>
@@ -118,11 +127,18 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
         )}
 
         <div className="chat-entrada">
-          <input
-            type="text"
+          {/* Enter pula linha. Para enviar: botão ↑ (ou Ctrl/Cmd + Enter). */}
+          <textarea
+            ref={campo}
+            rows={1}
             value={entrada}
             onChange={(e) => setEntrada(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && enviar()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault()
+                enviar()
+              }
+            }}
             placeholder="Escreva o que está sentindo…"
             disabled={pensando}
           />
