@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNinho } from '../lib/NinhoContext'
 import { perguntarAoIndez } from '../lib/indez'
-import { saudacaoIndez } from '../lib/linguagem'
+import { saudacaoIndez, diaAtualDaJornada } from '../lib/linguagem'
 import { guardarConversa, buscarConversaDoDia } from '../lib/dados'
 import { DIAS } from '../data/conteudo'
 
@@ -62,7 +62,10 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     setEntrada('')
     setPensando(true)
     try {
-      const resposta = await perguntarAoIndez({ historico: novo, nome, genero })
+      // O Espelho sempre sabe em que dia a pessoa está: o dia escolhido no card
+      // ou, se ela abriu o chat direto, o dia em que está na travessia.
+      const dia = diaDaConversa ?? diaAtualDaJornada(reflexoes)
+      const resposta = await perguntarAoIndez({ historico: novo, nome, genero, dia })
       setHistorico([...novo, { role: 'assistant', content: resposta }])
     } catch (e) {
       setErro(e.message)

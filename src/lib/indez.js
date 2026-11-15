@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import { SYS_INDEZ } from '../data/conteudo'
+import { montarPromptIndez } from '../data/conteudo'
 import { instrucaoGenero } from './linguagem'
 
 const PROXY_URL = import.meta.env.VITE_INDEZ_PROXY_URL
@@ -11,7 +11,7 @@ const PROXY_URL = import.meta.env.VITE_INDEZ_PROXY_URL
  * (Edge Function no Supabase), que guarda a chave no servidor.
  * O navegador só mostra o crachá de quem está logado.
  */
-export async function perguntarAoIndez({ historico, nome, genero }) {
+export async function perguntarAoIndez({ historico, nome, genero, dia }) {
   if (!PROXY_URL) {
     throw new Error('O ninho ainda não sabe onde encontrar o Espelho da Mente (falta VITE_INDEZ_PROXY_URL).')
   }
@@ -30,7 +30,7 @@ export async function perguntarAoIndez({ historico, nome, genero }) {
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
       max_tokens: 2000,
-      system: SYS_INDEZ + instrucaoGenero(nome, genero),
+      system: montarPromptIndez(dia) + instrucaoGenero(nome, genero),
       messages: historico.map((m) => ({ role: m.role, content: m.content })),
     }),
   })

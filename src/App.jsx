@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import NovaSenha from './pages/NovaSenha'
 import Ninho from './pages/Ninho'
 import CompletarPerfil from './pages/CompletarPerfil'
+// eslint-disable-next-line no-unused-vars -- volta a ser usado quando o pagamento for reativado
 import Pagamento from './pages/Pagamento'
 import PagamentoRetorno from './pages/PagamentoRetorno'
 
@@ -15,7 +16,8 @@ function Protegida({ children }) {
   if (carregando) return <TelaCarregando />
   if (!logado) return <Navigate to="/" replace />
   if (perfil && !perfil.whatsapp) return <CompletarPerfil />
-  if (perfil && !perfil.pago) return <Pagamento />
+  // PAGAMENTO DESATIVADO TEMPORARIAMENTE para os testes. Para reativar, descomente a linha abaixo.
+  // if (perfil && !perfil.pago) return <Pagamento />
   return children
 }
 

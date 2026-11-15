@@ -26,7 +26,7 @@ export default function Sala() {
         <div className="card">
           <div className="icone">🌱</div>
           <h3>O Dedo Verde</h3>
-          <p>Igual ao menino Tistu, que fazia flores nascerem onde tocava, você vai descobrir o dom escondido dentro das suas próprias dores.</p>
+          <p>Igual ao menino Tistu, que fazia flores nascerem onde tocava, você vai descobrir que a presença gentil e firme faz florescer onde antes só havia aridez.</p>
         </div>
         <div className="card">
           <div className="icone">📖</div>

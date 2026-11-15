@@ -200,7 +200,7 @@ function DetalheDoDia({ n, aoVoltar, aoConversar }) {
         </div>
 
         <div className="bloco indez">
-          <div className="rotulo">Plante seu indez</div>
+          <div className="rotulo">O seu Indez de hoje</div>
           <p>{d.indez}</p>
         </div>
 
