@@ -34,7 +34,11 @@ export default function DozeDias({ aoConversar }) {
     <div className="painel ativa container">
       <h2 className="titulo-painel">Os 12 Dias</h2>
       <p className="intro">
-        Doze dias de incubação. Um ovo choca de cada vez — no seu tempo, sem pressa.
+        Os 12 dias para organizar seus pensamentos, compreender a mente e fazer diferente.
+      </p>
+      <p className="intro">
+        Doze etapas estruturadas de alinhamento mental e sistêmico. Cada dia um foco claro, uma
+        investigação consciente e um passo prático na realidade.
       </p>
 
       <BarraDoLivro feitos={feitos} />
@@ -69,9 +73,15 @@ export default function DozeDias({ aoConversar }) {
                     <div className="num">Dia {d.n}</div>
                     <div className="emoji">{d.emoji}</div>
                     <h4>{d.titulo}</h4>
-                    {est === 'feito' && <span className="estado-dia">guardado no ninho</span>}
-                    {est === 'aberto' && <span className="estado-dia agora">é a sua vez</span>}
-                    {est === 'trancado' && <span className="estado-dia">chocando…</span>}
+                    {est === 'feito' && <span className="estado-dia">Concluído e registrado</span>}
+                    {est === 'aberto' && <span className="estado-dia agora">Disponível para você hoje</span>}
+                    {est === 'trancado' && (
+                      <span className="estado-dia">
+                        {estadoDoDia(d.n - 1, reflexoes) === 'aberto'
+                          ? `Desbloqueia após a conclusão do Dia ${d.n - 1}`
+                          : 'Bloqueado'}
+                      </span>
+                    )}
                   </div>
                 )
               })}
@@ -141,8 +151,11 @@ function BarraDoLivro({ feitos }) {
   return (
     <div className="barra-livro">
       <div>
-        <strong>O que você quer está sendo chocado…</strong>
-        <span>{feitos} de 12 dias com reflexão. Quando completar os doze, sua história nasce aqui.</span>
+        <strong>Seu Progresso na Metodologia</strong>
+        <span>
+          <em>{feitos} de 12 dias concluídos</em> Ao completar os doze dias, suas reflexões serão organizadas
+          em um documento autoral exclusivo com a sua história.
+        </span>
       </div>
       <div className="progresso-livro">
         <span style={{ width: `${(feitos / 12) * 100}%` }} />
