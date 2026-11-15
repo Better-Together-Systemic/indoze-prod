@@ -23,7 +23,7 @@ export default function MeuNinho() {
 
   return (
     <div className="painel ativa container">
-      <h2 className="titulo-painel">Meu Ninho</h2>
+      <h2 className="titulo-painel">Registros</h2>
       <p className="intro">
         Aqui fica o seu histórico: as reflexões registradas em cada dia e as conversas
         com o Espelho da Mente.

@@ -82,7 +82,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
       await guardarConversa(diaDaConversa, historico)
       setDiaDaConversa(null)
       setHistorico([{ role: 'assistant', content: saudacaoIndez(nome, genero) }])
-      alert('Conversa registrada no seu histórico. Você pode reler quando quiser em "Meu Ninho".')
+      alert('Conversa registrada no seu histórico. Você pode reler quando quiser em "Registros".')
     } catch (e) {
       setErro('Não consegui guardar a conversa: ' + e.message)
     } finally {
