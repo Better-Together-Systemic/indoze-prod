@@ -201,6 +201,73 @@ export async function guardarConversa(dia, mensagens) {
   return data
 }
 
+/* -------------------------------- HISTÓRIAS -------------------------------- */
+
+const CAMPOS_HISTORIA = 'id, usuario_id, autor, titulo, antes, movimento, indez_no_mundo, frase_destaque, criado_em'
+
+/** As histórias geradas no encerramento do Dia 12 (de todas as pessoas), da mais nova para a mais antiga. */
+export async function buscarHistorias() {
+  const { data: { user } } = await supabase.auth.getUser()
+
+  const { data, error } = await supabase
+    .from('historias')
+    .select(CAMPOS_HISTORIA)
+    .order('criado_em', { ascending: false })
+    .limit(200)
+
+  if (error) throw error
+  return (data ?? []).map(({ usuario_id, ...resto }) => ({ ...resto, minha: usuario_id === user?.id }))
+}
+
+/** A história da pessoa logada (ou null). */
+export async function buscarMinhaHistoria() {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return null
+
+  const { data, error } = await supabase
+    .from('historias')
+    .select(CAMPOS_HISTORIA)
+    .eq('usuario_id', user.id)
+    .maybeSingle()
+
+  if (error) throw error
+  if (!data) return null
+  const { usuario_id: _, ...historia } = data
+  return { ...historia, minha: true }
+}
+
+/** Publica a história gerada pelo Escrivão (uma por pessoa; só depois dos 12 dias). */
+export async function publicarHistoria({ autor, historia, respostas }) {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
+
+  const { error } = await supabase.from('historias').insert({
+    usuario_id: user.id,
+    autor,
+    titulo: historia.titulo,
+    antes: historia.antes,
+    movimento: historia.movimento,
+    indez_no_mundo: historia.indez_no_mundo,
+    frase_destaque: historia.frase_destaque,
+    respostas,
+  })
+
+  if (error) {
+    if (error.code === '23505') throw new Error('Você já registrou a sua história.')
+    if (error.code === 'P0001') throw new Error('A história só pode ser registrada depois de concluir os 12 dias.')
+    throw error
+  }
+}
+
+/** Remove a história da pessoa logada (para ela poder registrar de novo). */
+export async function removerMinhaHistoria() {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
+
+  const { error } = await supabase.from('historias').delete().eq('usuario_id', user.id)
+  if (error) throw error
+}
+
 /* -------------------------------- PROGRESSO -------------------------------- */
 
 export async function buscarProgresso() {

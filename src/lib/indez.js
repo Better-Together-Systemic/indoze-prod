@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import { montarSistemaIndez, ESQUEMA_DEVOLUTIVA, DIAS } from '../data/conteudo'
+import { PROMPT_ESCRIVAO, ESQUEMA_HISTORIA, PERGUNTAS_HISTORIA } from '../data/escrivao'
 import { instrucaoGenero } from './linguagem'
 
 const PROXY_URL = import.meta.env.VITE_INDEZ_PROXY_URL
@@ -55,13 +56,53 @@ export async function gerarDevolutivaDoDia({ nome, genero, dia, reflexao, reflex
   return devolutiva
 }
 
-/** Lê o JSON da devolutiva, mesmo que venha com algum texto em volta, e confere os campos. */
-function lerDevolutiva(texto) {
+/**
+ * História do encerramento (Escrivão Oficial): as 4 respostas do Dia 12 viram o relato
+ * da página "Histórias". Devolve { titulo, antes, movimento, indez_no_mundo, frase_destaque }.
+ */
+export async function gerarHistoria({ nome, genero, respostas }) {
+  const primeiro = (nome ?? '').trim().split(/\s+/)[0] || 'a pessoa'
+  const conteudo = PERGUNTAS_HISTORIA
+    .map((p) => `input_${p.id} — ${p.texto}\n"${(respostas[p.id] ?? '').trim()}"`)
+    .join('\n\n')
+
+  const dados = await chamarEspelho({
+    model: MODELO,
+    max_tokens: 2000,
+    system: [
+      { type: 'text', text: PROMPT_ESCRIVAO, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: instrucaoGenero(primeiro, genero) },
+    ],
+    messages: [{ role: 'user', content: conteudo }],
+    output_config: { format: { type: 'json_schema', schema: ESQUEMA_HISTORIA } },
+  })
+
+  if (dados.stop_reason === 'max_tokens') throw new Error('A história veio incompleta. Tente gerar de novo.')
+  const obj = lerJson(textoDaResposta(dados))
+  const txt = (v) => (typeof v === 'string' ? v.trim() : '')
+  const h = {
+    titulo: txt(obj?.titulo),
+    antes: txt(obj?.antes),
+    movimento: txt(obj?.movimento),
+    indez_no_mundo: txt(obj?.indez_no_mundo),
+    frase_destaque: txt(obj?.frase_destaque).replace(/^["“”]+|["“”]+$/g, ''),
+  }
+  if (Object.values(h).some((v) => !v)) throw new Error('Não foi possível organizar a sua história. Tente gerar de novo.')
+  return h
+}
+
+/** Lê um objeto JSON, mesmo que venha com algum texto em volta. */
+function lerJson(texto) {
   const inicio = texto.indexOf('{')
   const fim = texto.lastIndexOf('}')
   if (inicio < 0 || fim <= inicio) return null
-  let obj
-  try { obj = JSON.parse(texto.slice(inicio, fim + 1)) } catch { return null }
+  try { return JSON.parse(texto.slice(inicio, fim + 1)) } catch { return null }
+}
+
+/** Lê o JSON da devolutiva, mesmo que venha com algum texto em volta, e confere os campos. */
+function lerDevolutiva(texto) {
+  const obj = lerJson(texto)
+  if (!obj) return null
 
   const txt = (v) => (typeof v === 'string' ? v.trim() : '')
   const d = {

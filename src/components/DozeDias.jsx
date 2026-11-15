@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 import { useNinho } from '../lib/NinhoContext'
 import { estadoDoDia, contarDiasFeitos } from '../lib/linguagem'
-import { gerarDevolutivaDoDia } from '../lib/indez'
+import { gerarDevolutivaDoDia, gerarHistoria } from '../lib/indez'
+import { buscarMinhaHistoria, publicarHistoria, removerMinhaHistoria } from '../lib/dados'
+import { PERGUNTAS_HISTORIA, nomeDeExibicao } from '../data/escrivao'
+import CartaoHistoria from './CartaoHistoria'
 
 export default function DozeDias({ aoConversar }) {
   const { reflexoes } = useNinho()
@@ -44,7 +47,7 @@ export default function DozeDias({ aoConversar }) {
         investigação consciente e um passo prático na realidade.
       </p>
 
-      <BarraDoLivro feitos={feitos} />
+      <BarraDoLivro feitos={feitos} aoAbrirDia12={() => setDiaAberto(12)} />
 
       {aviso && <div className="aviso-trancado aparece">{aviso}</div>}
 
@@ -105,8 +108,14 @@ function gruposPorFase(dias) {
 
 /* ------------------------- a barra do livro ------------------------- */
 
-function BarraDoLivro({ feitos }) {
-  const { nome, reflexoes } = useNinho()
+function BarraDoLivro({ feitos, aoAbrirDia12 }) {
+  const { nome, genero, reflexoes, devolutivas, historia } = useNinho()
+
+  // A ordem é: 12 dias concluídos (o Dia 12 com a ação das 24 horas escolhida)
+  // → história registrada no Dia 12 → Documento Autoral em PDF.
+  const registroDia12 = devolutivas[12]
+  const dia12Concluido = Boolean(reflexoes[12]?.trim()) && Boolean(registroDia12) &&
+    (Boolean(registroDia12.escolha) || Boolean(registroDia12.devolutiva?.alerta))
   const [gerando, setGerando] = useState('')
 
   async function gerar(estilo) {
@@ -115,7 +124,7 @@ function BarraDoLivro({ feitos }) {
       if (estilo === 'apple') {
         // o gerador só é baixado quando alguém realmente vai gerar o livro
         const { gerarLivroPDFApple } = await import('../lib/livroPdfApple')
-        await gerarLivroPDFApple({ nome, reflexoes })
+        await gerarLivroPDFApple({ nome, genero, reflexoes, devolutivas, historia })
       } else {
         const { gerarLivroPDF } = await import('../lib/livroPdf')
         await gerarLivroPDF({ nome, reflexoes })
@@ -126,6 +135,24 @@ function BarraDoLivro({ feitos }) {
     } finally {
       setGerando('')
     }
+  }
+
+  if (feitos >= 12 && (!dia12Concluido || !historia)) {
+    return (
+      <div className="barra-livro pendente">
+        <div>
+          <strong>{dia12Concluido ? 'Falta registrar a sua história' : 'Falta concluir o Dia 12'}</strong>
+          <span>
+            {dia12Concluido
+              ? 'Registre a sua história no Dia 12 para gerar o seu Documento Autoral.'
+              : 'Escolha a sua ação para as próximas 24 horas no Dia 12. Depois, registre a sua história para gerar o seu Documento Autoral.'}
+          </span>
+        </div>
+        <div className="botoes-livro">
+          <button className="btn-livro" onClick={aoAbrirDia12}>Ir para o Dia 12 →</button>
+        </div>
+      </div>
+    )
   }
 
   if (feitos >= 12) {
@@ -176,7 +203,7 @@ function BarraDoLivro({ feitos }) {
 
 function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
   const {
-    nome, genero, reflexoes, devolutivas,
+    nome, genero, reflexoes, devolutivas, historia,
     guardarReflexao, guardarDevolutiva, escolherAcao24h,
   } = useNinho()
   const d = DIAS.find((x) => x.n === n)
@@ -340,6 +367,9 @@ function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
         {/* 4. Fechamento */}
         {concluido && <div className="status-concluido">✓ Concluído e registrado no seu histórico</div>}
 
+        {/* Encerramento do Dia 12: a história que vai para a página "Histórias" */}
+        {concluido && n === 12 && <RegistroDaHistoria />}
+
         <div className="dia-acoes">
           {!registrada && (
             <button className="btn btn-ouro" onClick={registrar} disabled={ocupado}>
@@ -356,7 +386,7 @@ function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
               <button className="btn btn-ouro" onClick={() => aoAvancar(n + 1)}>
                 Avançar para o Próximo Dia →
               </button>
-            ) : (
+            ) : historia && (
               <button className="btn btn-ouro" onClick={aoVoltar}>
                 Gerar meu Documento Autoral →
               </button>
@@ -401,5 +431,104 @@ function Devolutiva({ dev }) {
         <p>{dev.fortalecimento}</p>
       </div>
     </div>
+  )
+}
+
+/* ------------------- encerramento do Dia 12: a sua história ------------------- */
+
+function RegistroDaHistoria() {
+  const { nome, genero, historia, setHistoria } = useNinho()
+  const [respostas, setRespostas] = useState({ antes: '', virada: '', acao: '', frase: '' })
+  const [etapa, setEtapa] = useState('') // '' | 'gerando' | 'publicando' | 'removendo'
+  const [erro, setErro] = useState('')
+
+  async function gerarEPublicar(e) {
+    e.preventDefault()
+    const faltando = PERGUNTAS_HISTORIA.find((p) => !respostas[p.id].trim())
+    if (faltando) { setErro('Responda as quatro perguntas, em poucas linhas, para gerar a sua história.'); return }
+    setErro('')
+    try {
+      setEtapa('gerando')
+      const gerada = await gerarHistoria({ nome, genero, respostas })
+      setEtapa('publicando')
+      await publicarHistoria({ autor: nomeDeExibicao(nome), historia: gerada, respostas })
+      setHistoria((await buscarMinhaHistoria()) ?? { ...gerada, autor: nomeDeExibicao(nome) })
+    } catch (e2) {
+      setErro(e2.message)
+    } finally {
+      setEtapa('')
+    }
+  }
+
+  async function removerERefazer() {
+    if (!window.confirm('Remover a sua história da página "Histórias" para registrar uma nova?')) return
+    setErro(''); setEtapa('removendo')
+    try {
+      await removerMinhaHistoria()
+      setHistoria(null)
+    } catch (e) {
+      setErro('Não consegui remover a sua história: ' + e.message)
+    } finally {
+      setEtapa('')
+    }
+  }
+
+  if (historia) {
+    return (
+      <div className="bloco registro-historia">
+        <div className="rotulo">Sua história no INDOZE</div>
+        <p className="registro-historia-nota">
+          Sua história foi gerada e publicada na página “Histórias”.
+        </p>
+        <CartaoHistoria historia={historia} />
+        {erro && <div className="erro-msg" role="alert">{erro}</div>}
+        <div className="dia-acoes">
+          <button className="btn btn-linha" onClick={removerERefazer} disabled={Boolean(etapa)}>
+            {etapa === 'removendo' ? 'Removendo…' : 'Remover e registrar de novo'}
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  const ocupado = Boolean(etapa)
+  return (
+    <form className="bloco registro-historia" onSubmit={gerarEPublicar}>
+      <h3>🌟 Seu Percurso Concluído: Registre a Sua História</h3>
+      <p className="registro-historia-nota">
+        Você concluiu os 12 dias de investigação e ação prática. Para consolidar o seu documento final
+        e inspirar quem está iniciando o processo, responda em poucas linhas:
+      </p>
+
+      {PERGUNTAS_HISTORIA.map((p, i) => (
+        <div className="campo" key={p.id}>
+          <label htmlFor={`historia-${p.id}`}>{i + 1}. {p.texto}</label>
+          <textarea
+            id={`historia-${p.id}`}
+            className="reflexao"
+            value={respostas[p.id]}
+            onChange={(e) => setRespostas((r) => ({ ...r, [p.id]: e.target.value }))}
+            maxLength={1500}
+            disabled={ocupado}
+          />
+        </div>
+      ))}
+
+      <p className="registro-historia-aviso">
+        A história será escrita em primeira pessoa a partir das suas respostas e publicada na página
+        “Histórias”, visível para as demais pessoas da plataforma, assinada como “{nomeDeExibicao(nome)}”.
+      </p>
+
+      {etapa === 'gerando' && (
+        <div className="espelho-aguarde" role="status">Escrevendo a sua história…</div>
+      )}
+      {erro && <div className="erro-msg" role="alert">{erro}</div>}
+
+      <div className="dia-acoes">
+        <button className="btn btn-ouro" type="submit" disabled={ocupado}>
+          {etapa === 'gerando' ? 'Gerando…' : etapa === 'publicando' ? 'Publicando…' : 'Salvar e Gerar Minha História no INDOZE'}
+        </button>
+      </div>
+    </form>
   )
 }

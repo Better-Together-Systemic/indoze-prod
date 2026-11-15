@@ -7,7 +7,18 @@ import {
   buscarDevolutivas,
   guardarDevolutiva as salvarDevolutivaNoBanco,
   guardarEscolha24h,
+  buscarMinhaHistoria,
 } from './dados'
+
+/** Se a tabela de histórias ainda não existir no banco, a plataforma segue funcionando sem ela. */
+async function buscarHistoriaSemQuebrar() {
+  try {
+    return await buscarMinhaHistoria()
+  } catch (e) {
+    console.error('Não consegui buscar a sua história (a migração 006 já rodou?):', e)
+    return null
+  }
+}
 
 /** Se a tabela de devolutivas ainda não existir no banco, o ninho segue funcionando sem elas. */
 async function buscarDevolutivasSemQuebrar() {
@@ -30,6 +41,8 @@ export function NinhoProvider({ children }) {
   const [perfil, setPerfil] = useState(null)
   const [reflexoes, setReflexoes] = useState({})
   const [devolutivas, setDevolutivas] = useState({})
+  // a história do encerramento do Dia 12 (null enquanto não foi gerada)
+  const [historia, setHistoria] = useState(null)
   const [carregando, setCarregando] = useState(true)
 
   // Escuta o login: se a pessoa sai numa aba, sai em todas.
@@ -49,6 +62,7 @@ export function NinhoProvider({ children }) {
         setPerfil(null)
         setReflexoes({})
         setDevolutivas({})
+        setHistoria(null)
         setCarregando(false)
       }
     })
@@ -64,11 +78,14 @@ export function NinhoProvider({ children }) {
     ;(async () => {
       setCarregando(true)
       try {
-        const [p, r, dv] = await Promise.all([buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar()])
+        const [p, r, dv, h] = await Promise.all([
+          buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar(), buscarHistoriaSemQuebrar(),
+        ])
         if (!vivo) return
         setPerfil(p)
         setReflexoes(r)
         setDevolutivas(dv)
+        setHistoria(h)
       } catch (e) {
         console.error('Não consegui abrir seu ninho:', e)
       } finally {
@@ -100,10 +117,13 @@ export function NinhoProvider({ children }) {
   }, [])
 
   const recarregar = useCallback(async () => {
-    const [p, r, dv] = await Promise.all([buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar()])
+    const [p, r, dv, h] = await Promise.all([
+      buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar(), buscarHistoriaSemQuebrar(),
+    ])
     setPerfil(p)
     setReflexoes(r)
     setDevolutivas(dv)
+    setHistoria(h)
   }, [])
 
   const valor = {
@@ -111,6 +131,8 @@ export function NinhoProvider({ children }) {
     perfil,
     reflexoes,
     devolutivas,
+    historia,
+    setHistoria,
     carregando,
     logado: Boolean(sessao),
     genero: perfil?.genero ?? 'n',

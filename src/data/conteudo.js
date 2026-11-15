@@ -90,9 +90,9 @@ export const DIAS = [
    katie:"a mudança de Katie começou com uma ordem simples — \"Escove os dentes!\" — que ela seguiu sem discutir, mesmo rastejando. Não há revelação grandiosa: a paz reside no comum (lavar a louça, varrer o chão, recolher o lixo). Quando surge um \"depois eu faço\", \"não é minha vez\", \"não é justo\", esse é o pensamento a investigar. Ninguém precisa de passado ou futuro para agir: faz-se o que está à frente.",
    pergunta:"Qual é a ação mínima e prática (seu Indez) para sinalizar que você saiu da paralisia?"},
   {n:12, img:"dia12", emoji:"🌟", fase:"manifesto", titulo:"O Universo do SIM",
-   tema:"Assentimento total à realidade. Tudo o que aconteceu na sua história serviu ao seu crescimento; o universo conspira a favor de quem para de brigar com os fatos. Hoje celebramos a travessia dos 12 dias.",
+   tema:"Assentimento total à realidade. Tudo o que aconteceu na sua história serviu ao seu crescimento; o universo conspira a favor de quem para de brigar com os fatos. Hoje você conclui os 12 dias e reconhece o caminho percorrido.",
    indez:"Revisão dos 12 registros e geração do Documento Autoral Final.",
-   instrucao:"Conduza a uma síntese de celebração e fortalecimento. Valide a travessia dos 12 dias e firme a postura da Adulta Funcional (ou do Adulto Funcional) no centro da própria vida. Este é o encerramento da jornada: não existe dia seguinte.",
+   instrucao:"Conduza a uma síntese de celebração e fortalecimento. Valide o percurso dos 12 dias e firme a postura da Adulta Funcional (ou do Adulto Funcional) no centro da própria vida. Este é o encerramento da jornada: não existe dia seguinte.",
    katie:"tudo acontece para você, não com você. A inversão da última frase do formulário (\"nunca mais quero...\") é \"estou disposta a...\" e \"não vejo a hora de...\": abraçar a vida inteira, sabendo que, se a dor voltar, ela é só um convite para investigar de novo. Iluminação não é um estado místico, é estar livre do pensamento estressante deste momento — e a investigação pode acompanhar a pessoa todos os dias depois da travessia.",
    pergunta:"Você está {pronto|pronta|em prontidão} para dizer um SIM pleno à realidade, assumindo a autoria da sua vida?"},
 ];

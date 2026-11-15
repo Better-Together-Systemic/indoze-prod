@@ -1,12 +1,16 @@
 import { jsPDF } from 'jspdf'
-import { DIAS, FASES } from '../data/conteudo'
+import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 
 /**
- * A mesma jornada dos 12 dias, num segundo formato: uma edição enxuta,
- * inspirada no jeito Apple de apresentar produto — muito branco, uma ideia
- * por página, tipografia grande e hierárquica, cor só onde ela significa
- * algo. O conteúdo é o mesmo de gerarLivroPDF (livroPdf.js): capa, os 12
- * dias com a reflexão de quem escreveu, e um fechamento. Só a pele muda.
+ * Documento Autoral dos 12 dias — edição moderna, inspirada no jeito Apple de
+ * apresentar produto: muito branco, tipografia grande e hierárquica, cor só
+ * onde ela significa algo.
+ *
+ * Conteúdo:
+ *   capa → (por fase) página de capítulo → (por dia) pergunta de ativação,
+ *   reflexão, devolutiva do Espelho da Mente e ação escolhida para as 24 horas
+ *   → a história do encerramento (Escrivão) → frase de destaque → fechamento.
+ * Quando um dia não cabe numa página, ele continua na seguinte.
  */
 
 const corHex = (h) => {
@@ -15,11 +19,12 @@ const corHex = (h) => {
 }
 
 const BRANCO = corHex('#ffffff')
-const NEBLINA = corHex('#fbfbfd')
+const NEBLINA = corHex('#f5f5f7')
 const TINTA = corHex('#1d1d1f')
 const CINZA = corHex('#6e6e73')
 const CINZACLARO = corHex('#86868b')
 const LINHA = corHex('#d2d2d7')
+const VERDE = corHex('#248a3d')
 
 // Paleta de acento por fase — próxima das cores de sistema da Apple, mas
 // ainda ligada às cores originais do FASES em src/data/conteudo.js.
@@ -33,9 +38,23 @@ const ACENTO = {
 const INSTAGRAM_URL = 'https://instagram.com/elianesimoescruz'
 const WHATSAPP_URL = 'https://wa.me/13214294517'
 
-/** Espaça as letras manualmente — jsPDF não suporta letter-spacing nativo,
- *  e o kicker maiúsculo em caixa alta precisa desse respiro pra parecer Apple. */
-const espacado = (s) => s.toUpperCase().split('').join('  ')
+/** Espaça as letras manualmente — jsPDF não suporta letter-spacing nativo. */
+const espacado = (s) => s.toUpperCase().split('').join('  ')
+
+// As fontes padrão do jsPDF só desenham os caracteres do Windows-1252.
+// Textos da IA podem trazer emojis ou símbolos fora disso: troca ou remove.
+const CP1252_EXTRA = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'
+function limparTexto(textoBruto) {
+  return (textoBruto ?? '')
+    .replace(/[→⇒➜➔]/g, '->')
+    .replace(/[✓✔]/g, '')
+    .replace(/[\u2028\u2029]/g, '\n')
+    .split('')
+    .filter((c) => c === '\n' || (c >= ' ' && c <= '~') || (c >= ' ' && c <= 'ÿ') || CP1252_EXTRA.includes(c))
+    .join('')
+    .replace(/[ \t]+\n/g, '\n')
+    .trim()
+}
 
 async function carregarImagem(caminho) {
   try {
@@ -53,17 +72,22 @@ async function carregarImagem(caminho) {
   }
 }
 
-function limparTexto(textoBruto) {
-  return (textoBruto ?? '').trim()
-}
-
-export async function gerarLivroPDFApple({ nome, reflexoes }) {
+/**
+ * @param nome        nome da pessoa (capa)
+ * @param genero      'm' | 'f' | 'n' (concordância da pergunta de ativação)
+ * @param reflexoes   { 1: 'texto', ... }
+ * @param devolutivas { 1: { devolutiva: {...}, escolha: 1|2|3|null }, ... }
+ * @param historia    a história do encerramento do Dia 12 (ou null)
+ */
+export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolutivas = {}, historia = null }) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' })
   const PW = doc.internal.pageSize.getWidth()
   const PH = doc.internal.pageSize.getHeight()
   const CX = PW / 2
   const MARGEM = 64
   const LARG = PW - MARGEM * 2
+  const TOPO = 96
+  const LIMITE = PH - 72 // abaixo disso, o texto continua na próxima página
 
   const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
 
@@ -82,7 +106,7 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
   /** Rodapé minimalista: marca discreta à esquerda, número de página à direita. */
   const rodape = () => {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...CINZACLARO)
-    doc.text('INDOZE', MARGEM, PH - 34)
+    doc.text('INDOZE · Documento Autoral', MARGEM, PH - 34)
     doc.text(String(doc.internal.getNumberOfPages()), PW - MARGEM, PH - 34, { align: 'right' })
   }
 
@@ -91,23 +115,79 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
     doc.text(espacado(texto), x, y, { align: alinhamento })
   }
 
+  const rotulo = (texto, cor = CINZACLARO, x = MARGEM, y) => {
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...cor)
+    doc.text(espacado(texto), x, y)
+  }
+
+  /* ====================== fluxo de texto com quebra ====================== */
+  // Cada página de conteúdo usa um "cursor" (yy). Quando o próximo bloco não cabe,
+  // fecha a página com o rodapé e abre a continuação com o título da seção.
+  let yy = TOPO
+  let tituloContinuacao = null
+  let corContinuacao = CINZA
+  let larguraAte = { y: 0, largura: LARG } // largura reduzida enquanto há ilustração ao lado
+
+  const largura = () => (yy < larguraAte.y ? larguraAte.largura : LARG)
+
+  const novaPaginaDeConteudo = () => {
+    rodape()
+    doc.addPage(); fundo(BRANCO)
+    yy = TOPO
+    larguraAte = { y: 0, largura: LARG }
+    if (tituloContinuacao) {
+      kicker(tituloContinuacao, corContinuacao, MARGEM, yy)
+      yy += 34
+    }
+  }
+
+  const garantir = (altura) => { if (yy + altura > LIMITE) novaPaginaDeConteudo() }
+
+  /** Escreve um texto (com parágrafos), quebrando linhas e páginas quando preciso. */
+  const paragrafo = (texto, { tamanho = 13, estilo = 'normal', cor = TINTA, entrelinha, x = MARGEM, recuo = 0, direita = 0, depois = 0 } = {}) => {
+    const alturaLinha = entrelinha ?? Math.round(tamanho * 1.42)
+    const blocos = limparTexto(texto).split(/\n\s*\n/).filter(Boolean)
+    blocos.forEach((bloco, i) => {
+      doc.setFont('helvetica', estilo); doc.setFontSize(tamanho)
+      const linhas = doc.splitTextToSize(bloco.replace(/\n/g, ' '), largura() - recuo - direita)
+      linhas.forEach((linha) => {
+        if (yy + alturaLinha > LIMITE) novaPaginaDeConteudo()
+        doc.setFont('helvetica', estilo); doc.setFontSize(tamanho); doc.setTextColor(...cor)
+        doc.text(linha, x + recuo, yy)
+        yy += alturaLinha
+      })
+      if (i < blocos.length - 1) yy += Math.round(alturaLinha * 0.5)
+    })
+    yy += depois
+  }
+
+  /** Altura que um texto vai ocupar (para decidir se um quadro cabe na página). */
+  const medir = (texto, { tamanho = 13, estilo = 'normal', entrelinha, larguraUtil }) => {
+    const alturaLinha = entrelinha ?? Math.round(tamanho * 1.42)
+    doc.setFont('helvetica', estilo); doc.setFontSize(tamanho)
+    const blocos = limparTexto(texto).split(/\n\s*\n/).filter(Boolean)
+    return blocos.reduce((soma, b, i) =>
+      soma + doc.splitTextToSize(b.replace(/\n/g, ' '), larguraUtil).length * alturaLinha
+      + (i < blocos.length - 1 ? Math.round(alturaLinha * 0.5) : 0), 0)
+  }
+
   /* ============================== CAPA ============================== */
   fundo(BRANCO)
   if (logoMarinho) { try { doc.addImage(logoMarinho, 'PNG', CX - 46, 90, 92, 34) } catch { /* segue sem logo */ } }
 
-  kicker('Better Together Systemic', CINZA, CX, 168, 'center')
+  kicker('Documento Autoral', CINZA, CX, 168, 'center')
 
   doc.setFont('helvetica', 'bold'); doc.setFontSize(42); doc.setTextColor(...TINTA)
   let yCapa = 240
-  ;['Doze dias.', 'Uma transformação.'].forEach((linha) => {
+  ;['Doze dias.', 'A sua história.'].forEach((linha) => {
     doc.text(linha, CX, yCapa, { align: 'center' })
     yCapa += 50
   })
 
   doc.setFont('helvetica', 'normal'); doc.setFontSize(14); doc.setTextColor(...CINZA)
-  doc.text(nome ? `A jornada de ${nome}` : 'Uma jornada pessoal', CX, yCapa + 18, { align: 'center' })
+  doc.text(nome ? limparTexto(`Autoria de ${nome}`) : 'Registro pessoal', CX, yCapa + 18, { align: 'center' })
   doc.setFontSize(11.5); doc.setTextColor(...CINZACLARO)
-  doc.text(`Edição encerrada em ${hoje}`, CX, yCapa + 40, { align: 'center' })
+  doc.text(`Concluído em ${hoje}`, CX, yCapa + 40, { align: 'center' })
 
   const yBarra = PH - 150
   doc.setDrawColor(...LINHA); doc.setLineWidth(1)
@@ -122,7 +202,7 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
   })
 
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...CINZACLARO)
-  doc.text('Eliane Simões Cruz · Indez Terapia', CX, PH - 60, { align: 'center' })
+  doc.text('Better Together Systemic · Eliane Simões Cruz · Indez Terapia', CX, PH - 60, { align: 'center' })
   rodape()
 
   /* ======================= UM DIA POR PÁGINA ======================= */
@@ -131,10 +211,13 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
     const cor = ACENTO[d.fase]
     const f = FASES[d.fase]
     const texto = limparTexto(reflexoes?.[d.n])
+    const registro = devolutivas?.[d.n] ?? null
+    const dev = registro?.devolutiva ?? null
+    const escolha = registro?.escolha ?? null
     const img = ilustracoes[idx]
+    const rotuloDia = `Dia ${String(d.n).padStart(2, '0')}`
 
-    /* Divisor de capítulo: uma página cheia de cor sempre que a fase muda —
-       o jeito Apple de separar "capítulos" de produto dentro de um evento. */
+    /* Divisor de capítulo: uma página cheia de cor sempre que a fase muda. */
     if (d.fase !== faseAnterior) {
       faseAnterior = d.fase
       doc.addPage(); fundo(cor)
@@ -148,13 +231,16 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
     }
 
     doc.addPage(); fundo(BRANCO)
-    let yy = 96
+    yy = TOPO
+    tituloContinuacao = `${rotuloDia} · continuação`
+    corContinuacao = cor
+    larguraAte = img ? { y: TOPO + 150 + 18, largura: LARG - 170 } : { y: 0, largura: LARG }
 
-    kicker(`Dia ${String(d.n).padStart(2, '0')} · ${f.nome}`, cor, MARGEM, yy)
+    kicker(`${rotuloDia} · ${f.nome}`, cor, MARGEM, yy)
     yy += 30
 
     doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.setTextColor(...TINTA)
-    const linhasTitulo = doc.splitTextToSize(d.titulo, LARG)
+    const linhasTitulo = doc.splitTextToSize(d.titulo, largura())
     doc.text(linhasTitulo, MARGEM, yy)
     yy += linhasTitulo.length * 34 + 6
 
@@ -166,53 +252,89 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
       const larg = 150, alt = 150
       try {
         doc.setFillColor(...NEBLINA)
-        doc.roundedRect(PW - MARGEM - larg, 96, larg, alt, 14, 14, 'F')
-        doc.addImage(img, 'PNG', PW - MARGEM - larg + 8, 104, larg - 16, alt - 16)
+        doc.roundedRect(PW - MARGEM - larg, TOPO, larg, alt, 14, 14, 'F')
+        doc.addImage(img, 'PNG', PW - MARGEM - larg + 8, TOPO + 8, larg - 16, alt - 16)
       } catch { /* segue sem a ilustração */ }
     }
 
-    const largTexto = img ? LARG - 170 : LARG
+    // O foco do dia
+    paragrafo(d.tema, { tamanho: 10.5, estilo: 'italic', cor: CINZA, entrelinha: 14, depois: 22 })
 
-    doc.setFont('helvetica', 'italic'); doc.setFontSize(10.5); doc.setTextColor(...CINZA)
-    const linhasTema = doc.splitTextToSize(d.tema, largTexto)
-    doc.text(linhasTema, MARGEM, yy)
-    yy += linhasTema.length * 14 + 24
+    // 1. Pergunta de ativação
+    garantir(60)
+    rotulo('Pergunta de ativação', cor, MARGEM, yy)
+    yy += 18
+    paragrafo(textoComGenero(d.pergunta, genero), { tamanho: 13.5, estilo: 'bold', cor: TINTA, entrelinha: 19, depois: 22 })
 
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...CINZACLARO)
-    doc.text(espacado('O que foi escrito'), MARGEM, yy)
-    yy += 22
-
+    // 2. O que a pessoa escreveu
+    garantir(56)
+    rotulo('O que você escreveu', CINZACLARO, MARGEM, yy)
+    yy += 20
     if (texto) {
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(15); doc.setTextColor(...TINTA)
-      const linhasCorpo = doc.splitTextToSize(texto, largTexto)
-      const alturaLinha = 21
-      const limiteY = PH - 100
-      linhasCorpo.forEach((linha) => {
-        if (yy + alturaLinha > limiteY) {
-          rodape()
-          doc.addPage(); fundo(BRANCO)
-          yy = 96
-          kicker(`Dia ${String(d.n).padStart(2, '0')} · continuação`, cor, MARGEM, yy)
-          yy += 34
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(15); doc.setTextColor(...TINTA)
-        }
-        doc.text(linha, MARGEM, yy)
-        yy += alturaLinha
-      })
+      paragrafo(texto, { tamanho: 14, cor: TINTA, entrelinha: 20, depois: 16 })
     } else {
-      doc.setFont('helvetica', 'italic'); doc.setFontSize(13); doc.setTextColor(...CINZACLARO)
-      doc.text('Este espaço ainda está em branco.', MARGEM, yy)
+      paragrafo('Nenhuma reflexão registrada neste dia.', { tamanho: 12.5, estilo: 'italic', cor: CINZACLARO, depois: 16 })
     }
+
+    // 3. Devolutiva do Espelho da Mente (num quadro claro)
+    if (dev) quadroDoEspelho(dev, cor)
+
+    // 4. Ação escolhida para as 24 horas
+    if (dev && !dev.alerta && dev.opcoes_24h?.length) acaoDas24h(dev.opcoes_24h, escolha, cor)
 
     rodape()
   })
+
+  /* ===================== A SUA HISTÓRIA (Dia 12) ===================== */
+  if (historia) {
+    const ouro = ACENTO.manifesto
+
+    doc.addPage(); fundo(BRANCO)
+    yy = TOPO
+    tituloContinuacao = 'A sua história · continuação'
+    corContinuacao = ouro
+    larguraAte = { y: 0, largura: LARG }
+
+    kicker('A sua história', ouro, MARGEM, yy)
+    yy += 32
+    paragrafo(historia.titulo, { tamanho: 26, estilo: 'bold', cor: TINTA, entrelinha: 31, depois: 4 })
+    paragrafo(`${historia.autor} · Concluiu o Ciclo INDOZE`, { tamanho: 11.5, cor: CINZA, depois: 10 })
+    doc.setDrawColor(...ouro); doc.setLineWidth(2.5)
+    doc.line(MARGEM, yy, MARGEM + 46, yy)
+    yy += 30
+
+    ;[
+      ['Antes', historia.antes],
+      ['O Movimento', historia.movimento],
+      ['O Indez no Mundo Real', historia.indez_no_mundo],
+    ].forEach(([titulo, corpo]) => {
+      garantir(60)
+      rotulo(titulo, ouro, MARGEM, yy)
+      yy += 20
+      paragrafo(corpo, { tamanho: 13.5, cor: TINTA, entrelinha: 20, depois: 22 })
+    })
+    rodape()
+
+    /* A frase de destaque, sozinha numa página — a citação em tipografia grande. */
+    doc.addPage(); fundo(NEBLINA)
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(...TINTA)
+    const linhasFrase = doc.splitTextToSize(`“${limparTexto(historia.frase_destaque)}”`, LARG - 40)
+    const alturaFrase = linhasFrase.length * 34
+    let yFrase = PH / 2 - alturaFrase / 2
+    kicker('Frase de destaque', ouro, CX, yFrase - 40, 'center')
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(...TINTA)
+    linhasFrase.forEach((l) => { doc.text(l, CX, yFrase, { align: 'center' }); yFrase += 34 })
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.setTextColor(...CINZA)
+    doc.text(limparTexto(historia.autor), CX, yFrase + 18, { align: 'center' })
+    rodape()
+  }
 
   /* ============================ FECHAMENTO ============================ */
   doc.addPage(); fundo(TINTA)
   doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.setTextColor(...BRANCO)
   doc.text('Isto não termina aqui.', CX, PH / 2 - 60, { align: 'center' })
   doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(200, 200, 205)
-  doc.text('Você pode reler esta jornada sempre que precisar.', CX, PH / 2 - 30, { align: 'center' })
+  doc.text('Você pode reler este registro sempre que precisar.', CX, PH / 2 - 30, { align: 'center' })
 
   doc.setDrawColor(90, 90, 95); doc.setLineWidth(1)
   doc.line(CX - 90, PH / 2, CX + 90, PH / 2)
@@ -230,15 +352,90 @@ export async function gerarLivroPDFApple({ nome, reflexoes }) {
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(120, 120, 126)
   doc.text('INDOZE', CX, PH - 40, { align: 'center' })
 
-  doc.save('INDOZE_edicao_apple_12_dias.pdf')
+  doc.save('INDOZE_documento_autoral.pdf')
+
+  /* ------------------------------------------------------------------ */
+
+  /** Quadro claro "Espelho da Mente" com os 4 blocos (ou o alerta de cuidado). */
+  function quadroDoEspelho(dev, cor) {
+    const PAD = 16
+    const larguraUtil = LARG - PAD * 2
+    const itens = dev.alerta
+      ? [['Cuidado', dev.alerta]]
+      : [['Tema', dev.tema], ['Movimento', dev.movimento], ['Indez agora', dev.indez_agora], ['Fortalecimento', dev.fortalecimento]]
+          .filter(([, t]) => limparTexto(t))
+
+    const estiloTexto = { tamanho: 11.5, entrelinha: 16 }
+    const alturaItens = itens.reduce((s, [, t]) => s + 14 + medir(t, { ...estiloTexto, larguraUtil }) + 8, 0)
+    const alturaQuadro = PAD + 20 + alturaItens + PAD - 20
+
+    // Se o quadro inteiro cabe numa página, mantém junto (abre página nova se preciso).
+    const cabeInteiro = alturaQuadro <= LIMITE - TOPO - 34
+    if (cabeInteiro && yy + alturaQuadro > LIMITE) novaPaginaDeConteudo()
+    else garantir(80)
+
+    if (cabeInteiro) {
+      if (yy < larguraAte.y) yy = larguraAte.y // não invade a ilustração ao lado
+      larguraAte = { y: 0, largura: LARG }
+      doc.setFillColor(...NEBLINA)
+      doc.roundedRect(MARGEM, yy, LARG, alturaQuadro, 12, 12, 'F')
+      doc.setFillColor(...cor)
+      doc.rect(MARGEM, yy + 12, 3, alturaQuadro - 24, 'F')
+    }
+
+    yy += PAD + 6
+    rotulo('Espelho da Mente', CINZA, MARGEM + PAD, yy)
+    yy += 20
+    itens.forEach(([titulo, corpo]) => {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...cor)
+      if (yy + 14 > LIMITE) novaPaginaDeConteudo()
+      doc.text(titulo, MARGEM + PAD, yy)
+      yy += 14
+      paragrafo(corpo, { ...estiloTexto, cor: TINTA, x: MARGEM, recuo: PAD, direita: PAD, depois: 8 })
+    })
+    yy += cabeInteiro ? PAD + 4 : 8
+  }
+
+  /** As três alternativas das 24 horas, com a escolhida em destaque. */
+  function acaoDas24h(opcoes, escolha, cor) {
+    // A seção fica inteira na mesma página (as três alternativas juntas).
+    const alturaSecao = 20
+      + opcoes.reduce((soma, o) => soma + 14 + medir(o.texto, { tamanho: 11.5, entrelinha: 16, larguraUtil: LARG - 38 }) + 6, 0)
+      + (escolha ? 0 : 20)
+    const cabeInteira = alturaSecao <= LIMITE - TOPO - 34
+    if (cabeInteira && yy + alturaSecao > LIMITE) novaPaginaDeConteudo()
+    else if (!cabeInteira) garantir(56)
+    rotulo('Sua ação para as próximas 24 horas', cor, MARGEM, yy)
+    yy += 20
+
+    opcoes.forEach((o, i) => {
+      const numero = i + 1
+      const marcada = escolha === numero
+      const apagada = escolha && !marcada
+      const corTexto = apagada ? CINZACLARO : TINTA
+
+      if (!cabeInteira) garantir(40)
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11)
+      doc.setTextColor(...(marcada ? VERDE : apagada ? CINZACLARO : cor))
+      doc.text(`[ ${numero} ]`, MARGEM, yy)
+      doc.setTextColor(...corTexto)
+      doc.text(limparTexto(o.tipo) + (marcada ? '  ·  escolhida' : ''), MARGEM + 38, yy)
+      yy += 14
+      paragrafo(o.texto, { tamanho: 11.5, cor: corTexto, entrelinha: 16, x: MARGEM, recuo: 38, depois: 6 })
+    })
+
+    if (!escolha) {
+      paragrafo('Nenhuma alternativa foi escolhida neste dia.', { tamanho: 11, estilo: 'italic', cor: CINZACLARO, depois: 6 })
+    }
+  }
 }
 
 function subtituloFase(fase) {
   const textos = {
-    mente: 'Onde os pensamentos que doem começam a ser olhados de frente.',
-    sistema: 'Onde as raízes da família encontram espaço para respirar.',
-    corpo: 'Onde o corpo entra na conversa e a névoa começa a baixar.',
-    manifesto: 'Onde a ideia sai do papel e vira gesto.',
+    mente: 'Separar os fatos das histórias que a mente insiste em sustentar.',
+    sistema: 'Reconhecer a bagagem familiar e o lugar de cada um no sistema.',
+    corpo: 'Perceber o que o corpo registra e recuperar a clareza para decidir.',
+    manifesto: 'Transformar clareza em pequenas ações no mundo real.',
   }
   return textos[fase] ?? ''
 }
