@@ -55,11 +55,17 @@ export function textoAcolhida(genero) {
   }
 }
 
-/** Saudação do Espelho da Mente, já no tratamento certo. */
+/** Saudação do Espelho da Mente (abre a caixa de conversa). */
+// eslint-disable-next-line no-unused-vars
 export function saudacaoIndez(nome, genero) {
   const primeiro = (nome ?? '').split(' ')[0]
-  const bemVindo = g(genero, 'Bem-vindo', 'Bem-vinda', 'Boas-vindas')
-  return `Olá, ${primeiro}. ${bemVindo}. Eu sou o Espelho da Mente. Este é um espaço seguro e reservado para você organizar seus pensamentos. Conte o que está acontecendo com você hoje.`
+  return (
+    `Olá, ${primeiro}.\n\n` +
+    'Este é o seu espaço para silenciar o ruído interno e organizar os pensamentos.\n\n' +
+    'Qual é a situação, o conflito ou o pensamento que está travando o seu dia hoje?\n\n' +
+    'Escreva com verdade — do jeito que vier. A partir daqui, nós separamos os fatos da história ' +
+    'da sua cabeça e encontramos o seu próximo passo.'
+  )
 }
 
 /** Instrução de tratamento que vai junto no pedido ao Indez. */

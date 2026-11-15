@@ -96,9 +96,13 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     <div className="painel ativa container">
       <h2 className="titulo-painel">O Espelho da Mente</h2>
       <p className="intro">
-        O Espelho da Mente é a mentora sistêmica da plataforma. Não entrega respostas prontas:
-        escuta, acolhe e faz perguntas que ajudam você a organizar os pensamentos e encontrar o
-        próximo passo prático.
+        <strong>Inteligência de clareza mental e direção prática</strong>
+      </p>
+      <p className="intro">
+        O Espelho da Mente é a inteligência do ecossistema INDOZE. Não entrega respostas prontas
+        nem valida narrativas de sofrimento: escuta com precisão, ajuda você a separar os fatos da
+        realidade das histórias que a mente insiste em sustentar e aponta a pequena ação prática
+        para você fazer diferente.
       </p>
 
       <div className="chat">
@@ -106,7 +110,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
           <div className="chat-ovo" aria-hidden="true" />
           <div>
             <strong>Espelho da Mente</strong>
-            <small>sua mentora sistêmica · escuta e acolhe</small>
+            <small>Clareza mental · Postura adulta · Ação prática</small>
           </div>
         </div>
 
