@@ -9,6 +9,7 @@ import ChatIndez from '../components/ChatIndez'
 import MeuNinho from '../components/MeuNinho'
 import Historias from '../components/Historias'
 import HistoriaOrigem from '../components/HistoriaOrigem'
+import Rodape from '../components/Rodape'
 
 const ICONE = {
   sala: (
@@ -127,6 +128,7 @@ export default function Ninho() {
             <HistoriaOrigem />
           </div>
         )}
+        <Rodape />
       </main>
 
       <nav className="abas-movel">

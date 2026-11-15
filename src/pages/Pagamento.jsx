@@ -3,6 +3,7 @@ import { useNinho } from '../lib/NinhoContext'
 import { criarLinkPagamento } from '../lib/pagamento'
 import { sair } from '../lib/auth'
 import { LogoIndoze } from '../components/LogoIndoze'
+import Rodape from '../components/Rodape'
 
 /** Cadastro sozinho não abre o ninho — falta garantir o acesso. */
 export default function Pagamento() {
@@ -61,6 +62,7 @@ export default function Pagamento() {
           <button type="button" className="link-texto" onClick={sair}>Sair</button>
         </div>
       </div>
+      <Rodape />
     </div>
   )
 }

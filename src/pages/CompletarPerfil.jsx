@@ -3,6 +3,8 @@ import { useNinho } from '../lib/NinhoContext'
 import { definirWhatsapp } from '../lib/dados'
 import { sair } from '../lib/auth'
 import { LogoIndoze } from '../components/LogoIndoze'
+import Rodape from '../components/Rodape'
+import AceiteLegal from '../components/AceiteLegal'
 
 /** Quem entra pelo Google não passa pelo formulário de cadastro — falta o WhatsApp. */
 export default function CompletarPerfil() {
@@ -10,9 +12,11 @@ export default function CompletarPerfil() {
   const [whatsapp, setWhatsapp] = useState('')
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [aceite, setAceite] = useState(false)
 
   async function aoEnviar(e) {
     e.preventDefault()
+    if (!aceite) { setErro('Para continuar, aceite os Termos de Uso e a Política de Privacidade.'); return }
     setErro(''); setEnviando(true)
     try {
       await definirWhatsapp(whatsapp)
@@ -43,9 +47,11 @@ export default function CompletarPerfil() {
           />
         </div>
 
+        <AceiteLegal marcado={aceite} aoMudar={setAceite} />
+
         {erro && <div className="erro-msg" role="alert">{erro}</div>}
 
-        <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={enviando}>
+        <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={enviando || !aceite}>
           {enviando ? 'Salvando…' : 'Continuar'}
         </button>
 
@@ -53,6 +59,7 @@ export default function CompletarPerfil() {
           <button type="button" className="link-texto" onClick={sair}>Sair</button>
         </div>
       </form>
+      <Rodape />
     </div>
   )
 }

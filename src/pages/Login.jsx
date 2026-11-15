@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { entrar, pedirNovaSenha } from '../lib/auth'
 import { LogoIndoze } from '../components/LogoIndoze'
 import ModalOrigem from '../components/ModalOrigem'
+import Rodape from '../components/Rodape'
 
 export default function Login() {
   const navegar = useNavigate()
@@ -78,6 +79,7 @@ export default function Login() {
         </div>
       </form>
       {origemAberta && <ModalOrigem aoFechar={fecharOrigem} />}
+      <Rodape />
     </div>
   )
 }

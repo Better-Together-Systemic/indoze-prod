@@ -112,7 +112,7 @@ function dia12Concluido(reflexoes, devolutivas) {
   return Boolean(reflexoes[12]?.trim()) && Boolean(r) && (Boolean(r.escolha) || Boolean(r.devolutiva?.alerta))
 }
 
-/** Gera o Documento Autoral em PDF (edição moderna). */
+/** Gera "O Livro da Sua Realidade" em PDF (o backup da edição anterior fica em lib/livroPdfApple.js). */
 function useDocumentoAutoral() {
   const { nome, genero, reflexoes, devolutivas, historia } = useNinho()
   const [gerando, setGerando] = useState(false)
@@ -121,8 +121,8 @@ function useDocumentoAutoral() {
     setGerando(true)
     try {
       // o gerador só é baixado quando alguém realmente vai gerar o documento
-      const { gerarLivroPDFApple } = await import('../lib/livroPdfApple')
-      await gerarLivroPDFApple({ nome, genero, reflexoes, devolutivas, historia })
+      const { gerarLivroDaRealidade } = await import('../lib/livroDaRealidade')
+      await gerarLivroDaRealidade({ nome, genero, reflexoes, devolutivas, historia })
     } catch (e) {
       console.error(e)
       alert('Não foi possível montar o seu documento agora. Tente de novo em um instante.')
@@ -139,7 +139,7 @@ function BotaoDocumento() {
   const { gerar, gerando } = useDocumentoAutoral()
   return (
     <button className="btn btn-ouro" onClick={gerar} disabled={gerando}>
-      {gerando ? 'Preparando o seu documento…' : 'Gerar meu Documento Autoral (PDF)'}
+      {gerando ? 'Preparando o seu livro…' : 'Gerar O Livro da Sua Realidade (PDF)'}
     </button>
   )
 }
@@ -154,13 +154,13 @@ function EncerramentoDaJornada({ aoRegistrarHistoria }) {
       {historia ? (
         <>
           <strong>✓ Sua história foi registrada</strong>
-          <span>O seu Documento Autoral está pronto para ser gerado.</span>
+          <span>O Livro da Sua Realidade está pronto para ser gerado.</span>
           <div className="dia-acoes"><BotaoDocumento /></div>
         </>
       ) : (
         <>
           <strong>Seu percurso de 12 dias foi concluído</strong>
-          <span>Registre a sua história. Em seguida, você poderá gerar o seu Documento Autoral.</span>
+          <span>Registre a sua história. Em seguida, você poderá gerar O Livro da Sua Realidade.</span>
           <div className="dia-acoes">
             <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
           </div>
@@ -191,7 +191,7 @@ function BarraDeProgresso({ feitos }) {
         <span>
           <em>{feitos} de 12 dias concluídos</em>{' '}
           {feitos >= 12
-            ? 'Registre a sua história e gere o seu Documento Autoral logo abaixo do Dia 12.'
+            ? 'Registre a sua história e gere O Livro da Sua Realidade logo abaixo do Dia 12.'
             : 'Ao completar os doze dias, suas reflexões serão organizadas em um documento autoral exclusivo com a sua história.'}
         </span>
       </div>
@@ -409,12 +409,12 @@ function DetalheDoDia({ n, focarHistoria = false, aoVoltar, aoAvancar, aoConvers
           </div>
         )}
 
-        {/* Depois da história: o Documento Autoral em PDF */}
+        {/* Depois da história: O Livro da Sua Realidade em PDF */}
         {concluido && n === 12 && historia && (
           <div ref={refDocumento} className="bloco documento-autoral ancora-rolagem">
-            <div className="rotulo">Seu Documento Autoral</div>
+            <div className="rotulo">O Livro da Sua Realidade</div>
             <p className="registro-historia-nota">
-              Seus 12 dias, as devolutivas do Espelho da Mente e a sua história, reunidos em um único documento.
+              Seus 12 dias, as devolutivas do Espelho da Mente e a sua história, reunidos em um único livro.
             </p>
             <BotaoDocumento />
           </div>

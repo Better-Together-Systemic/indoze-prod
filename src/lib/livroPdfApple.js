@@ -1,3 +1,5 @@
+// BACKUP — edição anterior do PDF ("Documento Autoral"). NÃO é usada em produção.
+// O PDF em produção é gerado por ./livroDaRealidade.js ("O Livro da Sua Realidade").
 import { jsPDF } from 'jspdf'
 import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 
@@ -11,6 +13,9 @@ import { DIAS, FASES, textoComGenero } from '../data/conteudo'
  *   reflexão, devolutiva do Espelho da Mente e ação escolhida para as 24 horas
  *   → a história do encerramento (Escrivão) → frase de destaque → fechamento.
  * Quando um dia não cabe numa página, ele continua na seguinte.
+ *
+ * Tipografia: serifada clássica (Cormorant Garamond, em /public/fontes) nas citações e
+ * reflexões; sem serifa (Helvetica) nos metadados. Sem ilustrações: só texto.
  */
 
 const corHex = (h) => {
@@ -72,6 +77,41 @@ async function carregarImagem(caminho) {
   }
 }
 
+/** Fontes serifadas do documento (licença SIL OFL — veja /public/fontes/OFL-Cormorant.txt). */
+const FONTES_SERIFADAS = [
+  { arquivo: 'CormorantGaramond-Regular.ttf', estilo: 'normal' },
+  { arquivo: 'CormorantGaramond-Italic.ttf', estilo: 'italic' },
+  { arquivo: 'CormorantGaramond-MediumItalic.ttf', estilo: 'destaque' },
+]
+
+function emBase64(buffer) {
+  const bytes = new Uint8Array(buffer)
+  let binario = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binario += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000))
+  }
+  return btoa(binario)
+}
+
+/** Registra a Cormorant Garamond no PDF. Se não carregar, usa a Times (serifada padrão). */
+async function registrarSerifada(doc) {
+  try {
+    const arquivos = await Promise.all(FONTES_SERIFADAS.map(async (f) => {
+      const r = await fetch(`/fontes/${f.arquivo}`)
+      if (!r.ok) throw new Error(`fonte ${f.arquivo} indisponível`)
+      return { ...f, base64: emBase64(await r.arrayBuffer()) }
+    }))
+    arquivos.forEach((f) => {
+      doc.addFileToVFS(f.arquivo, f.base64)
+      doc.addFont(f.arquivo, 'Cormorant', f.estilo)
+    })
+    return { familia: 'Cormorant', italico: 'italic', destaque: 'destaque' }
+  } catch (e) {
+    console.warn('Documento Autoral: usando Times no lugar da Cormorant.', e)
+    return { familia: 'times', italico: 'italic', destaque: 'bolditalic' }
+  }
+}
+
 /**
  * @param nome        nome da pessoa (capa)
  * @param genero      'm' | 'f' | 'n' (concordância da pergunta de ativação)
@@ -91,9 +131,9 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
 
   const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
 
-  const [logoMarinho, ...ilustracoes] = await Promise.all([
+  const [logoMarinho, SERIFA] = await Promise.all([
     carregarImagem('/logo-bt-marinho.webp'),
-    ...DIAS.map((d) => carregarImagem(`/ilustracoes/${d.img}.webp`)),
+    registrarSerifada(doc),
   ])
 
   const fundo = (cor = NEBLINA) => { doc.setFillColor(...cor); doc.rect(0, 0, PW, PH, 'F') }
@@ -144,15 +184,15 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
   const garantir = (altura) => { if (yy + altura > LIMITE) novaPaginaDeConteudo() }
 
   /** Escreve um texto (com parágrafos), quebrando linhas e páginas quando preciso. */
-  const paragrafo = (texto, { tamanho = 13, estilo = 'normal', cor = TINTA, entrelinha, x = MARGEM, recuo = 0, direita = 0, depois = 0 } = {}) => {
+  const paragrafo = (texto, { fonte = 'helvetica', tamanho = 13, estilo = 'normal', cor = TINTA, entrelinha, x = MARGEM, recuo = 0, direita = 0, depois = 0 } = {}) => {
     const alturaLinha = entrelinha ?? Math.round(tamanho * 1.42)
     const blocos = limparTexto(texto).split(/\n\s*\n/).filter(Boolean)
     blocos.forEach((bloco, i) => {
-      doc.setFont('helvetica', estilo); doc.setFontSize(tamanho)
+      doc.setFont(fonte, estilo); doc.setFontSize(tamanho)
       const linhas = doc.splitTextToSize(bloco.replace(/\n/g, ' '), largura() - recuo - direita)
       linhas.forEach((linha) => {
         if (yy + alturaLinha > LIMITE) novaPaginaDeConteudo()
-        doc.setFont('helvetica', estilo); doc.setFontSize(tamanho); doc.setTextColor(...cor)
+        doc.setFont(fonte, estilo); doc.setFontSize(tamanho); doc.setTextColor(...cor)
         doc.text(linha, x + recuo, yy)
         yy += alturaLinha
       })
@@ -162,13 +202,20 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
   }
 
   /** Altura que um texto vai ocupar (para decidir se um quadro cabe na página). */
-  const medir = (texto, { tamanho = 13, estilo = 'normal', entrelinha, larguraUtil }) => {
+  const medir = (texto, { fonte = 'helvetica', tamanho = 13, estilo = 'normal', entrelinha, larguraUtil }) => {
     const alturaLinha = entrelinha ?? Math.round(tamanho * 1.42)
-    doc.setFont('helvetica', estilo); doc.setFontSize(tamanho)
+    doc.setFont(fonte, estilo); doc.setFontSize(tamanho)
     const blocos = limparTexto(texto).split(/\n\s*\n/).filter(Boolean)
     return blocos.reduce((soma, b, i) =>
       soma + doc.splitTextToSize(b.replace(/\n/g, ' '), larguraUtil).length * alturaLinha
       + (i < blocos.length - 1 ? Math.round(alturaLinha * 0.5) : 0), 0)
+  }
+
+  /** O texto da pessoa como citação nobre: serifada, itálico, aspas elegantes e recuo. */
+  const citacao = (texto, { tamanho = 17, entrelinha = 23, depois = 16 } = {}) => {
+    paragrafo(`“${limparTexto(texto)}”`, {
+      fonte: SERIFA.familia, estilo: SERIFA.italico, tamanho, entrelinha, cor: TINTA, recuo: 22, depois,
+    })
   }
 
   /* ============================== CAPA ============================== */
@@ -207,14 +254,13 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
 
   /* ======================= UM DIA POR PÁGINA ======================= */
   let faseAnterior = null
-  DIAS.forEach((d, idx) => {
+  DIAS.forEach((d) => {
     const cor = ACENTO[d.fase]
     const f = FASES[d.fase]
     const texto = limparTexto(reflexoes?.[d.n])
     const registro = devolutivas?.[d.n] ?? null
     const dev = registro?.devolutiva ?? null
     const escolha = registro?.escolha ?? null
-    const img = ilustracoes[idx]
     const rotuloDia = `Dia ${String(d.n).padStart(2, '0')}`
 
     /* Divisor de capítulo: uma página cheia de cor sempre que a fase muda. */
@@ -234,7 +280,7 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     yy = TOPO
     tituloContinuacao = `${rotuloDia} · continuação`
     corContinuacao = cor
-    larguraAte = img ? { y: TOPO + 150 + 18, largura: LARG - 170 } : { y: 0, largura: LARG }
+    larguraAte = { y: 0, largura: LARG }
 
     kicker(`${rotuloDia} · ${f.nome}`, cor, MARGEM, yy)
     yy += 30
@@ -247,15 +293,6 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     doc.setDrawColor(...cor); doc.setLineWidth(2.5)
     doc.line(MARGEM, yy, MARGEM + 46, yy)
     yy += 30
-
-    if (img) {
-      const larg = 150, alt = 150
-      try {
-        doc.setFillColor(...NEBLINA)
-        doc.roundedRect(PW - MARGEM - larg, TOPO, larg, alt, 14, 14, 'F')
-        doc.addImage(img, 'PNG', PW - MARGEM - larg + 8, TOPO + 8, larg - 16, alt - 16)
-      } catch { /* segue sem a ilustração */ }
-    }
 
     // O foco do dia
     paragrafo(d.tema, { tamanho: 10.5, estilo: 'italic', cor: CINZA, entrelinha: 14, depois: 22 })
@@ -271,7 +308,7 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     rotulo('O que você escreveu', CINZACLARO, MARGEM, yy)
     yy += 20
     if (texto) {
-      paragrafo(texto, { tamanho: 14, cor: TINTA, entrelinha: 20, depois: 16 })
+      citacao(texto)
     } else {
       paragrafo('Nenhuma reflexão registrada neste dia.', { tamanho: 12.5, estilo: 'italic', cor: CINZACLARO, depois: 16 })
     }
@@ -280,7 +317,7 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     if (dev) quadroDoEspelho(dev, cor)
 
     // 4. Ação escolhida para as 24 horas
-    if (dev && !dev.alerta && dev.opcoes_24h?.length) acaoDas24h(dev.opcoes_24h, escolha, cor)
+    if (dev && !dev.alerta && dev.opcoes_24h?.length) acaoDas24h(dev.opcoes_24h, escolha, cor, d)
 
     rodape()
   })
@@ -311,19 +348,19 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
       garantir(60)
       rotulo(titulo, ouro, MARGEM, yy)
       yy += 20
-      paragrafo(corpo, { tamanho: 13.5, cor: TINTA, entrelinha: 20, depois: 22 })
+      paragrafo(corpo, { fonte: SERIFA.familia, estilo: 'normal', tamanho: 16, cor: TINTA, entrelinha: 22, depois: 20 })
     })
     rodape()
 
     /* A frase de destaque, sozinha numa página — a citação em tipografia grande. */
     doc.addPage(); fundo(NEBLINA)
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(...TINTA)
+    doc.setFont(SERIFA.familia, SERIFA.destaque); doc.setFontSize(32); doc.setTextColor(...TINTA)
     const linhasFrase = doc.splitTextToSize(`“${limparTexto(historia.frase_destaque)}”`, LARG - 40)
-    const alturaFrase = linhasFrase.length * 34
+    const alturaFrase = linhasFrase.length * 40
     let yFrase = PH / 2 - alturaFrase / 2
-    kicker('Frase de destaque', ouro, CX, yFrase - 40, 'center')
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(...TINTA)
-    linhasFrase.forEach((l) => { doc.text(l, CX, yFrase, { align: 'center' }); yFrase += 34 })
+    kicker('Frase de destaque', ouro, CX, yFrase - 44, 'center')
+    doc.setFont(SERIFA.familia, SERIFA.destaque); doc.setFontSize(32); doc.setTextColor(...TINTA)
+    linhasFrase.forEach((l) => { doc.text(l, CX, yFrase, { align: 'center' }); yFrase += 40 })
     doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.setTextColor(...CINZA)
     doc.text(limparTexto(historia.autor), CX, yFrase + 18, { align: 'center' })
     rodape()
@@ -396,12 +433,25 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     yy += cabeInteiro ? PAD + 4 : 8
   }
 
-  /** As três alternativas das 24 horas, com a escolhida em destaque. */
-  function acaoDas24h(opcoes, escolha, cor) {
+  /**
+   * Ação das 24 horas: as três alternativas, com a escolhida em destaque.
+   * Sem escolha, não há aviso: entra a afirmação institucional de assentimento do dia.
+   */
+  function acaoDas24h(opcoes, escolha, cor, dia) {
+    if (!escolha) {
+      const afirmacao = textoComGenero(dia.assentimento, genero)
+      const altura = 20 + medir(afirmacao, { fonte: SERIFA.familia, estilo: SERIFA.italico, tamanho: 16, entrelinha: 21, larguraUtil: LARG - 22 }) + 8
+      if (yy + altura > LIMITE) novaPaginaDeConteudo()
+      rotulo('Assentimento do dia', cor, MARGEM, yy)
+      yy += 20
+      paragrafo(afirmacao, { fonte: SERIFA.familia, estilo: SERIFA.italico, tamanho: 16, entrelinha: 21, cor: TINTA, recuo: 22, depois: 8 })
+      return
+    }
+
     // A seção fica inteira na mesma página (as três alternativas juntas).
     const alturaSecao = 20
       + opcoes.reduce((soma, o) => soma + 14 + medir(o.texto, { tamanho: 11.5, entrelinha: 16, larguraUtil: LARG - 38 }) + 6, 0)
-      + (escolha ? 0 : 20)
+      - 6 // o respiro depois da última alternativa não precisa caber na página
     const cabeInteira = alturaSecao <= LIMITE - TOPO - 34
     if (cabeInteira && yy + alturaSecao > LIMITE) novaPaginaDeConteudo()
     else if (!cabeInteira) garantir(56)
@@ -411,22 +461,17 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
     opcoes.forEach((o, i) => {
       const numero = i + 1
       const marcada = escolha === numero
-      const apagada = escolha && !marcada
-      const corTexto = apagada ? CINZACLARO : TINTA
+      const corTexto = marcada ? TINTA : CINZACLARO
 
       if (!cabeInteira) garantir(40)
       doc.setFont('helvetica', 'bold'); doc.setFontSize(11)
-      doc.setTextColor(...(marcada ? VERDE : apagada ? CINZACLARO : cor))
+      doc.setTextColor(...(marcada ? VERDE : CINZACLARO))
       doc.text(`[ ${numero} ]`, MARGEM, yy)
       doc.setTextColor(...corTexto)
       doc.text(limparTexto(o.tipo) + (marcada ? '  ·  escolhida' : ''), MARGEM + 38, yy)
       yy += 14
       paragrafo(o.texto, { tamanho: 11.5, cor: corTexto, entrelinha: 16, x: MARGEM, recuo: 38, depois: 6 })
     })
-
-    if (!escolha) {
-      paragrafo('Nenhuma alternativa foi escolhida neste dia.', { tamanho: 11, estilo: 'italic', cor: CINZACLARO, depois: 6 })
-    }
   }
 }
 

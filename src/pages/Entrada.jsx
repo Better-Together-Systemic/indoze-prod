@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import Rodape from '../components/Rodape'
 
 export default function Entrada() {
   const navegar = useNavigate()
@@ -10,6 +11,7 @@ export default function Entrada() {
         <img src="/entrada-fundo.webp" alt="INDOZE — um ovo dourado num ninho entre palmeiras" />
         <button className="entrada-botao" onClick={() => navegar('/entrar')} aria-label="Entrar" />
       </div>
+      <Rodape variante="sobre-arte" />
     </section>
   )
 }

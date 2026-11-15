@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom'
 import { cadastrar, forcaDaSenha, validarEmail, validarWhatsapp } from '../lib/auth'
 import { detectarGenero } from '../lib/linguagem'
 import { LogoIndoze } from '../components/LogoIndoze'
+import Rodape from '../components/Rodape'
+import AceiteLegal from '../components/AceiteLegal'
 
 const CORES_FORCA = ['#e8dcc0', '#d64545', '#e08a2e', '#c8952a', '#2e7d32']
 
@@ -20,6 +22,7 @@ export default function Cadastro() {
   const [pronto, setPronto] = useState(false)
   const [emailTocado, setEmailTocado] = useState(false)
   const [whatsappTocado, setWhatsappTocado] = useState(false)
+  const [aceite, setAceite] = useState(false)
 
   // Palpite educado pelo nome — mas quem manda é a pessoa.
   useEffect(() => {
@@ -32,6 +35,7 @@ export default function Cadastro() {
     !validarEmail(email) &&
     !validarWhatsapp(whatsapp) &&
     forca === 4 &&
+    aceite &&
     !enviando
 
   async function aoEnviar(e) {
@@ -61,6 +65,7 @@ export default function Cadastro() {
             Já confirmei, quero entrar
           </Link>
         </div>
+        <Rodape />
       </div>
     )
   }
@@ -160,6 +165,8 @@ export default function Cadastro() {
           </ul>
         </div>
 
+        <AceiteLegal marcado={aceite} aoMudar={setAceite} />
+
         {erro && <div className="erro-msg" role="alert">{erro}</div>}
 
         <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={!podeCriar}>
@@ -170,6 +177,7 @@ export default function Cadastro() {
           <Link className="link-texto" to="/entrar">Já tenho conta</Link>
         </div>
       </form>
+      <Rodape />
     </div>
   )
 }

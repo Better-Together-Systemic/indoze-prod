@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { definirNovaSenha, forcaDaSenha } from '../lib/auth'
+import Rodape from '../components/Rodape'
 
 const CORES = ['#e8dcc0', '#d64545', '#e08a2e', '#c8952a', '#2e7d32']
 
@@ -49,6 +50,7 @@ export default function NovaSenha() {
           {enviando ? 'Salvando…' : 'Salvar nova senha'}
         </button>
       </form>
+      <Rodape />
     </div>
   )
 }

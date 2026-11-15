@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useNinho } from '../lib/NinhoContext'
 import { confirmarPagamento } from '../lib/pagamento'
 import { LogoIndoze } from '../components/LogoIndoze'
+import Rodape from '../components/Rodape'
 
 /** Para onde a InfinitePay traz a pessoa de volta depois do pagamento. */
 export default function PagamentoRetorno() {
@@ -55,6 +56,7 @@ export default function PagamentoRetorno() {
           <p style={{ color: 'var(--tinta-suave)' }}>Só mais um instante…</p>
         )}
       </div>
+      <Rodape />
     </div>
   )
 }

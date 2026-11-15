@@ -9,6 +9,7 @@ import CompletarPerfil from './pages/CompletarPerfil'
 // eslint-disable-next-line no-unused-vars -- volta a ser usado quando o pagamento for reativado
 import Pagamento from './pages/Pagamento'
 import PagamentoRetorno from './pages/PagamentoRetorno'
+import Legal from './pages/Legal'
 
 /** Só entra no ninho quem tem crachá, já contou o WhatsApp — e já pagou. */
 function Protegida({ children }) {
@@ -55,6 +56,8 @@ export default function App() {
       <Route path="/entrar" element={<SoDeslogado><Login /></SoDeslogado>} />
       <Route path="/criar-ninho" element={<SoDeslogado><Cadastro /></SoDeslogado>} />
       <Route path="/nova-senha" element={<NovaSenha />} />
+      <Route path="/termos" element={<Legal id="termos" />} />
+      <Route path="/privacidade" element={<Legal id="privacidade" />} />
       <Route path="/pagamento/retorno" element={<SoLogado><PagamentoRetorno /></SoLogado>} />
       <Route path="/ninho/*" element={<Protegida><Ninho /></Protegida>} />
       <Route path="*" element={<Navigate to="/" replace />} />
