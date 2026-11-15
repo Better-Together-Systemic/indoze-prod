@@ -25,25 +25,25 @@ export default function MeuNinho() {
     <div className="painel ativa container">
       <h2 className="titulo-painel">Meu Ninho</h2>
       <p className="intro">
-        Aqui ficam guardados os seus indezes: os pequenos gestos de mudança que você
-        escolheu plantar. Cada um é um ovinho de coragem.
+        Aqui fica o seu histórico: as reflexões registradas em cada dia e as conversas
+        com o Espelho da Mente.
       </p>
 
-      {carregando && <p className="intro">Abrindo seu ninho…</p>}
+      {carregando && <p className="intro">Carregando seu histórico…</p>}
 
       {!carregando && vazio && (
         <div className="vazio">
           <div className="emoji">🪺</div>
           <p>
-            Seu ninho ainda está vazio. Conforme você atravessa os dias, planta seus indezes
-            e conversa com o Espelho da Mente, tudo aparece aqui.
+            Seu histórico ainda está vazio. Conforme você conclui os dias e conversa com o
+            Espelho da Mente, tudo aparece aqui.
           </p>
         </div>
       )}
 
       {diasFeitos.length > 0 && (
         <>
-          <h3 className="sub-ninho">Seus indezes plantados</h3>
+          <h3 className="sub-ninho">Suas reflexões registradas</h3>
           <div className="indez-lista">
             {diasFeitos.map((d) => (
               <div className="indez-item" key={d.n}>
@@ -70,9 +70,9 @@ export default function MeuNinho() {
                   <div className="ovo">💬</div>
                   <div className="conteudo">
                     <h4>Dia {c.dia} · {d?.titulo ?? ''}</h4>
-                    <p>Uma conversa guardada, com {trocas} {trocas === 1 ? 'partilha' : 'partilhas'} suas. Toque para reler.</p>
+                    <p>Conversa registrada, com {trocas} {trocas === 1 ? 'mensagem sua' : 'mensagens suas'}. Toque para reler.</p>
                     <div className="data">
-                      guardada em {new Date(c.atualizado_em).toLocaleDateString('pt-BR')} · abrir ›
+                      registrada em {new Date(c.atualizado_em).toLocaleDateString('pt-BR')} · abrir ›
                     </div>
                   </div>
                 </button>
@@ -95,7 +95,7 @@ function LeitorDeConversa({ conversa, aoFechar }) {
         <button className="fechar" onClick={aoFechar} aria-label="Fechar">&times;</button>
         <h2>Dia {conversa.dia} · {d?.titulo}</h2>
         <p style={{ marginTop: -8, color: 'var(--dourado)', fontWeight: 600, fontSize: 15 }}>
-          conversa guardada em {new Date(conversa.atualizado_em).toLocaleDateString('pt-BR')}
+          conversa registrada em {new Date(conversa.atualizado_em).toLocaleDateString('pt-BR')}
         </p>
         <div className="leitor-corpo">
           {(conversa.mensagens ?? []).map((m, i) => (

@@ -4,7 +4,7 @@ const URL_BASE = import.meta.env.VITE_SUPABASE_URL
 
 async function chamar(nomeFuncao, corpo) {
   const { data: { session } } = await supabase.auth.getSession()
-  if (!session) throw new Error('Entre no ninho para continuar.')
+  if (!session) throw new Error('Entre na sua conta para continuar.')
 
   const resposta = await fetch(`${URL_BASE}/functions/v1/${nomeFuncao}`, {
     method: 'POST',

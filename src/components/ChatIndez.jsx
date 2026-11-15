@@ -82,7 +82,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
       await guardarConversa(diaDaConversa, historico)
       setDiaDaConversa(null)
       setHistorico([{ role: 'assistant', content: saudacaoIndez(nome, genero) }])
-      alert('Conversa guardada no seu ninho. 🥚 Você pode reler quando quiser em "Meu Ninho".')
+      alert('Conversa registrada no seu histórico. Você pode reler quando quiser em "Meu Ninho".')
     } catch (e) {
       setErro('Não consegui guardar a conversa: ' + e.message)
     } finally {
@@ -96,8 +96,9 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     <div className="painel ativa container">
       <h2 className="titulo-painel">O Espelho da Mente</h2>
       <p className="intro">
-        O Espelho da Mente é a mentora sistêmica que mora no ninho. Não te dá respostas prontas:
-        escuta, acolhe e faz perguntas que ajudam você a encontrar o que já está dentro de você.
+        O Espelho da Mente é a mentora sistêmica da plataforma. Não entrega respostas prontas:
+        escuta, acolhe e faz perguntas que ajudam você a organizar os pensamentos e encontrar o
+        próximo passo prático.
       </p>
 
       <div className="chat">
@@ -124,7 +125,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
           <div className="barra-concluir" style={{ display: 'flex' }}>
             <span className="rotulo-dia">Conversa sobre o Dia {dia.n} · {dia.titulo}</span>
             <button className="btn-concluir" onClick={concluir} disabled={guardando}>
-              {guardando ? 'Guardando…' : 'Concluir e guardar no meu ninho ✓'}
+              {guardando ? 'Registrando…' : 'Concluir e registrar no histórico ✓'}
             </button>
           </div>
         )}

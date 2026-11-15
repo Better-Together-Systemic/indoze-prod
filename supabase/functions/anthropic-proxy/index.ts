@@ -60,7 +60,8 @@ Deno.serve(async (req) => {
     })
   }
 
-  const { model, max_tokens, system, messages } = corpo ?? {}
+  // output_config é opcional: a tela do dia usa para pedir a devolutiva em JSON (structured outputs).
+  const { model, max_tokens, system, messages, output_config } = corpo ?? {}
   if (!model || !max_tokens || !messages) {
     return new Response(JSON.stringify({ error: 'corpo incompleto' }), {
       status: 400,
@@ -75,7 +76,7 @@ Deno.serve(async (req) => {
       'x-api-key': Deno.env.get('ANTHROPIC_API_KEY') ?? '',
       'anthropic-version': '2023-06-01',
     },
-    body: JSON.stringify({ model, max_tokens, system, messages }),
+    body: JSON.stringify({ model, max_tokens, system, messages, ...(output_config ? { output_config } : {}) }),
   })
 
   const dados = await respostaAnthropic.json()

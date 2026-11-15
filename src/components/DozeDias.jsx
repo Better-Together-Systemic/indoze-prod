@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { DIAS, FASES } from '../data/conteudo'
+import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 import { useNinho } from '../lib/NinhoContext'
 import { estadoDoDia, contarDiasFeitos } from '../lib/linguagem'
+import { gerarDevolutivaDoDia } from '../lib/indez'
 
 export default function DozeDias({ aoConversar }) {
   const { reflexoes } = useNinho()
@@ -13,7 +14,7 @@ export default function DozeDias({ aoConversar }) {
   function tocarNoDia(n) {
     const est = estadoDoDia(n, reflexoes)
     if (est === 'trancado') {
-      setAviso(`🥚 Este ovo ainda está chocando. O Dia ${n} abre assim que você guardar sua reflexão do Dia ${n - 1}. Um de cada vez, no seu tempo.`)
+      setAviso(`🔒 O Dia ${n} é liberado após a conclusão do Dia ${n - 1}. Um dia de cada vez.`)
       setTimeout(() => setAviso(''), 4200)
       return
     }
@@ -23,8 +24,10 @@ export default function DozeDias({ aoConversar }) {
   if (diaAberto) {
     return (
       <DetalheDoDia
+        key={diaAberto}
         n={diaAberto}
         aoVoltar={() => setDiaAberto(null)}
+        aoAvancar={(proximo) => { setDiaAberto(proximo); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
         aoConversar={aoConversar}
       />
     )
@@ -65,7 +68,7 @@ export default function DozeDias({ aoConversar }) {
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => e.key === 'Enter' && tocarNoDia(d.n)}
-                    title={est === 'trancado' ? `Abre quando você concluir o Dia ${d.n - 1}` : undefined}
+                    title={est === 'trancado' ? `Disponível após a conclusão do Dia ${d.n - 1}` : undefined}
                   >
                     {est === 'feito' && <div className="selo">✓</div>}
                     {est === 'trancado' && <div className="selo cadeado">🔒</div>}
@@ -76,11 +79,7 @@ export default function DozeDias({ aoConversar }) {
                     {est === 'feito' && <span className="estado-dia">Concluído e registrado</span>}
                     {est === 'aberto' && <span className="estado-dia agora">Disponível para você hoje</span>}
                     {est === 'trancado' && (
-                      <span className="estado-dia">
-                        {estadoDoDia(d.n - 1, reflexoes) === 'aberto'
-                          ? `Desbloqueia após a conclusão do Dia ${d.n - 1}`
-                          : 'Bloqueado'}
-                      </span>
+                      <span className="estado-dia">Disponível após a conclusão do Dia {d.n - 1}</span>
                     )}
                   </div>
                 )
@@ -123,7 +122,7 @@ function BarraDoLivro({ feitos }) {
       }
     } catch (e) {
       console.error(e)
-      alert('O ninho tropeçou ao montar seu livro. Tente de novo em um instante.')
+      alert('Não foi possível montar o seu documento agora. Tente de novo em um instante.')
     } finally {
       setGerando('')
     }
@@ -133,12 +132,12 @@ function BarraDoLivro({ feitos }) {
     return (
       <div className="barra-livro pronta">
         <div>
-          <strong>🥚 Seu ovo chocou!</strong>
-          <span>Você atravessou os doze dias. Agora seu livro pode nascer.</span>
+          <strong>✓ Metodologia concluída</strong>
+          <span>Você concluiu os doze dias. Agora você pode gerar o seu documento autoral.</span>
         </div>
         <div className="botoes-livro">
           <button className="btn-livro" onClick={() => gerar('jornal')} disabled={!!gerando}>
-            {gerando === 'jornal' ? 'Preparando seu ninho…' : 'Gerar jornal em PDF ✨'}
+            {gerando === 'jornal' ? 'Preparando seu documento…' : 'Gerar jornal em PDF ✨'}
           </button>
           <button className="btn-livro btn-livro-apple" onClick={() => gerar('apple')} disabled={!!gerando}>
             {gerando === 'apple' ? 'Preparando sua edição…' : 'Gerar edição moderna em PDF'}
@@ -165,36 +164,97 @@ function BarraDoLivro({ feitos }) {
 }
 
 /* ------------------------- o dia por dentro ------------------------- */
+/*
+ * Fluxo de cada dia:
+ *   1. Card de introdução (título, ícone, foco do dia)
+ *   2. Pergunta de ativação + [ Registrar Reflexão ]
+ *   3. Devolutiva do Espelho da Mente (tema, movimento, indez agora, fortalecimento)
+ *      + menu [ 1 ] [ 2 ] [ 3 ] para a ação das próximas 24 horas
+ *   4. ✓ Concluído e registrado no seu histórico + [ Avançar para o Próximo Dia ]
+ * A reflexão fica na tabela reflexoes; a devolutiva e a escolha, em devolutivas.
+ */
 
-function DetalheDoDia({ n, aoVoltar, aoConversar }) {
-  const { reflexoes, guardarReflexao } = useNinho()
+function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
+  const {
+    nome, genero, reflexoes, devolutivas,
+    guardarReflexao, guardarDevolutiva, escolherAcao24h,
+  } = useNinho()
   const d = DIAS.find((x) => x.n === n)
   const f = FASES[d.fase]
-  const est = estadoDoDia(n, reflexoes)
+
+  const registrada = Boolean(reflexoes[n]?.trim())
+  const salva = devolutivas[n] ?? null
+  // devolutiva já gerada, mas que ainda não conseguiu ser guardada no banco
+  const [pendente, setPendente] = useState(null)
+  const devolutiva = salva?.devolutiva ?? pendente
+  const escolha = salva?.escolha ?? null
 
   const [texto, setTexto] = useState('')
-  const [salvando, setSalvando] = useState(false)
+  const [etapa, setEtapa] = useState('') // '' | 'gerando' | 'guardando' | 'escolhendo'
   const [erro, setErro] = useState('')
 
-  async function guardar() {
-    if (!texto.trim()) { setErro('Escreva algo antes de guardar. 🥚'); return }
-    const proximo = n + 1 <= 12 ? n + 1 : 12
+  const concluido = registrada && Boolean(salva) && (Boolean(escolha) || Boolean(devolutiva?.alerta))
+
+  /** Gera a devolutiva (se preciso) e guarda no banco. */
+  async function devolverEGuardar(reflexao) {
+    let dev = pendente
+    if (!dev) {
+      setEtapa('gerando')
+      dev = await gerarDevolutivaDoDia({ nome, genero, dia: n, reflexao, reflexoes })
+    }
+    if (!registrada) {
+      setEtapa('guardando')
+      await guardarReflexao(n, reflexao)
+    }
+    setPendente(dev)
+    setEtapa('guardando')
+    await guardarDevolutiva(n, dev)
+    setPendente(null)
+  }
+
+  async function registrar() {
+    if (!texto.trim()) { setErro('Escreva sua reflexão antes de registrar.'); return }
     const ok = window.confirm(
-      `Guardar sua reflexão do Dia ${n} no ninho?\n\n` +
-      `Depois de guardar, este dia fica como memória: você poderá reler sempre que quiser, ` +
-      `mas não poderá mais mudar o texto. E o Dia ${proximo} se abre para você.`
+      `Registrar sua reflexão do Dia ${n}?\n\n` +
+      'Depois de registrada, ela fica no seu histórico: você poderá reler sempre que quiser, ' +
+      'mas não poderá mais alterar o texto.'
     )
     if (!ok) return
-
-    setSalvando(true); setErro('')
+    setErro('')
     try {
-      await guardarReflexao(n, texto)
+      await devolverEGuardar(texto)
     } catch (e) {
       setErro(e.message)
     } finally {
-      setSalvando(false)
+      setEtapa('')
     }
   }
+
+  /** Para dias registrados sem devolutiva (antes desta tela existir, ou se algo falhou). */
+  async function receberDevolutiva() {
+    setErro('')
+    try {
+      await devolverEGuardar(reflexoes[n])
+    } catch (e) {
+      setErro(e.message)
+    } finally {
+      setEtapa('')
+    }
+  }
+
+  async function escolher(numero) {
+    if (!salva || escolha) return
+    setErro(''); setEtapa('escolhendo')
+    try {
+      await escolherAcao24h(n, numero)
+    } catch (e) {
+      setErro('Não consegui registrar sua escolha: ' + e.message)
+    } finally {
+      setEtapa('')
+    }
+  }
+
+  const ocupado = Boolean(etapa)
 
   return (
     <div className="painel ativa container" style={{ '--cor-fase': f.cor, '--cor-fase-bg': f.bg }}>
@@ -203,52 +263,142 @@ function DetalheDoDia({ n, aoVoltar, aoConversar }) {
       </button>
 
       <div className="dia-detalhe">
+        {/* 1. Card de introdução */}
         <div className="emoji-grande">{d.emoji}</div>
         <span className="fase-badge">{f.nome} · Dia {d.n}</span>
         <h2>{d.titulo}</h2>
 
         <div className="bloco">
-          <div className="rotulo">O que a gente vê hoje</div>
+          <div className="rotulo">O foco de hoje</div>
           <p>{d.tema}</p>
         </div>
 
-        <div className="bloco indez">
-          <div className="rotulo">O seu Indez de hoje</div>
-          <p>{d.indez}</p>
+        {/* 2. Pergunta de ativação */}
+        <div className="bloco">
+          <div className="rotulo">Pergunta de ativação</div>
+          <p className="pergunta-ativacao">{textoComGenero(d.pergunta, genero)}</p>
         </div>
 
-        {est === 'feito' ? (
+        {registrada ? (
           <div className="bloco">
-            <div className="rotulo">O que você escreveu</div>
+            <div className="rotulo">Sua reflexão</div>
             <div className="reflexao-guardada">{reflexoes[n]}</div>
-            <div className="nota-guardada">
-              🥚 Guardado no seu ninho. Este dia já chocou — agora ele é memória.
-            </div>
           </div>
         ) : (
           <div className="bloco">
-            <div className="rotulo">Sua reflexão</div>
             <textarea
               className="reflexao"
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder="Escreva aqui, do seu jeito, sem pressa…"
+              placeholder="Escreva aqui a sua reflexão. Uma linha já basta."
               maxLength={5000}
+              disabled={ocupado}
+              aria-label="Sua reflexão"
             />
-            {erro && <div className="erro-msg" role="alert">{erro}</div>}
           </div>
         )}
 
+        {etapa === 'gerando' && (
+          <div className="espelho-aguarde" role="status">O Espelho da Mente está lendo a sua reflexão…</div>
+        )}
+        {erro && <div className="erro-msg" role="alert">{erro}</div>}
+
+        {/* 3. Retorno do Espelho da Mente */}
+        {devolutiva && <Devolutiva dev={devolutiva} />}
+
+        {devolutiva && !devolutiva.alerta && (
+          <div className="bloco">
+            <div className="rotulo">Sua ação para as próximas 24 horas</div>
+            <p className="opcoes-instrucao">
+              {escolha ? 'Esta é a ação que você escolheu:' : 'Escolha uma das alternativas para concluir o dia:'}
+            </p>
+            <div className="opcoes-24h">
+              {devolutiva.opcoes_24h.map((o, i) => {
+                const numero = i + 1
+                const marcada = escolha === numero
+                return (
+                  <button
+                    key={numero}
+                    type="button"
+                    className={`opcao-24h${marcada ? ' escolhida' : ''}${escolha && !marcada ? ' apagada' : ''}`}
+                    onClick={() => escolher(numero)}
+                    disabled={ocupado || Boolean(escolha) || !salva}
+                    aria-pressed={marcada}
+                  >
+                    <span className="opcao-num">[ {numero} ]</span>
+                    <span>
+                      <strong>{o.tipo}</strong>
+                      {o.texto}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 4. Fechamento */}
+        {concluido && <div className="status-concluido">✓ Concluído e registrado no seu histórico</div>}
+
         <div className="dia-acoes">
-          {est !== 'feito' && (
-            <button className="btn btn-ouro" onClick={guardar} disabled={salvando}>
-              {salvando ? 'Guardando…' : 'Salvar reflexão'}
+          {!registrada && (
+            <button className="btn btn-ouro" onClick={registrar} disabled={ocupado}>
+              {etapa === 'gerando' ? 'Aguarde…' : etapa === 'guardando' ? 'Registrando…' : 'Registrar Reflexão'}
             </button>
+          )}
+          {registrada && !salva && (
+            <button className="btn btn-ouro" onClick={receberDevolutiva} disabled={ocupado}>
+              {etapa ? 'Aguarde…' : pendente ? 'Tentar registrar a devolutiva de novo' : 'Receber a devolutiva do Espelho da Mente'}
+            </button>
+          )}
+          {concluido && (
+            n < 12 ? (
+              <button className="btn btn-ouro" onClick={() => aoAvancar(n + 1)}>
+                Avançar para o Próximo Dia →
+              </button>
+            ) : (
+              <button className="btn btn-ouro" onClick={aoVoltar}>
+                Gerar meu Documento Autoral →
+              </button>
+            )
           )}
           <button className="btn btn-linha" onClick={() => aoConversar(n)}>
             Conversar com o Espelho da Mente sobre este dia
           </button>
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** Os 4 blocos da devolutiva (ou o alerta de cuidado, quando houver risco). */
+function Devolutiva({ dev }) {
+  if (dev.alerta) {
+    return (
+      <div className="bloco espelho">
+        <div className="rotulo">Espelho da Mente</div>
+        <p className="espelho-alerta">{dev.alerta}</p>
+      </div>
+    )
+  }
+  return (
+    <div className="bloco espelho">
+      <div className="rotulo">Espelho da Mente</div>
+      <div className="espelho-item">
+        <h4>Tema</h4>
+        <p>{dev.tema}</p>
+      </div>
+      <div className="espelho-item">
+        <h4>Movimento</h4>
+        <p>{dev.movimento}</p>
+      </div>
+      <div className="espelho-item indez-agora">
+        <h4>Indez agora</h4>
+        <p>{dev.indez_agora}</p>
+      </div>
+      <div className="espelho-item">
+        <h4>Fortalecimento</h4>
+        <p>{dev.fortalecimento}</p>
       </div>
     </div>
   )

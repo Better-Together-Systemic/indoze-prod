@@ -38,7 +38,7 @@ export async function buscarPerfil() {
 
 export async function atualizarPerfil({ nome, instagram, genero }) {
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Você precisa entrar no ninho primeiro.')
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
   const { data, error } = await supabase
     .from('perfis')
@@ -57,7 +57,7 @@ export async function definirWhatsapp(whatsapp) {
   if (erro) throw new Error(erro)
 
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Você precisa entrar no ninho primeiro.')
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
   const { data, error } = await supabase
     .from('perfis')
@@ -92,7 +92,7 @@ export async function buscarReflexoes() {
  */
 export async function guardarReflexao(dia, texto) {
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Você precisa entrar no ninho primeiro.')
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
   const limpo = (texto ?? '').trim()
   if (!limpo) throw new Error('Escreva algo antes de guardar.')
@@ -107,10 +107,57 @@ export async function guardarReflexao(dia, texto) {
 
   if (error) {
     // 23505 = tentou guardar duas vezes o mesmo dia
-    if (error.code === '23505') throw new Error('Este dia já foi guardado no seu ninho.')
+    if (error.code === '23505') throw new Error('A reflexão deste dia já foi registrada.')
     throw error
   }
   return data
+}
+
+/* ------------------------------- DEVOLUTIVAS ------------------------------- */
+
+/**
+ * As devolutivas do Espelho da Mente, no formato
+ * { 1: { devolutiva: {...}, escolha: 1|2|3|null }, ... }
+ */
+export async function buscarDevolutivas() {
+  const { data, error } = await supabase
+    .from('devolutivas')
+    .select('dia, devolutiva, escolha_24h')
+    .order('dia')
+
+  if (error) throw error
+
+  const mapa = {}
+  for (const r of data ?? []) mapa[r.dia] = { devolutiva: r.devolutiva, escolha: r.escolha_24h ?? null }
+  return mapa
+}
+
+/** Guarda a devolutiva do dia (uma por dia; depois de guardada, não muda). */
+export async function guardarDevolutiva(dia, devolutiva) {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
+  if (!Number.isInteger(dia) || dia < 1 || dia > 12) throw new Error('Dia inválido.')
+
+  const { error } = await supabase
+    .from('devolutivas')
+    .insert({ usuario_id: user.id, dia, devolutiva })
+
+  // 23505 = já existe devolutiva para este dia: a que está guardada vale
+  if (error && error.code !== '23505') throw error
+}
+
+/** Grava a ação escolhida para as próximas 24 horas (1, 2 ou 3). */
+export async function guardarEscolha24h(dia, escolha) {
+  if (![1, 2, 3].includes(escolha)) throw new Error('Escolha inválida.')
+
+  const { data, error } = await supabase
+    .from('devolutivas')
+    .update({ escolha_24h: escolha })
+    .eq('dia', dia)
+    .select('dia')
+
+  if (error) throw error
+  if (!data?.length) throw new Error('Não encontrei a devolutiva deste dia para registrar sua escolha.')
 }
 
 /* -------------------------------- CONVERSAS -------------------------------- */
@@ -139,7 +186,7 @@ export async function buscarConversaDoDia(dia) {
 /** Guarda (ou atualiza) a conversa de um dia. Conversa pode ser retomada. */
 export async function guardarConversa(dia, mensagens) {
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Você precisa entrar no ninho primeiro.')
+  if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
   const { data, error } = await supabase
     .from('conversas')

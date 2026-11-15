@@ -31,7 +31,7 @@ export default function CompletarPerfil() {
         </div>
         <h2>Só mais um passo</h2>
         <p style={{ marginBottom: 20, color: 'var(--tinta-suave)' }}>
-          O Google não nos conta seu WhatsApp — e a gente usa ele pra te acompanhar na jornada.
+          O login com Google não informa o seu WhatsApp. Precisamos dele para acompanhar você ao longo da metodologia.
         </p>
 
         <div className="campo">
@@ -46,7 +46,7 @@ export default function CompletarPerfil() {
         {erro && <div className="erro-msg" role="alert">{erro}</div>}
 
         <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={enviando}>
-          {enviando ? 'Guardando…' : 'Entrar no ninho'}
+          {enviando ? 'Salvando…' : 'Continuar'}
         </button>
 
         <div style={{ textAlign: 'center', marginTop: 18 }}>

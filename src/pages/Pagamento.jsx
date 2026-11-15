@@ -44,7 +44,7 @@ export default function Pagamento() {
         </div>
         <h2>Falta um passo para entrar</h2>
         <p style={{ marginBottom: 20, color: 'var(--tinta-suave)' }}>
-          Seu cadastro está pronto. Para abrir o ninho, garanta seu acesso com o pagamento.
+          Seu cadastro está pronto. Para acessar a plataforma, conclua o pagamento.
         </p>
 
         {erro && <div className="erro-msg" role="alert">{erro}</div>}

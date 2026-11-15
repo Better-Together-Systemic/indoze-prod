@@ -486,6 +486,53 @@ textarea.reflexao{
 textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff}
 .dia-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
 
+/* fluxo do dia: pergunta, devolutiva do Espelho, ação de 24 horas */
+.pergunta-ativacao{
+  font-weight:700;color:var(--tinta)!important;
+  border-left:3px solid var(--cor-fase,var(--dourado));padding-left:16px;
+}
+.espelho-aguarde{
+  margin:8px 0 16px;padding:14px 18px;border-radius:var(--raio-m);
+  background:rgba(63,157,184,.08);color:var(--tinta);font-size:16px;
+}
+.bloco.espelho{
+  background:var(--areia);border-radius:var(--raio-m);padding:22px clamp(18px,3vw,26px);
+  border:1px solid var(--linha);
+}
+.bloco.espelho .rotulo{color:var(--ciano)}
+.espelho-item + .espelho-item{margin-top:18px}
+.espelho-item h4{
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--cor-fase,var(--dourado));margin-bottom:4px;
+}
+.espelho-item p{font-size:var(--txt-base)!important;line-height:1.65}
+.espelho-item.indez-agora{
+  background:rgba(63,157,184,.08);border-left:3px solid var(--ciano);
+  border-radius:var(--raio-s);padding:14px 16px;
+}
+.espelho-item.indez-agora h4{color:var(--ciano)}
+.espelho-alerta{white-space:pre-wrap}
+.opcoes-instrucao{font-size:var(--txt-base)!important;color:var(--tinta-suave)!important;margin-bottom:12px}
+.opcoes-24h{display:grid;gap:10px}
+.opcao-24h{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;text-align:left;
+  width:100%;padding:16px 18px;border-radius:var(--raio-m);cursor:pointer;
+  background:var(--papel);border:1.5px solid var(--linha);
+  font:inherit;font-size:17px;line-height:1.55;color:var(--tinta);
+  transition:border-color .15s,background .15s;
+}
+.opcao-24h strong{display:block;font-size:14px;letter-spacing:.03em;color:var(--tinta-suave);margin-bottom:2px}
+.opcao-24h .opcao-num{font-weight:800;color:var(--dourado);white-space:nowrap}
+.opcao-24h:hover:not(:disabled){border-color:var(--dourado);background:rgba(184,134,58,.05)}
+.opcao-24h:disabled{cursor:default}
+.opcao-24h.escolhida{border-color:var(--verde);background:rgba(47,168,79,.07)}
+.opcao-24h.escolhida .opcao-num{color:var(--verde)}
+.opcao-24h.apagada{opacity:.45}
+.status-concluido{
+  margin-top:22px;padding:14px 18px;border-radius:var(--raio-m);
+  background:rgba(47,168,79,.09);color:var(--verde);font-weight:700;font-size:17px;
+}
+
 /* chat com o Indez */
 .chat{
   background:var(--papel);border-radius:var(--raio-xl);

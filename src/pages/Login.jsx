@@ -32,7 +32,7 @@ export default function Login() {
     setErro(''); setEnviando(true)
     try {
       await pedirNovaSenha(email)
-      setAviso('Enviamos um caminho de volta para o seu e-mail. Olhe a caixa de entrada.')
+      setAviso('Enviamos um link para redefinir sua senha. Verifique sua caixa de entrada.')
     } catch (err) {
       setErro(err.message)
     } finally {
@@ -46,7 +46,7 @@ export default function Login() {
         <div style={{ textAlign: 'center', marginBottom: 8 }}>
           <LogoIndoze variante="topo" />
         </div>
-        <h2>Entrar no ninho</h2>
+        <h2>Entrar na plataforma</h2>
 
         <div className="campo">
           <label htmlFor="login-email">E-mail</label>

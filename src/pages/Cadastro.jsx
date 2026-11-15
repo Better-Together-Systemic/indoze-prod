@@ -55,7 +55,7 @@ export default function Cadastro() {
           <div style={{ fontSize: 52, textAlign: 'center' }}>🥚</div>
           <h2>Está quase pronto</h2>
           <p>
-            Mandamos um e-mail para <strong>{email}</strong>. Abra e confirme.
+            Enviamos um e-mail para <strong>{email}</strong>. Abra a mensagem e confirme o seu cadastro.
           </p>
           <Link className="btn btn-ouro" style={{ width: '100%', textAlign: 'center', marginTop: 20 }} to="/entrar">
             Já confirmei, quero entrar
@@ -71,7 +71,7 @@ export default function Cadastro() {
         <div style={{ textAlign: 'center', marginBottom: 8 }}>
           <LogoIndoze variante="topo" />
         </div>
-        <h2>Faça seu ninho</h2>
+        <h2>Crie sua conta</h2>
 
         <div className="campo">
           <label htmlFor="cad-nome">Seu nome completo</label>
@@ -153,7 +153,7 @@ export default function Cadastro() {
             <span style={{ width: `${forca * 25}%`, background: CORES_FORCA[forca] }} />
           </div>
           <ul className="requisitos">
-            <li className={senha.length >= 8 ? 'ok' : ''}>pelo menos 8 letras</li>
+            <li className={senha.length >= 8 ? 'ok' : ''}>pelo menos 8 caracteres</li>
             <li className={/[A-Z]/.test(senha) ? 'ok' : ''}>uma letra maiúscula</li>
             <li className={/[0-9]/.test(senha) ? 'ok' : ''}>um número</li>
             <li className={/[^A-Za-z0-9]/.test(senha) ? 'ok' : ''}>um símbolo (!@#$...)</li>
@@ -163,7 +163,7 @@ export default function Cadastro() {
         {erro && <div className="erro-msg" role="alert">{erro}</div>}
 
         <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={!podeCriar}>
-          {enviando ? 'Preparando seu ninho…' : 'Criar minha conta'}
+          {enviando ? 'Criando sua conta…' : 'Criar minha conta'}
         </button>
 
         <div style={{ textAlign: 'center', marginTop: 18 }}>

@@ -41,7 +41,7 @@ function TelaCarregando() {
   return (
     <div className="tela-carregando">
       <div className="ovo-pulsando" aria-hidden="true">🥚</div>
-      <p>Abrindo seu ninho…</p>
+      <p>Carregando…</p>
     </div>
   )
 }

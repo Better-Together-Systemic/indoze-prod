@@ -29,7 +29,7 @@ export default function NovaSenha() {
       <form className="modal" onSubmit={aoEnviar}>
         <h2>Uma senha nova</h2>
         <p style={{ marginBottom: 20, color: 'var(--tinta-suave)' }}>
-          Escolha uma chave nova para o seu ninho.
+          Escolha uma nova senha para a sua conta.
         </p>
         <div className="campo">
           <label htmlFor="ns">Nova senha</label>
@@ -46,7 +46,7 @@ export default function NovaSenha() {
         </div>
         {erro && <div className="erro-msg" role="alert">{erro}</div>}
         <button className="btn btn-ouro" style={{ width: '100%' }} type="submit" disabled={forca < 4 || enviando}>
-          {enviando ? 'Guardando…' : 'Guardar nova senha'}
+          {enviando ? 'Salvando…' : 'Salvar nova senha'}
         </button>
       </form>
     </div>

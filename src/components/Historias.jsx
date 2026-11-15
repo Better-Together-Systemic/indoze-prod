@@ -5,7 +5,7 @@ export default function Historias() {
     <div className="painel ativa container">
       <h2 className="titulo-painel">Histórias</h2>
       <p className="intro">
-        Pessoas que já atravessaram os doze dias. Quem chega no ninho vê que outros já voaram daqui.
+        Relatos de pessoas que já concluíram os doze dias.
       </p>
       <div className="grade-depoimentos">
         {DEPOIMENTOS.map((d, i) => (

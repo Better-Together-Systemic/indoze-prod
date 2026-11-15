@@ -96,7 +96,7 @@ export default function Ninho() {
           </button>
           {menuAberto && (
             <div className="menu-perfil ativa">
-              <button onClick={aoSair}>Sair do ninho</button>
+              <button onClick={aoSair}>Sair</button>
             </div>
           )}
         </div>
@@ -110,7 +110,7 @@ export default function Ninho() {
           </button>
           {menuAberto && (
             <div className="menu-perfil ativa" style={{ left: 'auto', right: 0, bottom: 'auto', top: 'calc(100% + 8px)' }}>
-              <button onClick={aoSair}>Sair do ninho</button>
+              <button onClick={aoSair}>Sair</button>
             </div>
           )}
         </div>

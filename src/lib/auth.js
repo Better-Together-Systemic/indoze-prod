@@ -81,7 +81,7 @@ export async function definirNovaSenha(senha) {
 
 /** Mesmas regras da tela: 8+ letras, maiúscula, número e símbolo. */
 export function validarSenha(senha) {
-  if (!senha || senha.length < 8) return 'A senha precisa de pelo menos 8 letras.'
+  if (!senha || senha.length < 8) return 'A senha precisa de pelo menos 8 caracteres.'
   if (!/[A-Z]/.test(senha)) return 'A senha precisa de uma letra maiúscula.'
   if (!/[0-9]/.test(senha)) return 'A senha precisa de um número.'
   if (!/[^A-Za-z0-9]/.test(senha)) return 'A senha precisa de um símbolo (!@#$...).'
@@ -120,8 +120,8 @@ function traduzirErro(error) {
   const m = (error?.message ?? '').toLowerCase()
   if (m.includes('invalid login credentials')) return new Error('E-mail ou senha não conferem.')
   if (m.includes('email not confirmed')) return new Error('Confirme seu e-mail antes de entrar. Olhe sua caixa de entrada.')
-  if (m.includes('user already registered')) return new Error('Este e-mail já tem um ninho. Tente entrar.')
-  if (m.includes('rate limit') || m.includes('too many')) return new Error('Muitas tentativas. Respire um pouco e tente de novo.')
-  if (m.includes('password')) return new Error('Senha fraca demais. Use 8+ letras, uma maiúscula, um número e um símbolo.')
+  if (m.includes('user already registered')) return new Error('Este e-mail já tem uma conta. Tente entrar.')
+  if (m.includes('rate limit') || m.includes('too many')) return new Error('Muitas tentativas. Aguarde alguns minutos e tente de novo.')
+  if (m.includes('password')) return new Error('Senha fraca. Use pelo menos 8 caracteres, com uma letra maiúscula, um número e um símbolo.')
   return new Error(error?.message ?? 'Algo não saiu como esperado. Tente de novo.')
 }

@@ -1,6 +1,23 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { supabase } from './supabase'
-import { buscarPerfil, buscarReflexoes, guardarReflexao as salvarNoBanco } from './dados'
+import {
+  buscarPerfil,
+  buscarReflexoes,
+  guardarReflexao as salvarNoBanco,
+  buscarDevolutivas,
+  guardarDevolutiva as salvarDevolutivaNoBanco,
+  guardarEscolha24h,
+} from './dados'
+
+/** Se a tabela de devolutivas ainda não existir no banco, o ninho segue funcionando sem elas. */
+async function buscarDevolutivasSemQuebrar() {
+  try {
+    return await buscarDevolutivas()
+  } catch (e) {
+    console.error('Não consegui buscar as devolutivas (a migração 005 já rodou?):', e)
+    return {}
+  }
+}
 
 const NinhoContext = createContext(null)
 
@@ -12,6 +29,7 @@ export function NinhoProvider({ children }) {
   const [sessao, setSessao] = useState(null)
   const [perfil, setPerfil] = useState(null)
   const [reflexoes, setReflexoes] = useState({})
+  const [devolutivas, setDevolutivas] = useState({})
   const [carregando, setCarregando] = useState(true)
 
   // Escuta o login: se a pessoa sai numa aba, sai em todas.
@@ -30,6 +48,7 @@ export function NinhoProvider({ children }) {
       if (!session) {
         setPerfil(null)
         setReflexoes({})
+        setDevolutivas({})
         setCarregando(false)
       }
     })
@@ -45,10 +64,11 @@ export function NinhoProvider({ children }) {
     ;(async () => {
       setCarregando(true)
       try {
-        const [p, r] = await Promise.all([buscarPerfil(), buscarReflexoes()])
+        const [p, r, dv] = await Promise.all([buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar()])
         if (!vivo) return
         setPerfil(p)
         setReflexoes(r)
+        setDevolutivas(dv)
       } catch (e) {
         console.error('Não consegui abrir seu ninho:', e)
       } finally {
@@ -65,16 +85,32 @@ export function NinhoProvider({ children }) {
     setReflexoes((atual) => ({ ...atual, [dia]: texto.trim() }))
   }, [])
 
+  /** Guarda a devolutiva do Espelho e relê do banco (se já havia uma, vale a guardada). */
+  const guardarDevolutiva = useCallback(async (dia, devolutiva) => {
+    await salvarDevolutivaNoBanco(dia, devolutiva)
+    setDevolutivas((atual) => ({ ...atual, [dia]: { devolutiva, escolha: null } }))
+    const dv = await buscarDevolutivasSemQuebrar()
+    if (dv[dia]) setDevolutivas(dv)
+  }, [])
+
+  /** Registra a ação escolhida para as próximas 24 horas: 1, 2 ou 3. */
+  const escolherAcao24h = useCallback(async (dia, escolha) => {
+    await guardarEscolha24h(dia, escolha)
+    setDevolutivas((atual) => ({ ...atual, [dia]: { ...atual[dia], escolha } }))
+  }, [])
+
   const recarregar = useCallback(async () => {
-    const [p, r] = await Promise.all([buscarPerfil(), buscarReflexoes()])
+    const [p, r, dv] = await Promise.all([buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar()])
     setPerfil(p)
     setReflexoes(r)
+    setDevolutivas(dv)
   }, [])
 
   const valor = {
     sessao,
     perfil,
     reflexoes,
+    devolutivas,
     carregando,
     logado: Boolean(sessao),
     genero: perfil?.genero ?? 'n',
@@ -86,6 +122,8 @@ export function NinhoProvider({ children }) {
       sessao?.user?.user_metadata?.full_name?.trim() ||
       '',
     guardarReflexao,
+    guardarDevolutiva,
+    escolherAcao24h,
     recarregar,
     setPerfil,
   }
