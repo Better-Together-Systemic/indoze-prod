@@ -10,34 +10,40 @@ export default function Sala() {
     <div className="painel ativa container">
       <h2 className="titulo-painel">A Sala</h2>
       <p className="intro">
-        Aqui é onde tudo começa. Pense nesta sala como a entrada de um ninho quentinho:
-        antes de chocar seus próprios ovos, você conhece o que vai te acompanhar nos doze dias.
+        Aqui é onde tudo começa. Este espaço foi criado para você organizar seus pensamentos e encontrar
+        direção prática: antes de iniciar seus doze dias, você conhece a estrutura e os pilares que vão
+        acompanhar a sua experiência.
       </p>
       <div className="grade-cards">
         <div className="card">
-          <div className="icone">🥚</div>
+          <div className="icone">🪺</div>
           <h3>O Ninho, o Indez e o Espelho</h3>
-          <p>O ninho é esta plataforma: um lugar seguro. Na roça, o Indez é o ovo deixado no ninho para a galinha continuar botando no mesmo lugar — aqui, ele é cada pequena ação concreta que você leva para o seu dia e que te faz voltar ao ninho. E o Espelho da Mente é a inteligência que conversa com você e te ajuda a chocar suas próprias descobertas.</p>
+          <p><strong>O Ninho:</strong> Esta plataforma. Um ambiente seguro e reservado para a sua história ganhar forma e clareza.</p>
+          <p><strong>O Indez:</strong> A pequena ação concreta que você faz para materializar, para você conseguir o que tanto deseja. Inspirado na sabedoria da roça, é um gesto simples no mundo real que sinaliza para a vida que um novo ciclo começou.</p>
+          <p><strong>O Espelho da Mente:</strong> Você pode aprender a questionar olhando para o seu dia a dia, organizando os pensamentos e desatando nós internos.</p>
         </div>
         <div className="card">
-          <div className="icone">❓</div>
+          <div className="icone">🔍</div>
           <h3>As 4 Perguntas</h3>
-          <p>Como uma lanterninha que ilumina o escuro, o Espelho da Mente faz quatro perguntas simples que ajudam a desatar os nós dos pensamentos que doem.</p>
+          <p>Baseado no método de Byron Katie, o Espelho da Mente conduz a sua reflexão através de quatro perguntas investigativas fundamentais. Elas desconstroem as histórias dolorosas que a mente insiste em contar e devolvem a sua paz diante da realidade.</p>
         </div>
         <div className="card">
-          <div className="icone">🌱</div>
-          <h3>O Dedo Verde</h3>
-          <p>Igual ao menino Tistu, que fazia flores nascerem onde tocava, você vai descobrir a sua capacidade de nutrir, fazer florescer e trazer vida nova aos projetos adormecidos.</p>
+          <div className="icone">🌿</div>
+          <h3>O Toque de Tistu</h3>
+          <p>Inspirado na obra de Maurice Druon, você vai descobrir que os conflitos e a aridez da rotina não se resolvem no confronto, e sim na presença consciente. Onde o adulto coloca a sua atenção com verdade, a vida floresce.</p>
         </div>
         <div className="card">
           <div className="icone">📖</div>
-          <h3>O Livro Final</h3>
-          <p>No último dia, tudo o que você escreveu vira um livro só seu — feito com as suas próprias palavras. Um ovo que virou vida.</p>
+          <h3>O Seu Registro Final</h3>
+          <p>No décimo segundo dia, tudo o que você escreveu e organizou se transforma em um documento autoral. As suas palavras deixam de se perder no vento e viram um registro concreto da sua própria história.</p>
         </div>
         <div className="card">
-          <div className="icone">🫂</div>
+          <div className="icone">👥</div>
           <h3>Encontros ao Vivo</h3>
-          <p>Três momentos junto com outras pessoas: "Limpando a Lente" (após o Dia 4), "A Força da Raiz" (após o Dia 8) e "O INDOZE que Nasceu" (no Dia 12).</p>
+          <p>Três encontros práticos em grupo para aprofundar o seu processo:</p>
+          <p><strong>Limpando a Lente:</strong> Integrando a fase da mente (após o Dia 4).</p>
+          <p><strong>A Força da Raiz:</strong> Reconhecendo a bagagem e o sistema familiar (após o Dia 8).</p>
+          <p><strong>O INDOZE que Nasceu:</strong> A celebração da experiência e a colheita dos resultados (no Dia 12).</p>
         </div>
         <div className="card">
           <div className="icone">🕊️</div>

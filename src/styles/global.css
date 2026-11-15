@@ -365,6 +365,7 @@ input,textarea{font-family:inherit;color:var(--tinta)}
 }
 .card h3{font-size:20px;color:var(--tinta);margin-bottom:8px;font-weight:700}
 .card p{font-size:16px;color:var(--tinta-suave);line-height:1.55}
+.card p + p{margin-top:10px}
 
 /* barra do livro em PDF */
 .barra-livro{
