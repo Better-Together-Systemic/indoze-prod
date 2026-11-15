@@ -46,7 +46,7 @@ export default function Sala() {
           <p><strong>O INDOZE que Nasceu:</strong> A celebração da experiência e a colheita dos resultados (no Dia 12).</p>
         </div>
         <div className="card">
-          <div className="icone">🕊️</div>
+          <div className="icone">🧭</div>
           <h3>{acolhida.titulo}</h3>
           <p>{acolhida.texto}</p>
         </div>

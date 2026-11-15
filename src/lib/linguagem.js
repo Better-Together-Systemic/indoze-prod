@@ -44,21 +44,14 @@ export function g(genero, masc, fem, neutro) {
 }
 
 /** Texto do card "Você não está sozinha" — reescrito no neutro para soar natural. */
+// eslint-disable-next-line no-unused-vars
 export function textoAcolhida(genero) {
-  if (genero === 'n') {
-    return {
-      titulo: 'Você não está só',
-      texto:
-        'Ninguém aprende sem companhia. Sua família, seus antepassados e você ' +
-        'estão todos incluídos neste ninho. Aqui você existe, faz parte e pode se sentir em segurança.',
-    }
-  }
   return {
-    titulo: `Você não está ${g(genero, 'sozinho', 'sozinha')}`,
+    titulo: 'Você Nunca Está Só',
     texto:
-      `Ninguém aprende ${g(genero, 'sozinho', 'sozinha')}. Sua família, seus antepassados e você mesmo ` +
-      `estão todos incluídos neste ninho. Aqui você existe, está ${g(genero, 'incluído', 'incluída')} ` +
-      `e pode se sentir ${g(genero, 'seguro', 'segura')}.`,
+      'Nenhum graveto sozinho constrói um ninho. Toda história carrega a força de quem veio antes de você, ' +
+      'as suas raízes e a sua dignidade. Aqui, você tem oportunidade de acompanhar sua trajetória e ' +
+      'perceber o que pode fazer diferente.',
   }
 }
 
