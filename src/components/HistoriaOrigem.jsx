@@ -105,7 +105,7 @@ const CAPITULOS = [
         itens: [
           ['BYRON KATIE', '— a Investigação do Pensamento: o motor dos 12 dias, com as 4 perguntas centrais para desafiar e reestruturar crenças.'],
           ['PEDAGOGIA SISTÊMICA', '— a base estrutural, honrando a ancestralidade e organizando o pertencimento.'],
-          ['QUEM LEVAMOS PARA A ESCOLA?', '— o livro e a filosofia de Ana Soligo, compreendendo as bagagens invisíveis que cada ser carrega.'],
+          ['QUEM LEVAMOS PARA A ESCOLA?', '— o livro e a filosofia de Olinda Guedes, compreendendo as bagagens invisíveis que cada ser carrega.'],
           ['O DEDO VERDE', '— a capacidade de nutrir, fazer florescer e trazer vida nova aos projetos adormecidos.'],
         ],
       },
