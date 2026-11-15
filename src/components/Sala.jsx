@@ -4,6 +4,7 @@ import { textoAcolhida } from '../lib/linguagem'
 export default function Sala() {
   const { genero } = useNinho()
   const acolhida = textoAcolhida(genero)
+  
 
   return (
     <div className="painel ativa container">
