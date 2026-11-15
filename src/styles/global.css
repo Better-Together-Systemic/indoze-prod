@@ -374,7 +374,19 @@ input,textarea{font-family:inherit;color:var(--tinta)}
   border:1px solid var(--linha);
 }
 .barra-livro.pronta{border-color:rgba(47,168,79,.35);background:rgba(47,168,79,.06)}
-.barra-livro.pendente{border-color:rgba(184,134,58,.4);background:rgba(184,134,58,.06)}
+.encerramento{
+  margin-top:8px;padding:22px 26px;border-radius:var(--raio-l);
+  border:1px solid rgba(184,134,58,.4);background:rgba(184,134,58,.06);
+}
+.encerramento.pronto{border-color:rgba(47,168,79,.35);background:rgba(47,168,79,.06)}
+.encerramento strong{display:block;font-size:18px;color:var(--tinta);margin-bottom:4px;font-weight:700}
+.encerramento span{font-size:15px;color:var(--tinta-suave)}
+.encerramento .dia-acoes{margin-top:14px}
+.documento-autoral{
+  margin-top:22px;padding:clamp(20px,3vw,28px);border-radius:var(--raio-m);
+  border:1px solid rgba(47,168,79,.35);background:rgba(47,168,79,.06);
+}
+.ancora-rolagem{scroll-margin-top:84px}
 .barra-livro strong{display:block;font-size:18px;color:var(--tinta);margin-bottom:4px;font-weight:700}
 .barra-livro span{font-size:15px;color:var(--tinta-suave)}
 .btn-livro{

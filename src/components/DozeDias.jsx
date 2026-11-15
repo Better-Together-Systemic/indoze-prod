@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 import { useNinho } from '../lib/NinhoContext'
 import { estadoDoDia, contarDiasFeitos } from '../lib/linguagem'
@@ -10,6 +10,7 @@ import CartaoHistoria from './CartaoHistoria'
 export default function DozeDias({ aoConversar }) {
   const { reflexoes } = useNinho()
   const [diaAberto, setDiaAberto] = useState(null)
+  const [focarHistoria, setFocarHistoria] = useState(false)
   const [aviso, setAviso] = useState('')
 
   const feitos = contarDiasFeitos(reflexoes)
@@ -21,7 +22,13 @@ export default function DozeDias({ aoConversar }) {
       setTimeout(() => setAviso(''), 4200)
       return
     }
+    setFocarHistoria(false)
     setDiaAberto(n)
+  }
+
+  function abrirHistoriaNoDia12() {
+    setFocarHistoria(true)
+    setDiaAberto(12)
   }
 
   if (diaAberto) {
@@ -29,6 +36,7 @@ export default function DozeDias({ aoConversar }) {
       <DetalheDoDia
         key={diaAberto}
         n={diaAberto}
+        focarHistoria={focarHistoria}
         aoVoltar={() => setDiaAberto(null)}
         aoAvancar={(proximo) => { setDiaAberto(proximo); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
         aoConversar={aoConversar}
@@ -47,7 +55,7 @@ export default function DozeDias({ aoConversar }) {
         investigação consciente e um passo prático na realidade.
       </p>
 
-      <BarraDoLivro feitos={feitos} aoAbrirDia12={() => setDiaAberto(12)} />
+      <BarraDeProgresso feitos={feitos} />
 
       {aviso && <div className="aviso-trancado aparece">{aviso}</div>}
 
@@ -91,6 +99,73 @@ export default function DozeDias({ aoConversar }) {
           </div>
         )
       })}
+
+      {/* Encerramento: logo abaixo do Dia 12 — primeiro a história, depois o PDF */}
+      <EncerramentoDaJornada aoRegistrarHistoria={abrirHistoriaNoDia12} />
+    </div>
+  )
+}
+
+/** Dia 12 concluído = reflexão registrada + ação das 24 horas escolhida (ou devolutiva de alerta). */
+function dia12Concluido(reflexoes, devolutivas) {
+  const r = devolutivas[12]
+  return Boolean(reflexoes[12]?.trim()) && Boolean(r) && (Boolean(r.escolha) || Boolean(r.devolutiva?.alerta))
+}
+
+/** Gera o Documento Autoral em PDF (edição moderna). */
+function useDocumentoAutoral() {
+  const { nome, genero, reflexoes, devolutivas, historia } = useNinho()
+  const [gerando, setGerando] = useState(false)
+
+  async function gerar() {
+    setGerando(true)
+    try {
+      // o gerador só é baixado quando alguém realmente vai gerar o documento
+      const { gerarLivroPDFApple } = await import('../lib/livroPdfApple')
+      await gerarLivroPDFApple({ nome, genero, reflexoes, devolutivas, historia })
+    } catch (e) {
+      console.error(e)
+      alert('Não foi possível montar o seu documento agora. Tente de novo em um instante.')
+    } finally {
+      setGerando(false)
+    }
+  }
+
+  return { gerar, gerando }
+}
+
+/** O botão do PDF (aparece só depois da história registrada). */
+function BotaoDocumento() {
+  const { gerar, gerando } = useDocumentoAutoral()
+  return (
+    <button className="btn btn-ouro" onClick={gerar} disabled={gerando}>
+      {gerando ? 'Preparando o seu documento…' : 'Gerar meu Documento Autoral (PDF)'}
+    </button>
+  )
+}
+
+/** Bloco abaixo do Dia 12 na lista: registrar a história → gerar o PDF. */
+function EncerramentoDaJornada({ aoRegistrarHistoria }) {
+  const { reflexoes, devolutivas, historia } = useNinho()
+  if (!dia12Concluido(reflexoes, devolutivas)) return null
+
+  return (
+    <div className={`encerramento${historia ? ' pronto' : ''}`}>
+      {historia ? (
+        <>
+          <strong>✓ Sua história foi registrada</strong>
+          <span>O seu Documento Autoral está pronto para ser gerado.</span>
+          <div className="dia-acoes"><BotaoDocumento /></div>
+        </>
+      ) : (
+        <>
+          <strong>Seu percurso de 12 dias foi concluído</strong>
+          <span>Registre a sua história. Em seguida, você poderá gerar o seu Documento Autoral.</span>
+          <div className="dia-acoes">
+            <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -106,81 +181,18 @@ function gruposPorFase(dias) {
   return grupos
 }
 
-/* ------------------------- a barra do livro ------------------------- */
+/* ------------------------- a barra de progresso ------------------------- */
 
-function BarraDoLivro({ feitos, aoAbrirDia12 }) {
-  const { nome, genero, reflexoes, devolutivas, historia } = useNinho()
-
-  // A ordem é: 12 dias concluídos (o Dia 12 com a ação das 24 horas escolhida)
-  // → história registrada no Dia 12 → Documento Autoral em PDF.
-  const registroDia12 = devolutivas[12]
-  const dia12Concluido = Boolean(reflexoes[12]?.trim()) && Boolean(registroDia12) &&
-    (Boolean(registroDia12.escolha) || Boolean(registroDia12.devolutiva?.alerta))
-  const [gerando, setGerando] = useState('')
-
-  async function gerar(estilo) {
-    setGerando(estilo)
-    try {
-      if (estilo === 'apple') {
-        // o gerador só é baixado quando alguém realmente vai gerar o livro
-        const { gerarLivroPDFApple } = await import('../lib/livroPdfApple')
-        await gerarLivroPDFApple({ nome, genero, reflexoes, devolutivas, historia })
-      } else {
-        const { gerarLivroPDF } = await import('../lib/livroPdf')
-        await gerarLivroPDF({ nome, reflexoes })
-      }
-    } catch (e) {
-      console.error(e)
-      alert('Não foi possível montar o seu documento agora. Tente de novo em um instante.')
-    } finally {
-      setGerando('')
-    }
-  }
-
-  if (feitos >= 12 && (!dia12Concluido || !historia)) {
-    return (
-      <div className="barra-livro pendente">
-        <div>
-          <strong>{dia12Concluido ? 'Falta registrar a sua história' : 'Falta concluir o Dia 12'}</strong>
-          <span>
-            {dia12Concluido
-              ? 'Registre a sua história no Dia 12 para gerar o seu Documento Autoral.'
-              : 'Escolha a sua ação para as próximas 24 horas no Dia 12. Depois, registre a sua história para gerar o seu Documento Autoral.'}
-          </span>
-        </div>
-        <div className="botoes-livro">
-          <button className="btn-livro" onClick={aoAbrirDia12}>Ir para o Dia 12 →</button>
-        </div>
-      </div>
-    )
-  }
-
-  if (feitos >= 12) {
-    return (
-      <div className="barra-livro pronta">
-        <div>
-          <strong>✓ Metodologia concluída</strong>
-          <span>Você concluiu os doze dias. Agora você pode gerar o seu documento autoral.</span>
-        </div>
-        <div className="botoes-livro">
-          <button className="btn-livro" onClick={() => gerar('jornal')} disabled={!!gerando}>
-            {gerando === 'jornal' ? 'Preparando seu documento…' : 'Gerar jornal em PDF ✨'}
-          </button>
-          <button className="btn-livro btn-livro-apple" onClick={() => gerar('apple')} disabled={!!gerando}>
-            {gerando === 'apple' ? 'Preparando sua edição…' : 'Gerar edição moderna em PDF'}
-          </button>
-        </div>
-      </div>
-    )
-  }
-
+function BarraDeProgresso({ feitos }) {
   return (
-    <div className="barra-livro">
+    <div className={`barra-livro${feitos >= 12 ? ' pronta' : ''}`}>
       <div>
         <strong>Seu Progresso na Metodologia</strong>
         <span>
-          <em>{feitos} de 12 dias concluídos</em> Ao completar os doze dias, suas reflexões serão organizadas
-          em um documento autoral exclusivo com a sua história.
+          <em>{feitos} de 12 dias concluídos</em>{' '}
+          {feitos >= 12
+            ? 'Registre a sua história e gere o seu Documento Autoral logo abaixo do Dia 12.'
+            : 'Ao completar os doze dias, suas reflexões serão organizadas em um documento autoral exclusivo com a sua história.'}
         </span>
       </div>
       <div className="progresso-livro">
@@ -201,7 +213,7 @@ function BarraDoLivro({ feitos, aoAbrirDia12 }) {
  * A reflexão fica na tabela reflexoes; a devolutiva e a escolha, em devolutivas.
  */
 
-function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
+function DetalheDoDia({ n, focarHistoria = false, aoVoltar, aoAvancar, aoConversar }) {
   const {
     nome, genero, reflexoes, devolutivas, historia,
     guardarReflexao, guardarDevolutiva, escolherAcao24h,
@@ -221,6 +233,29 @@ function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
   const [erro, setErro] = useState('')
 
   const concluido = registrada && Boolean(salva) && (Boolean(escolha) || Boolean(devolutiva?.alerta))
+
+  // Dia 12: assim que um passo termina, a tela leva ao próximo
+  // (escolha das 24 horas → formulário da história → botão do PDF).
+  const refHistoria = useRef(null)
+  const refDocumento = useRef(null)
+  const concluidoAntes = useRef(concluido)
+  const historiaAntes = useRef(Boolean(historia))
+
+  useEffect(() => {
+    if (n !== 12) return
+    const rolar = (ref) => setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
+    if (concluido && !concluidoAntes.current && !historia) rolar(refHistoria)
+    if (historia && !historiaAntes.current) rolar(refDocumento)
+    concluidoAntes.current = concluido
+    historiaAntes.current = Boolean(historia)
+  }, [n, concluido, historia])
+
+  // Veio do botão "Registrar minha história" da lista: vai direto ao formulário.
+  useEffect(() => {
+    if (focarHistoria && n === 12) {
+      setTimeout(() => refHistoria.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
+    }
+  }, [focarHistoria, n])
 
   /** Gera a devolutiva (se preciso) e guarda no banco. */
   async function devolverEGuardar(reflexao) {
@@ -368,7 +403,22 @@ function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
         {concluido && <div className="status-concluido">✓ Concluído e registrado no seu histórico</div>}
 
         {/* Encerramento do Dia 12: a história que vai para a página "Histórias" */}
-        {concluido && n === 12 && <RegistroDaHistoria />}
+        {concluido && n === 12 && (
+          <div ref={refHistoria} className="ancora-rolagem">
+            <RegistroDaHistoria />
+          </div>
+        )}
+
+        {/* Depois da história: o Documento Autoral em PDF */}
+        {concluido && n === 12 && historia && (
+          <div ref={refDocumento} className="bloco documento-autoral ancora-rolagem">
+            <div className="rotulo">Seu Documento Autoral</div>
+            <p className="registro-historia-nota">
+              Seus 12 dias, as devolutivas do Espelho da Mente e a sua história, reunidos em um único documento.
+            </p>
+            <BotaoDocumento />
+          </div>
+        )}
 
         <div className="dia-acoes">
           {!registrada && (
@@ -381,16 +431,10 @@ function DetalheDoDia({ n, aoVoltar, aoAvancar, aoConversar }) {
               {etapa ? 'Aguarde…' : pendente ? 'Tentar registrar a devolutiva de novo' : 'Receber a devolutiva do Espelho da Mente'}
             </button>
           )}
-          {concluido && (
-            n < 12 ? (
-              <button className="btn btn-ouro" onClick={() => aoAvancar(n + 1)}>
-                Avançar para o Próximo Dia →
-              </button>
-            ) : historia && (
-              <button className="btn btn-ouro" onClick={aoVoltar}>
-                Gerar meu Documento Autoral →
-              </button>
-            )
+          {concluido && n < 12 && (
+            <button className="btn btn-ouro" onClick={() => aoAvancar(n + 1)}>
+              Avançar para o Próximo Dia →
+            </button>
           )}
           <button className="btn btn-linha" onClick={() => aoConversar(n)}>
             Conversar com o Espelho da Mente sobre este dia
