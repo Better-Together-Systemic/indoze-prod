@@ -16,7 +16,7 @@ export default function Sala() {
         <div className="card">
           <div className="icone">🥚</div>
           <h3>O Ninho, o Indez e o Espelho</h3>
-          <p>O ninho é esta plataforma: um lugar seguro. O Indez é o ovinho que mostra o caminho — aqui, ele é cada pequena ação concreta que você leva para o seu dia. E o Espelho da Mente é a inteligência que conversa com você e te ajuda a chocar suas próprias descobertas.</p>
+          <p>O ninho é esta plataforma: um lugar seguro. Na roça, o Indez é o ovo deixado no ninho para a galinha continuar botando no mesmo lugar — aqui, ele é cada pequena ação concreta que você leva para o seu dia e que te faz voltar ao ninho. E o Espelho da Mente é a inteligência que conversa com você e te ajuda a chocar suas próprias descobertas.</p>
         </div>
         <div className="card">
           <div className="icone">❓</div>
@@ -26,7 +26,7 @@ export default function Sala() {
         <div className="card">
           <div className="icone">🌱</div>
           <h3>O Dedo Verde</h3>
-          <p>Igual ao menino Tistu, que fazia flores nascerem onde tocava, você vai descobrir que a presença gentil e firme faz florescer onde antes só havia aridez.</p>
+          <p>Igual ao menino Tistu, que fazia flores nascerem onde tocava, você vai descobrir a sua capacidade de nutrir, fazer florescer e trazer vida nova aos projetos adormecidos.</p>
         </div>
         <div className="card">
           <div className="icone">📖</div>

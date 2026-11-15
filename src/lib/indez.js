@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import { montarPromptIndez } from '../data/conteudo'
+import { montarSistemaIndez } from '../data/conteudo'
 import { instrucaoGenero } from './linguagem'
 
 const PROXY_URL = import.meta.env.VITE_INDEZ_PROXY_URL
@@ -30,8 +30,10 @@ export async function perguntarAoIndez({ historico, nome, genero, dia }) {
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
       max_tokens: 2000,
-      system: montarPromptIndez(dia) + instrucaoGenero(nome, genero),
-      messages: historico.map((m) => ({ role: m.role, content: m.content })),
+      // Cache de prompt: as instruções fixas (marcadas dentro de montarSistemaIndez)
+      // e a conversa até a última mensagem ficam em cache entre um envio e outro.
+      system: montarSistemaIndez(dia, instrucaoGenero(nome, genero)),
+      messages: comCacheNaUltima(historico),
     }),
   })
 
@@ -46,6 +48,11 @@ export async function perguntarAoIndez({ historico, nome, genero, dia }) {
   }
 
   const dados = await resposta.json()
+  if (import.meta.env.DEV && dados.usage) {
+    // Em desenvolvimento, mostra no console se o cache está funcionando
+    // (cache_read_input_tokens > 0 a partir da segunda mensagem).
+    console.info('[Espelho] uso de tokens:', dados.usage)
+  }
   const texto = (dados.content ?? [])
     .filter((b) => b.type === 'text')
     .map((b) => b.text)
@@ -54,4 +61,18 @@ export async function perguntarAoIndez({ historico, nome, genero, dia }) {
 
   if (!texto) throw new Error('O Espelho da Mente ficou em silêncio. Tente perguntar de novo.')
   return texto
+}
+
+/**
+ * Marca a última mensagem com cache_control: assim a conversa inteira até aqui
+ * fica em cache, e na próxima mensagem só o que for novo é cobrado por inteiro.
+ */
+function comCacheNaUltima(historico) {
+  return historico.map((m, i) => {
+    if (i < historico.length - 1) return { role: m.role, content: m.content }
+    return {
+      role: m.role,
+      content: [{ type: 'text', text: m.content, cache_control: { type: 'ephemeral' } }],
+    }
+  })
 }

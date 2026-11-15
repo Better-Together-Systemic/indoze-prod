@@ -59,15 +59,54 @@ const CAPITULOS = [
     blocos: [
       { t: 'p', x: 'Quando liguei os fatos, uma energia incontrolável tomou conta de mim. Olhei para o meu noivo, Bruno, e gritei com toda a força dos meus pulmões:' },
       { t: 'fala', x: '— "Bruno: Choqueiiiiii!"' },
+      { t: 'cit', x: '"Prof, eu tô chocadeira! O meu \'choquei\' é com isso. Literalmente, estou botando ovos — ovos de ideias!"' },
+      { t: 'p', x: 'Eu não precisava criar aves físicas: eu mesma havia me tornado a chocadeira de um novo movimento educacional e emocional.' },
       { t: 'p', x: 'A percepção foi avassaladora e matemática: se o Efeito Indez e a série de 12 dias foram tão transformadores para mim, eles poderiam ser bons para milhares de pessoas no mundo todo. Peguei minha base de materiais e, às 3h30 da manhã, em um fluxo ininterrupto, comecei a escrever para não perder nenhuma ideia.' },
       { t: 'cit', x: '"Botei tanto ovo que esqueci de carregar o computador."' },
       { t: 'p', x: 'Como um brilhante analista de sistemas, Bruno assumiu a linha de frente tecnológica. Como ele mesmo sempre diz diante dos desafios: "Tudo é o jeito." Sem ele, a grandiosidade desta plataforma não existiria. Ele traduziu a alma da minha ancestralidade em códigos de alto nível.' },
-      { t: 'p', x: 'Assim surgiu o INDOZE:' },
+      { t: 'p', x: 'Faltava o nome. Primeiro veio "In Days", pela repetição do "em 10, em 10" da imersão. A leitura abrasileirada virou "Em 10" — mas o ciclo exige 12 dias. O martelo foi batido: In12. Assim surgiu o INDOZE:' },
       {
         t: 'def',
         itens: [
-          ['IN', '— o movimento sistêmico de ir para dentro.'],
-          ['DOZE', '— o ciclo exato de 12 dias de reprogramação mental e ação prática, um estudo completo baseado nos ensinamentos de Byron Katie.'],
+          ['IN', '— todo o contexto de ir para dentro: o movimento sistêmico de olhar para si.'],
+          ['DOZE', '— os 12 dias de investigação, reprogramação mental e ação prática, baseados nos ensinamentos de Byron Katie.'],
+        ],
+      },
+    ],
+  },
+  {
+    numero: 'V',
+    titulo: 'O Efeito Indez',
+    etapa: 'A Mecânica da Memória',
+    icone: '🐔',
+    blocos: [
+      { t: 'cit', x: 'Indez (s.m.) — o ovo, muitas vezes de cerâmica, deixado no ninho para incentivar a galinha a continuar botando no mesmo lugar.' },
+      { t: 'p', x: 'Foi exatamente isso que aconteceu comigo, em três fases:' },
+      {
+        t: 'def',
+        itens: [
+          ['O INDEZ', '— a história ancestral. A memória da bisavó foi o ovo deixado no ninho do inconsciente familiar.'],
+          ['A GALINHA', '— os estudos quânticos. O meu movimento em direção à Pedagogia Sistêmica foi atraído por essa memória ancestral.'],
+          ['A NINHADA', '— o Método In12. A produção abundante de novas ideias, estruturadas para o mundo moderno, mas guiadas pela sabedoria de 100 anos atrás.'],
+        ],
+      },
+      { t: 'p', x: 'Na geração da minha bisavó, o ninho era físico: gravetos de taquara, dor nas mãos, mais de 100 ovos para alimentar a família. Na minha geração, o ninho é digital: o custo foi romper paradigmas e estudar a fundo, e o fruto são ovos de ideias, multiplicando o conhecimento no coração das pessoas.' },
+    ],
+  },
+  {
+    numero: 'VI',
+    titulo: 'A Anatomia do Ninho In12',
+    etapa: 'As Paredes do Ninho',
+    icone: '🪺',
+    blocos: [
+      { t: 'p', x: 'Uma alquimia de saberes compõe as paredes deste novo berço digital, com a transformação de quem chega bem no centro:' },
+      {
+        t: 'def',
+        itens: [
+          ['BYRON KATIE', '— a Investigação do Pensamento: o motor dos 12 dias, com as 4 perguntas centrais para desafiar e reestruturar crenças.'],
+          ['PEDAGOGIA SISTÊMICA', '— a base estrutural, honrando a ancestralidade e organizando o pertencimento.'],
+          ['QUEM LEVAMOS PARA A ESCOLA?', '— o livro e a filosofia de Ana Soligo, compreendendo as bagagens invisíveis que cada ser carrega.'],
+          ['O DEDO VERDE', '— a capacidade de nutrir, fazer florescer e trazer vida nova aos projetos adormecidos.'],
         ],
       },
     ],
@@ -75,8 +114,9 @@ const CAPITULOS = [
 ]
 
 const FECHAMENTO = [
-  'O que começou com as mãos de uma bisavó tecendo taquara, hoje é uma plataforma digital que acolhe histórias, desconstrói crenças e ensina o mundo a transformar dor em potência.',
-  'A cada 12 dias concluídos, uma nova série se abre. Uma transformação que começa por dentro — e se multiplica.',
+  'Há mais de 100 anos, uma mulher sábia deixou esta informação na memória de seu neto. Três gerações depois, o movimento começa a viver no coração de muitas pessoas, multiplicando o conhecimento.',
+  'Você não sabe onde chegar? Não tem onde colocar os seus projetos? O ninho está pronto. A taquara não machuca mais as mãos; o esforço foi transmutado em tecnologia e acolhimento.',
+  'Venha se abrigar sob as asas da galinha mais velha. Entre, aqueça suas ideias e comece a chocar a sua própria história. O voo sempre fica melhor com várias aves.',
 ]
 
 function Bloco({ b }) {
