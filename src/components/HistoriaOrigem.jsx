@@ -1,75 +1,83 @@
 /**
- * "O início do INDOZE: O Efeito Indez" — a história de origem, escrita pela Eli.
+ * "Como Nasceu o INDOZE: O Efeito Indez" — a história de origem, escrita pela Eli.
  * O texto é exatamente o dela; aqui só se decide a forma (parágrafos, falas, citações).
+ * Dentro dos textos, **assim** vira negrito e *assim* vira itálico.
  *
  * Tipos de bloco:
- *   p    — parágrafo comum
- *   fala — uma fala em voz alta, no meio da narrativa
- *   cit  — citação em destaque
- *   def  — lista de termos (IN / DOZE)
- *   fim  — frase de fechamento do capítulo
+ *   p     — parágrafo comum
+ *   fala  — uma fala em voz alta, no meio da narrativa
+ *   cit   — citação em destaque
+ *   def   — lista de termos (IN / DOZE)
+ *   lista — lista simples de itens
+ *   fim   — frase de fechamento do capítulo
  */
 const CAPITULOS = [
   {
     numero: 'I',
     titulo: 'A Ruptura e o Rascunho',
-    etapa: 'A Semente',
-    icone: '🌱',
+    trilha: 'A Ruptura',
+    icone: '🚪',
     blocos: [
-      { t: 'p', x: 'Toda grande inovação exige que, em algum momento, você solte o que é seguro. Em 2021, tomei a decisão de exonerar meu cargo em um concurso público. Foi um salto no escuro.' },
-      { t: 'p', x: 'Lembro-me de olhar para o meu pai, imersa na incerteza de quem estava deixando uma vida estável para trás, e perguntar:' },
-      { t: 'fala', x: '— Pai, o que eu faço? Eu não sei fazer outra coisa a não ser trabalhar na escola.' },
-      { t: 'p', x: 'A resposta dele foi de uma simplicidade que, na época, beirava o absurdo. Ele me olhou e disse:' },
-      { t: 'cit', x: '"Vende ovos. Compra galinhas!"' },
-      { t: 'p', x: 'Anotar aquilo em um rascunho parecia loucura, mas uma voz silenciosa me ancorava. A minha mãe, desnacida em 2016, sempre me dizia: "Calma, você vai conseguir!" Hoje, ela vive em mim.' },
-      { t: 'fim', x: 'O rascunho foi guardado. A semente estava plantada.' },
+      { t: 'p', x: 'Toda mudança real exige, em algum momento, a coragem de soltar o que parece seguro. Em 2021, tomei a decisão de pedir exoneração de um cargo público estável na educação para empreender no desenvolvimento humano. Foi um salto no escuro.' },
+      { t: 'p', x: 'Imersa na incerteza de deixar a estabilidade para trás, olhei para o meu pai e perguntei:' },
+      { t: 'fala', x: '— "Pai, o que eu faço? Eu só sei trabalhar na escola."' },
+      { t: 'p', x: 'A resposta dele veio com a simplicidade visceral de quem conhece a terra:' },
+      { t: 'cit', x: '— "Vende ovos. Compra galinhas!"' },
+      { t: 'p', x: 'Anotar aquela frase em um rascunho causou surpresa imediata, e sim uma voz silenciosa me sustentava. Minha mãe, falecida em 2016, sempre me dizia: *"Calma, você vai conseguir!"*. Hoje, a força dela vive em mim.' },
+      { t: 'fim', x: 'O rascunho foi guardado. Uma pequena ação já estava em movimento.' },
     ],
   },
   {
     numero: 'II',
-    titulo: 'A Sincronicidade',
-    etapa: 'A Incubação',
-    icone: '🥚',
+    titulo: 'A Preparação e o Chamado',
+    trilha: 'O Chamado',
+    icone: '⏳',
     blocos: [
-      { t: 'p', x: 'Cinco anos se passaram. Eu vinha me transformando, testando metodologias, e já havia aplicado a minha série de 12 dias de investigação interior por duas vezes. O terreno estava sendo preparado.' },
-      { t: 'p', x: 'Até que, no dia 3 de março de 2026, a Mestra Olinda Guedes, em uma de suas aulas sistêmicas, começou a contar a história do "Indez" — o ovo deixado no ninho para sinalizar às galinhas o lugar seguro para a vida brotar. Aquilo me chamou uma atenção magnética. Como a própria Olinda ensina:' },
-      { t: 'cit', x: '"Tudo que você busca dá um jeito de te encontrar."' },
-      { t: 'fim', x: 'E a resposta estava prestes a bater na minha porta.' },
+      { t: 'p', x: 'Cinco anos se passaram. Continuei atendendo, aprofundando pesquisas sobre o comportamento humano e aplicando minha série prática de 12 dias de investigação mental.' },
+      { t: 'p', x: 'Até que, no dia 3 de março de 2026, durante uma aula da professora Olinda Guedes sobre o **Algoritmo do Universo**, ouvi uma metáfora da roça sobre o **Indez**:' },
+      { t: 'fala', x: 'Quando as galinhas botavam ovos dispersos pela mata, colocava-se em um ninho específico um "ovo indez" — muitas vezes feito de gesso ou cerâmica. Aquele ovo funcionava como um marcador de direção. A galinha olhava, reconhecia o local seguro e passava a botar ali. Rapidamente, as outras seguiam o mesmo comportamento e a produção se organizava.' },
+      { t: 'p', x: 'A palavra **Indez** acendeu um alerta estratégico imediato. Como ensina Olinda Guedes:' },
+      { t: 'cit', x: '"Tudo o que você busca dá um jeito de te encontrar."' },
     ],
   },
   {
     numero: 'III',
-    titulo: 'A Epifania',
-    etapa: 'Conectando os Pontos',
-    icone: '✨',
+    titulo: 'A Memória da Bisavó',
+    sub: 'O Dia dos Dois Pães Doces',
+    trilha: 'A Bisavó',
+    icone: '🍞',
     blocos: [
-      { t: 'p', x: 'Dias depois, meu pai chegou com um caderno velho de 5ª série, repleto de histórias antigas da nossa linhagem. Ele sentou-se na pontinha do sofá e a narrativa começou.' },
-      { t: 'p', x: 'Ele narrou como minha bisavó trançava ninhos de taquara com as próprias mãos. A madeira espetava, machucava, mas ela não parava. O meu pai, ainda menino, a acompanhava, levava pães doces e a ajudava a recolher mais de 100 ovos por dia nos ninhos que ela mesma construía.' },
-      { t: 'cit', x: '"Aí eu silenciei... silêncio total. E ele desenrolou a história."' },
-      { t: 'p', x: 'Foi nesse exato segundo que o tempo dobrou sobre si mesmo. O rascunho de 2021, a aula da Olinda e a história da minha Bisa colidiram na minha mente. O "vender ovos" não era literal; era sobre criar ecossistemas seguros para que as pessoas pudessem botar para fora suas dores e chocar novos começos.' },
-      { t: 'p', x: 'Na visão sistêmica, como nos lembra Bert Hellinger: "Assentir. Concordar. Dizer Sim. A vida é o que é!" Ao dizer sim à minha história, o método nasceu. Tomei a decisão imediata:' },
-      { t: 'cit', x: '"Me aguarde, porque isso tá sendo meu material de construção."' },
+      { t: 'p', x: 'Na semana seguinte, meu pai veio buscar um caderno antigo de 5ª série dele que eu estava digitalizando. Ele sentou-se na ponta do sofá e começou a resgatar a história da minha bisavó.' },
+      { t: 'p', x: 'Ela vivia na roça e tecia ninhos de taquara com as próprias mãos. Um dia, meu pai foi visitá-la e levou **dois pães doces de presente, porque sabia o quanto ela gostava**. Ela ficou imensamente feliz com a presença do neto e pediu que ele a ajudasse a recolher a produção do dia. Ele foi ao galinheiro e recolheu dezenas de ovos acomodados com segurança nos ninhos de taquara que ela mesma havia construído.' },
+      { t: 'cit', x: 'Aí eu silenciei... silêncio total.' },
+      { t: 'p', x: 'Naquele exato instante, os fatos se conectaram:' },
+      {
+        t: 'lista',
+        itens: [
+          'O rascunho de 2021: *"Vende ovos. Compra galinhas"*.',
+          'O conceito do **Indez**: o sinal concreto que direciona o comportamento.',
+          'As mãos da minha bisavó criando ninhos funcionais e o meu pai colhendo os resultados.',
+        ],
+      },
+      { t: 'p', x: 'Compreendi que o conselho do meu pai nunca foi sobre vender ovos na feira, e sim sobre **criar ecossistemas seguros para que as pessoas organizem suas dores, clareiem os pensamentos e façam diferente**. Ao validar a minha história, a metodologia ganhou forma.' },
     ],
   },
   {
     numero: 'IV',
-    titulo: 'A Inovação e a Arquitetura',
-    etapa: 'O Nascimento',
-    icone: '🐣',
+    titulo: 'A Construção e a Tecnologia',
+    trilha: 'A Construção',
+    icone: '💡',
     blocos: [
-      { t: 'p', x: 'Quando liguei os fatos, uma energia incontrolável tomou conta de mim. Olhei para o meu noivo, Bruno, e gritei com toda a força dos meus pulmões:' },
-      { t: 'fala', x: '— "Bruno: Choqueiiiiii!"' },
-      { t: 'cit', x: '"Prof, eu tô chocadeira! O meu \'choquei\' é com isso. Literalmente, estou botando ovos — ovos de ideias!"' },
-      { t: 'p', x: 'Eu não precisava criar aves físicas: eu mesma havia me tornado a chocadeira de um novo movimento educacional e emocional.' },
-      { t: 'p', x: 'A percepção foi avassaladora e matemática: se o Efeito Indez e a série de 12 dias foram tão transformadores para mim, eles poderiam ser bons para milhares de pessoas no mundo todo. Peguei minha base de materiais e, às 3h30 da manhã, em um fluxo ininterrupto, comecei a escrever para não perder nenhuma ideia.' },
-      { t: 'cit', x: '"Botei tanto ovo que esqueci de carregar o computador."' },
-      { t: 'p', x: 'Como um brilhante analista de sistemas, Bruno assumiu a linha de frente tecnológica. Como ele mesmo sempre diz diante dos desafios: "Tudo é o jeito." Sem ele, a grandiosidade desta plataforma não existiria. Ele traduziu a alma da minha ancestralidade em códigos de alto nível.' },
-      { t: 'p', x: 'Faltava o nome. Primeiro veio "In Days", pela repetição do "em 10, em 10" da imersão. A leitura abrasileirada virou "Em 10" — mas o ciclo exige 12 dias. O martelo foi batido: In12. Assim surgiu o INDOZE:' },
+      { t: 'p', x: 'Com os pontos conectados, a visão tornou-se evidente. Olhei para o meu noivo, Bruno, e falei:' },
+      { t: 'fala', x: '— "Bruno: Choquei!"' },
+      { t: 'p', x: 'Percebi um padrão claro de mercado: a maioria das pessoas passa anos falando sobre suas dores, mas as palavras se perdem no ar. Se o método de investigação em 12 dias aliado ao Efeito Indez funcionou para mim, ele resolveria a paralisia de milhares de pessoas ao redor do mundo. Naquela mesma madrugada, comecei a estruturar a metodologia.' },
+      { t: 'p', x: 'Para transformar essa sabedoria em uma solução escalável, segura e intuitiva, a engenharia do Bruno foi decisiva. Analista de sistemas com a mentalidade prática de que *"tudo tem um jeito"*, ele liderou a arquitetura tecnológica, traduzindo esse método em código e inteligência.' },
+      { t: 'p', x: 'Assim nasceu o **INDOZE**:' },
       {
         t: 'def',
         itens: [
-          ['IN', '— todo o contexto de ir para dentro: o movimento sistêmico de olhar para si.'],
-          ['DOZE', '— os 12 dias de investigação, reprogramação mental e ação prática, baseados nos ensinamentos de Byron Katie.'],
+          ['IN', '— O movimento de ir para dentro (*Inward*), resgatando presença, clareza e autorresponsabilidade.'],
+          ['DOZE', '— O protocolo de 12 dias para questionar crenças paralisantes, integrar a postura adulta e aplicar pequenas ações práticas no cotidiano.'],
         ],
       },
     ],
@@ -77,65 +85,84 @@ const CAPITULOS = [
   {
     numero: 'V',
     titulo: 'O Efeito Indez',
-    etapa: 'A Mecânica da Memória',
-    icone: '🐔',
+    sub: 'A Sabedoria Aplicada',
+    trilha: 'O Efeito Indez',
+    icone: '🧭',
     blocos: [
-      { t: 'cit', x: 'Indez (s.m.) — o ovo, muitas vezes de cerâmica, deixado no ninho para incentivar a galinha a continuar botando no mesmo lugar.' },
-      { t: 'p', x: 'Foi exatamente isso que aconteceu comigo, em três fases:' },
+      { t: 'cit', x: 'Indez (s.m.) — elemento de referência colocado no ninho para orientar o foco e fazer a vida convergir no lugar certo.' },
+      { t: 'p', x: 'Esse movimento opera em três dimensões:' },
       {
         t: 'def',
         itens: [
-          ['O INDEZ', '— a história ancestral. A memória da bisavó foi o ovo deixado no ninho do inconsciente familiar.'],
-          ['A GALINHA', '— os estudos quânticos. O meu movimento em direção à Pedagogia Sistêmica foi atraído por essa memória ancestral.'],
-          ['A NINHADA', '— o Método In12. A produção abundante de novas ideias, estruturadas para o mundo moderno, mas guiadas pela sabedoria de 100 anos atrás.'],
+          ['O ATIVO ANCESTRAL', '— O modelo da bisavó e os ninhos de taquara como referência de estrutura e acolhimento.'],
+          ['A POSTURA ADULTA', '— O compromisso de estudar, investigar a mente e compreender os padrões que travam decisões.'],
+          ['A PLATAFORMA INDOZE', '— A materialização de um método estruturado para o mundo contemporâneo, unindo raízes sólidas a uma experiência digital funcional.'],
         ],
       },
-      { t: 'p', x: 'Na geração da minha bisavó, o ninho era físico: gravetos de taquara, dor nas mãos, mais de 100 ovos para alimentar a família. Na minha geração, o ninho é digital: o custo foi romper paradigmas e estudar a fundo, e o fruto são ovos de ideias, multiplicando o conhecimento no coração das pessoas.' },
+      { t: 'p', x: 'Na geração da minha bisavó, o ninho era físico: fibras de taquara trançadas à mão para sustentar a família. Na nossa geração, o ninho é digital: a dedicação foi sistematizar o conhecimento para devolver autonomia, foco e poder de ação a quem precisa.' },
     ],
   },
   {
     numero: 'VI',
-    titulo: 'A Anatomia do Ninho In12',
-    etapa: 'As Paredes do Ninho',
-    icone: '🪺',
+    titulo: 'Os Pilares Estruturais do INDOZE',
+    trilha: 'Os Pilares',
+    icone: '🏛️',
     blocos: [
-      { t: 'p', x: 'Uma alquimia de saberes compõe as paredes deste novo berço digital, com a transformação de quem chega bem no centro:' },
+      { t: 'p', x: 'O método integra fundamentos sólidos de transformação humana:' },
       {
         t: 'def',
         itens: [
-          ['BYRON KATIE', '— a Investigação do Pensamento: o motor dos 12 dias, com as 4 perguntas centrais para desafiar e reestruturar crenças.'],
-          ['PEDAGOGIA SISTÊMICA', '— a base estrutural, honrando a ancestralidade e organizando o pertencimento.'],
-          ['QUEM LEVAMOS PARA A ESCOLA?', '— o livro e a filosofia de Olinda Guedes, compreendendo as bagagens invisíveis que cada ser carrega.'],
-          ['O DEDO VERDE', '— a capacidade de nutrir, fazer florescer e trazer vida nova aos projetos adormecidos.'],
+          ['INVESTIGAÇÃO DA MENTE', '— (Byron Katie – *Ame a Realidade*): Quatro perguntas estratégicas para desconstruir narrativas estressantes e pacificar a relação com os fatos.'],
+          ['CONSCIÊNCIA SISTÊMICA', '— Compreensão de vínculos, pertencimento e lealdades invisíveis que travam a prosperidade.'],
+          ['PEDAGOGIA SISTÊMICA', '— (*O que traz quem levamos para a escola*, Olinda Guedes): Reconhecimento da bagagem que cada indivíduo carrega e fortalecimento do adulto funcional.'],
+          ['O TOQUE DE TISTU', '— (*O Menino do Dedo Verde*, Maurice Druon): A certeza de que conflitos e ambientes áridos não se vencem com confronto, e sim com presença consciente e ação construtiva.'],
         ],
       },
     ],
   },
 ]
 
+const FECHAMENTO_TITULO = 'A Sua Estrutura Está Pronta'
+
 const FECHAMENTO = [
-  'Há mais de 100 anos, uma mulher sábia deixou esta informação na memória de seu neto. Três gerações depois, o movimento começa a viver no coração de muitas pessoas, multiplicando o conhecimento.',
-  'Você não sabe onde chegar? Não tem onde colocar os seus projetos? O ninho está pronto. A taquara não machuca mais as mãos; o esforço foi transmutado em tecnologia e acolhimento.',
-  'Venha se abrigar sob as asas da galinha mais velha. Entre, aqueça suas ideias e comece a chocar a sua própria história. O voo sempre fica melhor com várias aves.',
+  'Décadas atrás, uma mulher compartilhou com o neto o fruto do seu trabalho em um gesto simples de afeto. Três gerações depois, essa mesma força foi codificada em tecnologia, método e direção.',
+  'O trabalho manual de tecer ninhos se transformou em uma plataforma de clareza e ação prática.',
+  'O seu ninho está pronto. Coloque sua pequena ação no mundo, organize seus pensamentos e faça diferente.',
 ]
 
+/** Transforma **negrito** e *itálico* do texto em elementos. */
+function fmt(texto) {
+  return texto.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((parte, i) => {
+    if (parte.startsWith('**') && parte.endsWith('**') && parte.length > 4) return <strong key={i}>{parte.slice(2, -2)}</strong>
+    if (parte.startsWith('*') && parte.endsWith('*') && parte.length > 2) return <em key={i}>{parte.slice(1, -1)}</em>
+    return parte
+  })
+}
+
 function Bloco({ b }) {
-  if (b.t === 'fala') return <p className="origem-fala">{b.x}</p>
-  if (b.t === 'cit') return <blockquote className="origem-citacao">{b.x}</blockquote>
-  if (b.t === 'fim') return <p className="origem-fim">{b.x}</p>
+  if (b.t === 'fala') return <p className="origem-fala">{fmt(b.x)}</p>
+  if (b.t === 'cit') return <blockquote className="origem-citacao">{fmt(b.x)}</blockquote>
+  if (b.t === 'fim') return <p className="origem-fim">{fmt(b.x)}</p>
+  if (b.t === 'lista') {
+    return (
+      <ul className="origem-lista">
+        {b.itens.map((item) => <li key={item}>{fmt(item)}</li>)}
+      </ul>
+    )
+  }
   if (b.t === 'def') {
     return (
       <dl className="origem-def">
         {b.itens.map(([termo, desc]) => (
           <div key={termo}>
             <dt>{termo}</dt>
-            <dd>{desc}</dd>
+            <dd>{fmt(desc)}</dd>
           </div>
         ))}
       </dl>
     )
   }
-  return <p>{b.x}</p>
+  return <p>{fmt(b.x)}</p>
 }
 
 export default function HistoriaOrigem() {
@@ -143,9 +170,9 @@ export default function HistoriaOrigem() {
     <article className="origem">
       <header className="origem-topo">
         <span className="origem-selo">Como o INDOZE nasceu</span>
-        <h2 className="origem-titulo">O início do INDOZE: O Efeito Indez</h2>
+        <h2 className="origem-titulo">Como Nasceu o INDOZE: O Efeito Indez</h2>
         <p className="origem-sub">
-          Da intuição ancestral à inovação digital — a história de uma ideia que já estava pronta muito antes de nascer.
+          Da memória ancestral à arquitetura digital — a história de uma solução que já estava pronta antes de nascer.
         </p>
         <ol className="origem-trilha" aria-label="Capítulos">
           {CAPITULOS.map((c) => (
@@ -155,7 +182,7 @@ export default function HistoriaOrigem() {
                 onClick={() => document.getElementById(`origem-${c.numero}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               >
                 <span aria-hidden="true">{c.icone}</span>
-                {c.etapa}
+                {c.trilha}
               </button>
             </li>
           ))}
@@ -169,7 +196,8 @@ export default function HistoriaOrigem() {
           </div>
           <div className="origem-corpo">
             <h3>
-              {c.titulo} <span className="origem-etapa">— {c.etapa}</span>
+              {c.titulo}
+              {c.sub && <>: <span className="origem-etapa">{c.sub}</span></>}
             </h3>
             {c.blocos.map((b, i) => <Bloco key={i} b={b} />)}
           </div>
@@ -177,7 +205,8 @@ export default function HistoriaOrigem() {
       ))}
 
       <footer className="origem-fechamento">
-        <span className="origem-ovo" aria-hidden="true">🥚</span>
+        <span className="origem-ovo" aria-hidden="true">🪺</span>
+        <h3 className="origem-fechamento-titulo">{FECHAMENTO_TITULO}</h3>
         {FECHAMENTO.map((t) => <p key={t}>{t}</p>)}
       </footer>
     </article>
