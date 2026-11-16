@@ -134,12 +134,12 @@ const FECHAMENTO = [
 const AUTORA = {
   titulo: 'A quem pertence o INDOZE',
   paragrafos: [
-    'Meu nome é **Eliane Simões Cruz (Eli)**. Sou a fundadora da **Better Together Systemic** e a criadora da metodologia integrada na plataforma **INDOZE**.',
+    'Meu nome é **Eliane Simões Cruz, Eli**.\nSou a fundadora da **Better Together Systemic** e a criadora da metodologia integrada na plataforma **INDOZE**.',
     'Este caminho não nasceu de teorias abstratas ou promessas fáceis. Eu o criei porque **precisei percorrê-lo primeiro**. Serviu para mim.',
-    'Durante muito tempo, senti nas minhas emoções e no meu próprio corpo o peso de acumular um cansaço silencioso. Conheci de perto a exaustão de travar brigas diárias contra os acontecimentos da vida e carregar fardos que nunca me pertenceram — e que me afastavam de quem eu sou.',
-    'Foi preciso atravessar um processo consistente de amadurecimento e observação lúcida para compreender uma verdade libertadora: **o sofrimento não nasce dos fatos em si, mas da disputa constante da nossa mente contra a realidade**.',
-    'Ao adotar a escrita transparente como prática diária de autoinvestigação, vi a névoa mental finalmente baixar. Quando paramos de lutar contra o que já é fato, a nossa postura muda: abandonamos a queixa e a paralisia para assumir o comando da vida a partir de um lugar adulto, lúcido e funcional — capaz de transformar clareza interna em ações práticas e pequenos começos reais no mundo.',
-    'O **INDOZE** é o fruto dessa travessia. Ele é o ninho estruturado para quem cansou do ruído mental e decidiu, com coragem e discernimento, assumir a autoria da própria história.',
+    'Durante muito tempo, senti através das minhas emoções e no meu próprio corpo o peso de acumular um cansaço silencioso. Conheci de perto a exaustão de brigas diárias contra os acontecimentos da vida, no dia a dia e que me afastavam de quem eu sou.',
+    'Foi preciso experimentar um processo consistente de amadurecimento e observação dos pensamentos para compreender algo que acontece com todas as pessoas: **o sofrimento não nasce dos fatos e sim da disputa constante da nossa mente contra a realidade**.',
+    'Ao adotar a escrita transparente como prática diária de autoinvestigação, vi a névoa mental finalmente baixar. Quando paramos de lutar contra o que já é fato, a nossa postura muda: abandonamos a queixa e a inércia para assumir o comando da vida a partir de um lugar mais consciente, capaz de transformar clareza interna em ações práticas e pequenos começos funcionais no mundo.',
+    'O **INDOZE** é o fruto dessa experiência. Ele é o ninho estruturado para quem cansou do ruído mental e decidiu, com coragem e discernimento, assumir a autoria da própria história.',
   ],
   frase: 'Um dia de cada vez.',
   assinatura: 'Eli Simões',
@@ -256,7 +256,12 @@ export default function HistoriaOrigem() {
 
       <section className="origem-autora" aria-labelledby="origem-autora-titulo">
         <h3 id="origem-autora-titulo">{AUTORA.titulo}</h3>
-        {AUTORA.paragrafos.map((t) => <p key={t}>{fmt(t)}</p>)}
+        {AUTORA.paragrafos.map((t) => (
+          <p key={t}>
+            {/* \n dentro do parágrafo vira quebra de linha */}
+            {t.split('\n').map((linha, i) => <span key={i}>{i > 0 && <br />}{fmt(linha)}</span>)}
+          </p>
+        ))}
         <blockquote className="origem-citacao">
           {AUTORA.frase}
           <span className="origem-autora-assinatura">
