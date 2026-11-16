@@ -756,6 +756,29 @@ textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff
 .origem-fechamento p{font-size:var(--txt-medio);line-height:1.6;margin-bottom:12px;color:rgba(245,245,247,.88)}
 .origem-fechamento p:last-child{margin-bottom:0;color:var(--dourado-claro);font-weight:700}
 .origem-ovo{display:block;font-size:44px;margin-bottom:14px}
+.origem-autora{margin-top:40px;padding-top:32px;border-top:1px solid var(--linha)}
+.origem-autora h3{font-size:clamp(23px,3.4vw,28px);line-height:1.25;color:var(--tinta);margin-bottom:18px}
+.origem-autora p{font-size:var(--txt-base);line-height:1.75;color:#3a3a3f;margin-bottom:16px}
+.origem-autora-assinatura{display:block;margin-top:10px;font-size:16px;font-weight:700;color:var(--dourado);letter-spacing:0}
+.assinatura-eli{
+  margin-top:28px;padding:22px 24px;border-radius:var(--raio-l);
+  background:var(--papel);border:1px solid var(--linha);
+  display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;
+}
+.assinatura-eli-nome strong{display:block;font-size:18px;color:var(--tinta)}
+.assinatura-eli-nome span{display:block;margin-top:2px;font-size:15px;color:var(--tinta-suave)}
+.assinatura-eli-links{display:flex;flex-wrap:wrap;gap:10px}
+.assinatura-eli-links a{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:980px;
+  border:1.5px solid var(--linha-forte);color:var(--tinta);font-size:15px;font-weight:600;text-decoration:none;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.assinatura-eli-links a:hover{border-color:var(--dourado);color:var(--dourado);background:rgba(184,134,58,.05)}
+.assinatura-eli-links svg{width:18px;height:18px;flex-shrink:0}
+@media (max-width:560px){
+  .assinatura-eli-links{width:100%}
+  .assinatura-eli-links a{flex:1 1 100%;justify-content:center}
+}
 .origem-fechamento-titulo{font-size:clamp(22px,3.2vw,28px);color:var(--areia);margin-bottom:16px}
 
 /* versão em janela (tela de login) */
@@ -800,7 +823,15 @@ textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff
 .doc-legal p,.doc-legal li{font-size:16px;line-height:1.65;color:var(--tinta)}
 .modal .doc-legal p{color:var(--tinta);margin-bottom:10px}
 .doc-legal p{margin-bottom:10px}
-.doc-legal ul{margin:0 0 10px 22px;display:grid;gap:6px}
+.doc-legal ul,.doc-legal ol{margin:0 0 10px 22px;display:grid;gap:6px}
+.doc-legal li ul{margin:6px 0 2px 20px;list-style:disc}
+.doc-legal h4{font-size:16px;color:var(--tinta);margin:16px 0 6px}
+.doc-legal-tabela{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--linha);border-radius:var(--raio-s)}
+.doc-legal-tabela table{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.doc-legal-tabela th,.doc-legal-tabela td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--linha);color:var(--tinta)}
+.doc-legal-tabela th{background:var(--areia);font-weight:700}
+.doc-legal-tabela tr:last-child td{border-bottom:none}
+.doc-legal-sub{font-size:15px;font-weight:600;color:var(--tinta)!important;margin-bottom:2px!important}
 .tela-legal{min-height:100vh;background:var(--areia);padding:28px 0 12px}
 .tela-legal .doc-legal{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio-l);padding:clamp(22px,4vw,40px)}
 .tela-legal-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}

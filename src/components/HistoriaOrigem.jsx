@@ -130,6 +130,48 @@ const FECHAMENTO = [
   'O seu ninho está pronto. Coloque sua pequena ação no mundo, organize seus pensamentos e faça diferente.',
 ]
 
+// "Quem está por trás do INDOZE" — o último bloco da página, depois do fechamento.
+const AUTORA = {
+  titulo: 'Quem está por trás do INDOZE',
+  paragrafos: [
+    'Meu nome é **Eliane Simões Cruz (Eli)**. Sou a criadora da **Better Together Systemic** e da metodologia integrada na plataforma INDOZE.',
+    'Eu não criei este caminho a partir de teorias abstratas ou promessas fáceis — **eu o criei porque precisei percorrê-lo primeiro**.',
+    'Durante muito tempo, conheci de perto o que significa acumular um cansaço silencioso, travar brigas diárias com os acontecimentos da vida e carregar pesos que não me pertenciam. Foi preciso passar por um processo consistente de amadurecimento e observação para perceber que **o sofrimento não nasce dos fatos em si, mas da disputa constante da mente com a realidade**.',
+    'Ao colocar a escrita transparente como ferramenta diária de autoinvestigação, descobri que quando paramos de brigar com o que já aconteceu, a névoa mental baixa. A postura muda: saímos do lugar de queixa e paralisia e assumimos a direção da vida a partir de uma **postura adulta funcional**, capaz de transformar clareza interna em ações práticas e pequenos começos reais no mundo.',
+    'O INDOZE nasceu desse percurso. Ele é o ninho estruturado para quem cansou do barulho mental e decidiu assumir a autoria da própria história, um dia de cada vez.',
+  ],
+  frase: '“Seja transparente com a sua escrita, você pode perceber como resolver.”',
+  assinatura: 'Eli Simões',
+}
+
+// Cartão de assinatura e contato da Eli (fim da página).
+const CONTATO_ELI = {
+  nome: 'Eliane Simões Cruz (Eli), In.T.',
+  iniciativas: 'Better Together Systemic · Indez Terapia',
+  instagram: { rotulo: '@elianesimoescruz', url: 'https://www.instagram.com/elianesimoescruz' },
+  whatsapp: { rotulo: 'WhatsApp — Fale com a Eli', url: 'https://wa.me/13214294517' },
+}
+
+/** Ícones em traço fino, no mesmo estilo dos ícones do menu. */
+function IconeInstagram() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.9" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+    </svg>
+  )
+}
+
+function IconeWhatsapp() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.2 20.2l1.2-4.1A8.3 8.3 0 1 1 8.6 19l-4.4 1.2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.3 8.4c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.5-.4.7-.5.4-1.2.6-1.9.4-2.4-.6-4.3-2.5-4.9-4.9-.2-.7 0-1.4.4-1.9Z" fill="currentColor" />
+    </svg>
+  )
+}
+
 /** Transforma **negrito** e *itálico* do texto em elementos. */
 function fmt(texto) {
   return texto.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((parte, i) => {
@@ -209,6 +251,32 @@ export default function HistoriaOrigem() {
         <h3 className="origem-fechamento-titulo">{FECHAMENTO_TITULO}</h3>
         {FECHAMENTO.map((t) => <p key={t}>{t}</p>)}
       </footer>
+
+      <section className="origem-autora" aria-labelledby="origem-autora-titulo">
+        <h3 id="origem-autora-titulo">{AUTORA.titulo}</h3>
+        {AUTORA.paragrafos.map((t) => <p key={t}>{fmt(t)}</p>)}
+        <blockquote className="origem-citacao">
+          {AUTORA.frase}
+          <span className="origem-autora-assinatura">— {AUTORA.assinatura}</span>
+        </blockquote>
+
+        <div className="assinatura-eli">
+          <div className="assinatura-eli-nome">
+            <strong>{CONTATO_ELI.nome}</strong>
+            <span>{CONTATO_ELI.iniciativas}</span>
+          </div>
+          <div className="assinatura-eli-links">
+            <a href={CONTATO_ELI.instagram.url} target="_blank" rel="noopener noreferrer">
+              <IconeInstagram />
+              {CONTATO_ELI.instagram.rotulo}
+            </a>
+            <a href={CONTATO_ELI.whatsapp.url} target="_blank" rel="noopener noreferrer">
+              <IconeWhatsapp />
+              {CONTATO_ELI.whatsapp.rotulo}
+            </a>
+          </div>
+        </div>
+      </section>
     </article>
   )
 }
