@@ -760,6 +760,7 @@ textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff
 .origem-autora h3{font-size:clamp(23px,3.4vw,28px);line-height:1.25;color:var(--tinta);margin-bottom:18px}
 .origem-autora p{font-size:var(--txt-base);line-height:1.75;color:#3a3a3f;margin-bottom:16px}
 .origem-autora-assinatura{display:block;margin-top:10px;font-size:16px;font-weight:700;color:var(--dourado);letter-spacing:0}
+.origem-autora-assinatura em{font-weight:500;color:var(--tinta-suave)}
 .assinatura-eli{
   margin-top:28px;padding:22px 24px;border-radius:var(--raio-l);
   background:var(--papel);border:1px solid var(--linha);
