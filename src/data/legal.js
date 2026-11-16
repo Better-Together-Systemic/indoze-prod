@@ -30,7 +30,8 @@ export const TERMOS = {
     {
       titulo: '1. Quem somos',
       blocos: [
-        `O ${E.marca} é uma plataforma digital de desenvolvimento humano criada e mantida por ${E.razaoSocial} (Better Together Systemic), inscrita no CNPJ ${E.cnpj}, com sede em ${E.endereco}. Nestes Termos, "nós" se refere à Better Together Systemic, e "você" à pessoa que usa a plataforma.`,
+        //`O ${E.marca} é uma plataforma digital de desenvolvimento humano criada e mantida por ${E.razaoSocial} (Better Together Systemic), inscrita no CNPJ ${E.cnpj}, com sede em ${E.endereco}. Nestes Termos, "nós" se refere à Better Together Systemic, e "você" à pessoa que usa a plataforma.`,
+       `O ${E.marca} é uma plataforma digital de desenvolvimento humano criada e mantida por Better Together Systemic. Nestes Termos, "nós" se refere à Better Together Systemic, e "você" à pessoa que usa a plataforma.`,
       ],
     },
     {
@@ -44,13 +45,13 @@ export const TERMOS = {
       blocos: [
         'O INDOZE oferece uma metodologia de 12 dias de reflexão, organização de pensamentos e pequenas ações práticas, com o apoio do Espelho da Mente (uma ferramenta de inteligência artificial) e encontros em grupo.',
         'O INDOZE é um processo educacional e de autoconhecimento. Ele não é psicoterapia, tratamento médico, psicológico ou psiquiátrico, nem serviço de emergência, e não substitui o acompanhamento de profissionais de saúde.',
-        'Se você estiver em sofrimento intenso, com pensamentos de tirar a própria vida ou em situação de risco, procure ajuda imediata:',
-        { lista: [
-          'CVV — Centro de Valorização da Vida: ligue 188 (gratuito, 24 horas) ou acesse cvv.org.br;',
-          'SAMU: 192;',
-          'Polícia: 190;',
-          'Central de Atendimento à Mulher: 180.',
-        ] },
+        ///'Se você estiver em sofrimento intenso, com pensamentos de tirar a própria vida ou em situação de risco, procure ajuda imediata:',
+        //{ lista: [
+        //  'CVV — Centro de Valorização da Vida: ligue 188 (gratuito, 24 horas) ou acesse cvv.org.br;',
+        //  'SAMU: 192;',
+        //  'Polícia: 190;',
+        //  'Central de Atendimento à Mulher: 180.',
+        //] },
       ],
     },
     {
@@ -130,13 +131,14 @@ export const TERMOS = {
     {
       titulo: '13. Lei aplicável e foro',
       blocos: [
-        `Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro do domicílio do consumidor, conforme o Código de Defesa do Consumidor, ou, na sua ausência, o foro de ${E.foro}.`,
+       // `Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro do domicílio do consumidor, conforme o Código de Defesa do Consumidor, ou, na sua ausência, o foro de ${E.foro}.`,
+       `Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro da comarca de São Paulo.`,
       ],
     },
-    {
-      titulo: '14. Contato',
-      blocos: [`Dúvidas sobre estes Termos: ${E.email}.`],
-    },
+    //{
+     // titulo: '14. Contato',
+     // blocos: [`Dúvidas sobre estes Termos: ${E.email}.`],
+    //},
   ],
 }
 
@@ -147,7 +149,8 @@ export const PRIVACIDADE = {
     {
       titulo: '1. Quem cuida dos seus dados',
       blocos: [
-        `A controladora dos seus dados pessoais é ${E.razaoSocial} (Better Together Systemic), CNPJ ${E.cnpj}, com sede em ${E.endereco}. Esta Política explica, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD), quais dados tratamos, por que, com quem compartilhamos e quais são os seus direitos.`,
+       // `A controladora dos seus dados pessoais é ${E.razaoSocial} (Better Together Systemic), CNPJ ${E.cnpj}, com sede em ${E.endereco}. Esta Política explica, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD), quais dados tratamos, por que, com quem compartilhamos e quais são os seus direitos.`,
+       `A controladora dos seus dados pessoais é Better Together Systemic. Esta Política explica, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD), quais dados tratamos, por que, com quem compartilhamos e quais são os seus direitos.`,
       ],
     },
     {
@@ -255,13 +258,13 @@ export const PRIVACIDADE = {
         'Esta Política pode ser atualizada. Quando houver mudança relevante, avisaremos na plataforma. A data da última atualização fica no topo deste documento.',
       ],
     },
-    {
-      titulo: '14. Encarregado de dados (DPO) e contato',
-      blocos: [
-        `Encarregado pelo tratamento de dados pessoais: ${E.encarregado} — ${E.emailEncarregado}.`,
-        `Outras dúvidas: ${E.email}.`,
-      ],
-    },
+    //{
+    //  titulo: '14. Encarregado de dados (DPO) e contato',
+     // blocos: [
+      //  `Encarregado pelo tratamento de dados pessoais: ${E.encarregado} — ${E.emailEncarregado}.`,
+      //  `Outras dúvidas: ${E.email}.`,
+     // ],
+    //},
   ],
 }
 
