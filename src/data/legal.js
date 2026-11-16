@@ -80,7 +80,7 @@ export const TERMOS = {
           'Os 12 dias são liberados em sequência: cada dia fica disponível após a conclusão do anterior.',
           'Depois de registrada, a reflexão de cada dia passa a fazer parte do seu histórico e não pode ser editada pela plataforma.',
           'O Espelho da Mente gera respostas automaticamente, por inteligência artificial, a partir do que você escreve. As respostas podem conter imprecisões e não constituem diagnóstico, prescrição nem orientação profissional. Use o seu discernimento.',
-          'Ao concluir os 12 dias, você pode registrar a sua história e gerar O Livro da Sua Realidade, um PDF com o seu percurso.',
+          'Ao concluir os 12 dias, você pode registrar a sua história e gerar SUA REALIDADE INDOZE DIAS, um PDF com o seu percurso.',
         ] },
       ],
     },
@@ -176,7 +176,7 @@ export const PRIVACIDADE = {
       blocos: [
         { lista: [
           'Criar e manter a sua conta e liberar o seu acesso (execução do contrato);',
-          'Gerar as devolutivas do Espelho da Mente, o seu histórico, a sua história e O Livro da Sua Realidade (execução do contrato e consentimento);',
+          'Gerar as devolutivas do Espelho da Mente, o seu histórico, a sua história e SUA REALIDADE INDOZE DIAS (execução do contrato e consentimento);',
           'Confirmar o seu pagamento (execução do contrato);',
           'Falar com você sobre a jornada, inclusive pelo WhatsApp (execução do contrato);',
           'Manter a plataforma segura e prevenir fraudes (legítimo interesse);',

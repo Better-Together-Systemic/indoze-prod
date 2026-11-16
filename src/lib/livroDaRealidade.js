@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf'
 import { DIAS, FASES, textoComGenero } from '../data/conteudo'
 
 /**
- * O LIVRO DA SUA REALIDADE — o PDF final da jornada (versão em produção).
+ * SUA REALIDADE INDOZE DIAS — o PDF final da jornada (versão em produção).
  *
  * Padrão visual: livro claro e encadernado, só tipografia (zero imagens),
  * letras ampliadas e fluxo contínuo: a única quebra de página forçada é logo
@@ -66,7 +66,7 @@ async function registrarSerifada(doc) {
     })
     return { familia: 'Cormorant', normal: 'normal', italico: 'italic', negrito: 'bold', destaque: 'destaque' }
   } catch (e) {
-    console.warn('O Livro da Sua Realidade: usando Times no lugar da Cormorant.', e)
+    console.warn('SUA REALIDADE INDOZE DIAS: usando Times no lugar da Cormorant.', e)
     return { familia: 'times', normal: 'normal', italico: 'italic', negrito: 'bold', destaque: 'bolditalic' }
   }
 }
@@ -117,7 +117,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   doc.text('INDOZE', CX, 120, { align: 'center' })
 
   doc.setFont(SERIFA.familia, SERIFA.negrito); doc.setFontSize(33); doc.setTextColor(...PETROLEO)
-  const linhasTituloCapa = doc.splitTextToSize('O LIVRO DA SUA REALIDADE', PW - 170)
+  const linhasTituloCapa = ['SUA REALIDADE', 'INDOZE DIAS'] // quebra equilibrada do nome
   let yCapa = 300 - ((linhasTituloCapa.length - 1) * 40) / 2
   linhasTituloCapa.forEach((l) => { doc.text(l, CX, yCapa, { align: 'center' }); yCapa += 40 })
 
@@ -144,7 +144,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   const fundoMiolo = () => { doc.setFillColor(...MIOLO_FUNDO); doc.rect(0, 0, PW, PH, 'F') }
   const rodape = () => {
     doc.setFont(SERIFA.familia, SERIFA.italico); doc.setFontSize(10); doc.setTextColor(...SUAVE)
-    doc.text('O Livro da Sua Realidade', MARGEM, PH - 34)
+    doc.text('SUA REALIDADE INDOZE DIAS', MARGEM, PH - 34)
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9)
     doc.text(String(doc.internal.getNumberOfPages() - 1), PW - MARGEM, PH - 34, { align: 'right' })
   }
@@ -396,5 +396,5 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   linkCentro('WhatsApp — Fale com a Eli', yy + 42, WHATSAPP_URL)
 
   rodape()
-  doc.save('O_Livro_da_Sua_Realidade.pdf')
+  doc.save('SUA_REALIDADE_INDOZE_DIAS.pdf')
 }

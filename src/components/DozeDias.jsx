@@ -112,7 +112,7 @@ function dia12Concluido(reflexoes, devolutivas) {
   return Boolean(reflexoes[12]?.trim()) && Boolean(r) && (Boolean(r.escolha) || Boolean(r.devolutiva?.alerta))
 }
 
-/** Gera "O Livro da Sua Realidade" em PDF (o backup da edição anterior fica em lib/livroPdfApple.js). */
+/** Gera "SUA REALIDADE INDOZE DIAS" em PDF (o backup da edição anterior fica em lib/livroPdfApple.js). */
 function useDocumentoAutoral() {
   const { nome, genero, reflexoes, devolutivas, historia } = useNinho()
   const [gerando, setGerando] = useState(false)
@@ -139,7 +139,7 @@ function BotaoDocumento() {
   const { gerar, gerando } = useDocumentoAutoral()
   return (
     <button className="btn btn-ouro" onClick={gerar} disabled={gerando}>
-      {gerando ? 'Preparando o seu livro…' : 'Gerar O Livro da Sua Realidade (PDF)'}
+      {gerando ? 'Preparando o seu PDF…' : 'Gerar O Registro da Sua Transformação INDOZE dias'}
     </button>
   )
 }
@@ -154,13 +154,13 @@ function EncerramentoDaJornada({ aoRegistrarHistoria }) {
       {historia ? (
         <>
           <strong>✓ Sua história foi registrada</strong>
-          <span>O Livro da Sua Realidade está pronto para ser gerado.</span>
+          <span>SUA REALIDADE INDOZE DIAS está disponível para ser gerado.</span>
           <div className="dia-acoes"><BotaoDocumento /></div>
         </>
       ) : (
         <>
           <strong>Seu percurso de 12 dias foi concluído</strong>
-          <span>Registre a sua história. Em seguida, você poderá gerar O Livro da Sua Realidade.</span>
+          <span>Registre a sua história. Em seguida, você poderá gerar SUA REALIDADE INDOZE DIAS.</span>
           <div className="dia-acoes">
             <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
           </div>
@@ -191,7 +191,7 @@ function BarraDeProgresso({ feitos }) {
         <span>
           <em>{feitos} de 12 dias concluídos</em>{' '}
           {feitos >= 12
-            ? 'Registre a sua história e gere O Livro da Sua Realidade logo abaixo do Dia 12.'
+            ? 'Registre a sua história e gere SUA REALIDADE INDOZE DIAS logo abaixo do Dia 12.'
             : 'Ao completar os doze dias, suas reflexões serão organizadas em um documento autoral exclusivo com a sua história.'}
         </span>
       </div>
@@ -409,12 +409,12 @@ function DetalheDoDia({ n, focarHistoria = false, aoVoltar, aoAvancar, aoConvers
           </div>
         )}
 
-        {/* Depois da história: O Livro da Sua Realidade em PDF */}
+        {/* Depois da história: SUA REALIDADE INDOZE DIAS em PDF */}
         {concluido && n === 12 && historia && (
           <div ref={refDocumento} className="bloco documento-autoral ancora-rolagem">
-            <div className="rotulo">O Livro da Sua Realidade</div>
+            <div className="rotulo">SUA REALIDADE INDOZE DIAS</div>
             <p className="registro-historia-nota">
-              Seus 12 dias, as devolutivas do Espelho da Mente e a sua história, reunidos em um único livro.
+              Seus 12 dias, as devolutivas do Espelho da Mente e a sua história, reunidos em um único documento.
             </p>
             <BotaoDocumento />
           </div>

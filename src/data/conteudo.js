@@ -9,13 +9,13 @@ export const FASES = {
 };
 
 // Os 12 dias da travessia. Cada dia tem:
-//   tema      — o que a pessoa lê no card do dia (e no livro final)
+//   tema      — o que a pessoa lê no card do dia (e no PDF final)
 //   indez     — o Foco do Indez: a direção da ação do dia (só vai para a IA, que adapta ao relato)
 //   instrucao — o que o Espelho da Mente deve fazer nesse dia (só vai para a IA)
 //   katie     — aprofundamento do dia a partir de "Uma Mente em Paz" (Byron Katie); só vai para a IA
 //   pergunta  — a Pergunta Guia (pergunta de ativação que a pessoa responde na tela do dia).
 //               {masc|fem|neutro} é ajustado ao tratamento da pessoa por textoComGenero().
-//   assentimento — afirmação institucional de assentimento do dia: aparece em O Livro da Sua Realidade
+//   assentimento — afirmação institucional de assentimento do dia: aparece em SUA REALIDADE INDOZE DIAS
 //               quando a pessoa não escolheu uma ação para as 24 horas.
 export const DIAS = [
   /* ---------------- FASE 1: A MENTE (Byron Katie – Ame a Realidade) ---------------- */
@@ -104,7 +104,7 @@ export const DIAS = [
    assentimento:"Sim, eu dou hoje o primeiro passo possível, do tamanho que ele tiver."},
   {n:12, img:"dia12", emoji:"🌟", fase:"manifesto", titulo:"O Universo do SIM",
    tema:"Assentimento total à realidade. Tudo o que aconteceu na sua história serviu ao seu crescimento; o universo conspira a favor de quem para de brigar com os fatos. Hoje você conclui os 12 dias e reconhece o caminho percorrido.",
-   indez:"Revisão dos 12 registros e geração de O Livro da Sua Realidade.",
+   indez:"Revisão dos 12 registros e geração de SUA REALIDADE INDOZE DIAS.",
    instrucao:"Conduza a uma síntese de celebração e fortalecimento. Valide o percurso dos 12 dias e firme a postura da Adulta Funcional (ou do Adulto Funcional) no centro da própria vida. Este é o encerramento da jornada: não existe dia seguinte.",
    katie:"tudo acontece para você, não com você. A inversão da última frase do formulário (\"nunca mais quero...\") é \"estou disposta a...\" e \"não vejo a hora de...\": abraçar a vida inteira, sabendo que, se a dor voltar, ela é só um convite para investigar de novo. Iluminação não é um estado místico, é estar livre do pensamento estressante deste momento — e a investigação pode acompanhar a pessoa todos os dias depois da travessia.",
    pergunta:"Você está {pronto|pronta|em prontidão} para dizer um SIM pleno à realidade, assumindo a autoria da sua vida?",
