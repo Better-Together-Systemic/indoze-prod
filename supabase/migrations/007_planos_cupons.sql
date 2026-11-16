@@ -17,6 +17,7 @@
 --   (service_role). Por isso não há GRANT para anon/authenticated aqui.
 -- =====================================================================
 
+
 -- ---------- Plano no perfil ----------
 alter table public.perfis
   add column if not exists plano text check (plano is null or plano in ('standard', 'premium'));
