@@ -15,11 +15,15 @@ function Lista({ bloco }) {
   return (
     <Tag>
       {bloco.lista.map((item, i) => {
-        const texto = typeof item === 'string' ? item : item.texto
+        // Atenção: todo texto em JavaScript tem um método antigo chamado .sub(),
+        // então os subitens só existem quando o item é um objeto { texto, sub: [...] }.
+        const ehTexto = typeof item === 'string'
+        const texto = ehTexto ? item : item.texto
+        const subitens = !ehTexto && Array.isArray(item.sub) ? item.sub : null
         return (
           <li key={i}>
             {fmt(texto)}
-            {item.sub && <ul>{item.sub.map((s, j) => <li key={j}>{fmt(s)}</li>)}</ul>}
+            {subitens && <ul>{subitens.map((s, j) => <li key={j}>{fmt(s)}</li>)}</ul>}
           </li>
         )
       })}
