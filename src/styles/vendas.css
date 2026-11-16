@@ -1,0 +1,267 @@
+/* =====================================================================
+   INDOZE — página de vendas (/conheca)
+   Mesmo conceito da plataforma: estilo Apple, muito respiro,
+   tipografia grande (Inter), neutros e o dourado como único acento.
+   Tudo aqui começa com .vd para não interferir no resto do app.
+   ===================================================================== */
+
+.vd{background:var(--areia);color:var(--tinta);overflow-x:hidden}
+.vd a{text-decoration:none}
+
+/* ---------- navegação ---------- */
+.vd-nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,245,247,.8);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--linha);
+}
+.vd-nav-dentro{
+  max-width:1120px;margin:0 auto;padding:10px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.vd-marcas{display:flex;align-items:center;gap:14px}
+.vd-logo-bt{height:24px;width:auto;padding-right:14px;border-right:1px solid var(--linha-forte)}
+.vd .marca-indoze{color:var(--tinta);font-size:19px}
+.vd-nav-links{display:flex;gap:26px}
+.vd-nav-links a{font-size:14px;color:var(--tinta-suave);font-weight:500;transition:color .15s}
+.vd-nav-links a:hover{color:var(--tinta)}
+.vd-nav-acoes{display:flex;align-items:center;gap:16px}
+.vd-link-entrar{font-size:14px;font-weight:600;color:var(--tinta)}
+.vd-link-entrar:hover{color:var(--dourado)}
+
+/* ---------- botões e links ---------- */
+.vd-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 28px;border-radius:980px;
+  background:var(--dourado);color:#fff;font-size:17px;font-weight:600;
+  transition:background .15s,transform .15s;
+}
+.vd-btn:hover{background:var(--dourado-claro);transform:translateY(-1px)}
+.vd-btn-pequeno{padding:8px 18px;font-size:14px}
+.vd-btn-largo{width:100%}
+.vd-btn-escuro{background:var(--tinta)}
+.vd-btn-escuro:hover{background:#000}
+.vd-link-seta{font-size:17px;font-weight:600;color:var(--dourado)}
+.vd-link-seta:hover{text-decoration:underline;text-underline-offset:4px}
+.vd-link-seta.vd-claro{color:var(--dourado-claro)}
+
+/* ---------- tipografia ---------- */
+.vd-sobretitulo{
+  font-size:15px;font-weight:600;color:var(--dourado);
+  text-align:center;margin-bottom:12px;
+}
+.vd-sobretitulo.vd-claro{color:var(--dourado-claro)}
+.vd-titulo{
+  font-size:clamp(44px,8vw,88px);line-height:1.04;letter-spacing:-.03em;
+  text-align:center;margin:8px 0 22px;
+}
+.vd-h2{
+  font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.025em;
+  text-align:center;margin-bottom:18px;
+}
+.vd-lead{
+  font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--tinta-suave);
+  text-align:center;max-width:720px;margin:0 auto 18px;
+}
+.vd-lead strong{color:var(--tinta)}
+.vd-lead.vd-esquerda{text-align:left;margin-left:0}
+.vd-nota-central{text-align:center;font-size:15px;color:var(--tinta-suave);margin-top:28px}
+
+/* ---------- estrutura das seções ---------- */
+.vd-secao{padding:clamp(72px,11vw,128px) 24px}
+.vd-fundo-branco{background:var(--papel)}
+.vd-largo{max-width:1120px;margin:0 auto}
+.vd-estreito{max-width:780px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.vd-hero{
+  text-align:center;padding:clamp(64px,10vw,120px) 24px clamp(72px,10vw,120px);
+  display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(ellipse at 50% 0%, rgba(184,134,58,.10), transparent 60%), var(--areia);
+}
+.vd-hero-logo .indoze-logo{font-size:clamp(56px,10vw,104px)}
+.vd-hero-texto{
+  font-size:clamp(20px,2.4vw,25px);line-height:1.45;color:var(--tinta-suave);
+  max-width:640px;margin:0 auto 32px;
+}
+.vd-hero-acoes{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vd-hero-nota{margin-top:22px;font-size:15px;color:var(--tinta-suave)}
+
+/* ---------- faixa escura (manifesto e chamada final) ---------- */
+.vd-faixa-escura{background:var(--marinho);color:var(--areia);padding:clamp(80px,12vw,140px) 24px;text-align:center}
+.vd-manifesto{
+  font-size:clamp(32px,5.2vw,58px);line-height:1.1;letter-spacing:-.025em;color:var(--areia);
+  margin-bottom:24px;
+}
+.vd-manifesto span{color:var(--dourado-claro)}
+.vd-texto-claro{font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:rgba(245,245,247,.75);max-width:680px;margin:0 auto 8px}
+.vd-final .vd-hero-acoes{margin-top:30px}
+.vd-logo-bt-final{height:44px;width:auto;margin:0 auto 28px;opacity:.9}
+
+/* ---------- pilares da plataforma ---------- */
+.vd-grade-pilares{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:48px;
+}
+.vd-cartao{
+  background:var(--papel);border-radius:var(--raio-xl);padding:32px 30px;
+  border:1px solid var(--linha);
+}
+.vd-icone{font-size:34px;line-height:1;margin-bottom:18px}
+.vd-cartao h3{font-size:22px;line-height:1.25;margin-bottom:10px}
+.vd-cartao p{font-size:17px;line-height:1.6;color:var(--tinta-suave)}
+
+/* ---------- como funciona ---------- */
+.vd-passos{
+  list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:48px;
+}
+.vd-passos li{
+  background:var(--areia);border-radius:var(--raio-xl);padding:30px 26px;
+}
+.vd-passo-num{display:block;font-size:15px;font-weight:700;color:var(--dourado);margin-bottom:22px}
+.vd-passos h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.vd-passos p{font-size:16.5px;line-height:1.55;color:var(--tinta-suave)}
+
+/* ---------- as 4 fases ---------- */
+.vd-grade-fases{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px;
+}
+.vd-fase{
+  background:var(--papel);border-radius:var(--raio-xl);padding:28px 26px;
+  border:1px solid var(--linha);border-top:4px solid var(--cor-fase);
+}
+.vd-fase-parte{font-size:14px;font-weight:700;color:var(--cor-fase)}
+.vd-fase h3{font-size:24px;margin:4px 0 16px}
+.vd-fase ul{list-style:none;display:grid;gap:10px}
+.vd-fase li{font-size:16px;line-height:1.4;color:var(--tinta)}
+.vd-fase li span{display:block;font-size:13px;font-weight:600;color:var(--tinta-suave)}
+
+/* ---------- o que você leva (documento) ---------- */
+.vd-dividido{
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+}
+.vd-dividido .vd-sobretitulo,.vd-dividido .vd-h2{text-align:left}
+.vd-documento{display:flex;justify-content:center}
+.vd-documento-capa{
+  width:min(340px,100%);aspect-ratio:595/842;
+  background:#F9F7F2;border-radius:6px;position:relative;
+  box-shadow:0 30px 60px rgba(11,18,32,.18),0 2px 6px rgba(11,18,32,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:40px 28px;transform:rotate(-2deg);
+}
+.vd-documento-capa::before,.vd-documento-capa::after{
+  content:'';position:absolute;pointer-events:none;
+}
+.vd-documento-capa::before{inset:14px;border:1.5px solid #A8843E}
+.vd-documento-capa::after{inset:19px;border:.6px solid #C8B07B}
+.vd-doc-marca{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#A8843E;font-size:15px;letter-spacing:.06em}
+.vd-doc-titulo{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#1A2536;font-size:26px;line-height:1.15;margin-top:18px}
+.vd-doc-fio{width:44px;height:1px;background:#A8843E;margin:18px 0}
+.vd-doc-sub{font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#242933}
+.vd-doc-rodape{position:absolute;bottom:42px;font-size:10px;line-height:1.5;color:#A8843E;font-weight:600}
+
+/* ---------- quem criou ---------- */
+.vd-autora{
+  margin-top:36px;background:var(--papel);border-radius:var(--raio-xl);
+  border:1px solid var(--linha);padding:clamp(28px,4vw,44px);
+}
+.vd-autora p{font-size:19px;line-height:1.7;color:#3a3a3f;margin-bottom:18px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.vd-autora strong{color:var(--tinta)}
+.vd-assinatura{
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
+  padding-top:20px;margin-top:6px;border-top:1px solid var(--linha);
+}
+.vd-assinatura strong{display:block;font-size:17px}
+.vd-assinatura span{display:block;font-size:15px;color:var(--tinta-suave)}
+
+/* ---------- depoimentos ---------- */
+.vd-grade-depoimentos{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:48px;
+}
+.vd-depoimento{
+  background:var(--areia);border-radius:var(--raio-xl);padding:30px 28px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
+}
+.vd-depoimento blockquote{font-size:18px;line-height:1.6;color:var(--tinta)}
+.vd-depoimento figcaption strong{display:block;font-size:16px}
+.vd-depoimento figcaption span{display:block;font-size:14px;color:var(--tinta-suave)}
+
+/* ---------- planos ---------- */
+.vd-grade-planos{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+  max-width:880px;margin:48px auto 0;align-items:stretch; /* os dois planos com a mesma altura */
+}
+.vd-plano{
+  position:relative;background:var(--papel);border-radius:var(--raio-xl);
+  border:1px solid var(--linha);padding:36px 32px;
+}
+.vd-plano-destaque{border:2px solid var(--dourado);box-shadow:0 20px 50px rgba(184,134,58,.14)}
+.vd-selo{
+  position:absolute;top:-14px;left:32px;
+  background:var(--dourado);color:#fff;font-size:13px;font-weight:700;
+  padding:5px 14px;border-radius:980px;
+}
+.vd-plano h3{font-size:30px;letter-spacing:-.02em}
+.vd-plano-resumo{font-size:17px;color:var(--tinta-suave);margin:6px 0 22px;line-height:1.5}
+.vd-preco{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--tinta)}
+.vd-moeda{font-size:22px;font-weight:700;margin-right:6px;vertical-align:top;position:relative;top:8px}
+.vd-centavos{font-size:24px;font-weight:700}
+.vd-preco-nota{font-size:14px;color:var(--tinta-suave);margin:8px 0 24px}
+.vd-itens{list-style:none;display:grid;gap:12px;margin-top:28px}
+.vd-itens li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px;line-height:1.45}
+.vd-check{width:20px;height:20px;flex-shrink:0;color:var(--dourado);margin-top:1px}
+
+/* ---------- perguntas frequentes ---------- */
+.vd-faq{margin-top:40px;border-top:1px solid var(--linha)}
+.vd-faq details{border-bottom:1px solid var(--linha)}
+.vd-faq summary{
+  list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;
+  font-size:19px;font-weight:600;line-height:1.4;
+}
+.vd-faq summary::-webkit-details-marker{display:none}
+.vd-faq summary::after{
+  content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-size:26px;font-weight:400;color:var(--dourado);transition:transform .2s;
+}
+.vd-faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.vd-faq details p{font-size:17px;line-height:1.65;color:var(--tinta-suave);padding:0 40px 22px 0}
+
+/* ---------- janela de compra (cupom) ---------- */
+.vd-compra{max-width:480px;text-align:left}
+.vd-compra h2{font-size:26px;margin-bottom:20px}
+.vd-compra-sobre{font-size:14px!important;font-weight:700;color:var(--dourado)!important;margin-bottom:4px!important}
+.vd-compra-ajuda{font-size:13.5px!important;color:var(--tinta-suave)!important;margin:6px 0 0!important;line-height:1.45!important}
+.vd-opcional{font-weight:400;color:var(--tinta-suave)}
+.vd-cupom{display:flex;gap:8px}
+.vd-cupom input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.04em}
+.vd-btn-cupom{
+  flex-shrink:0;padding:0 18px;border-radius:var(--raio-s);
+  border:1.5px solid var(--linha-forte);background:var(--papel);font-size:15px;font-weight:600;color:var(--tinta);
+}
+.vd-btn-cupom:hover:not(:disabled){border-color:var(--dourado);color:var(--dourado)}
+.vd-btn-cupom:disabled{opacity:.5;cursor:default}
+.vd-resumo{background:var(--areia);border-radius:var(--raio-m);padding:14px 16px;margin:4px 0 16px;display:grid;gap:6px}
+.vd-resumo div{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;color:var(--tinta)}
+.vd-resumo-desconto{color:var(--verde)!important}
+.vd-resumo-total{font-weight:800;font-size:18px!important;border-top:1px solid var(--linha);padding-top:8px;margin-top:2px}
+.vd-compra .vd-btn{border:none;cursor:pointer;font-family:inherit}
+.vd-compra .vd-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.vd-compra-seguro{text-align:center;font-size:13px!important;color:var(--tinta-suave)!important;margin:10px 0 0!important}
+.vd-plano .vd-btn{border:none;cursor:pointer;font-family:inherit}
+
+/* ---------- rodapé ---------- */
+.vd .rodape{background:var(--areia);padding:32px 16px 28px}
+
+/* ---------- telas menores ---------- */
+@media (max-width:900px){
+  .vd-nav-links{display:none}
+  .vd-dividido{grid-template-columns:1fr;gap:44px}
+  .vd-grade-planos{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .vd-logo-bt{display:none}
+  .vd-nav-dentro{padding:10px 16px}
+  .vd-secao{padding-left:16px;padding-right:16px}
+  .vd-plano{padding:32px 22px}
+  .vd-link-entrar{display:none}
+}

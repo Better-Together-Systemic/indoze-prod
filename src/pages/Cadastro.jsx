@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { cadastrar, forcaDaSenha, validarEmail, validarWhatsapp } from '../lib/auth'
 import { detectarGenero } from '../lib/linguagem'
 import { LogoIndoze } from '../components/LogoIndoze'
@@ -10,8 +10,11 @@ const CORES_FORCA = ['#e8dcc0', '#d64545', '#e08a2e', '#c8952a', '#2e7d32']
 
 export default function Cadastro() {
   const navegar = useNavigate()
+  // Vindo da compra (/compra/retorno): já traz o e-mail usado no pagamento e o plano.
+  const [params] = useSearchParams()
+  const planoDaCompra = { standard: 'Standard', premium: 'Premium' }[params.get('plano')] ?? null
   const [nome, setNome] = useState('')
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(params.get('email') ?? '')
   const [whatsapp, setWhatsapp] = useState('')
   const [instagram, setInstagram] = useState('')
   const [senha, setSenha] = useState('')
@@ -77,6 +80,11 @@ export default function Cadastro() {
           <LogoIndoze variante="topo" />
         </div>
         <h2>Crie sua conta</h2>
+        {planoDaCompra && (
+          <p className="aviso-msg" role="status" style={{ marginBottom: 16 }}>
+            Plano {planoDaCompra} · use o mesmo e-mail da compra para liberar o seu acesso.
+          </p>
+        )}
 
         <div className="campo">
           <label htmlFor="cad-nome">Seu nome completo</label>

@@ -10,6 +10,7 @@
 // e docs/GUIA-DO-BRUNO.md.
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { confirmarPagamentoNaInfinitePay, pagamentoValido } from '../_shared/infinitepay.ts'
+import { buscarPedido, confirmarPedido } from '../_shared/pedidos.ts'
 
 const supabaseAdmin = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -43,6 +44,19 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // Compra da página de vendas: order_nsu é o id de um pedido (public.pedidos).
+    const pedido = await buscarPedido(supabaseAdmin, order_nsu)
+    if (pedido) {
+      const pago = await confirmarPedido(supabaseAdmin, pedido, {
+        transactionNsu: transaction_nsu,
+        slug: invoice_slug,
+        receiptUrl: receipt_url ?? null,
+      })
+      if (!pago) console.warn('infinitepay-webhook: pedido não confirmado no payment_check', { order_nsu, transaction_nsu })
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } })
+    }
+
+    // Fluxo antigo (tela /pagamento, depois do cadastro): order_nsu é o id da pessoa.
     const check = await confirmarPagamentoNaInfinitePay({
       orderNsu: order_nsu,
       transactionNsu: transaction_nsu,

@@ -41,6 +41,10 @@ export async function criarLinkCheckout(opts: {
   webhookUrl: string
   nome?: string
   email?: string
+  // Compras da página de vendas: preço e descrição do plano (já com o cupom aplicado).
+  // Sem isso, usa o preço único de INFINITEPAY_PRECO_CENTAVOS (fluxo antigo).
+  precoCentavos?: number
+  descricao?: string
 }): Promise<string> {
   const resposta = await fetch('https://api.checkout.infinitepay.io/links', {
     method: 'POST',
@@ -51,7 +55,11 @@ export async function criarLinkCheckout(opts: {
       redirect_url: opts.redirectUrl,
       webhook_url: opts.webhookUrl,
       items: [
-        { quantity: 1, price: precoCentavos(), description: descricaoProduto() },
+        {
+          quantity: 1,
+          price: opts.precoCentavos ?? precoCentavos(),
+          description: opts.descricao ?? descricaoProduto(),
+        },
       ],
       customer: {
         name: opts.nome || undefined,

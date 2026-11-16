@@ -72,7 +72,8 @@ export default function Login() {
 
         <div style={{ textAlign: 'center', marginTop: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <button type="button" className="link-texto" onClick={esqueci}>Esqueci minha senha</button>
-          <Link className="link-texto" to="/criar-ninho">Ainda não tenho conta</Link>
+          {/* Quem ainda não tem conta começa pela compra de um plano */}
+          <Link className="link-texto" to="/#planos">Ainda não tenho conta · conhecer os planos</Link>
           <button type="button" className="link-texto link-origem" onClick={() => setOrigemAberta(true)}>
             🥚 Como o INDOZE nasceu
           </button>

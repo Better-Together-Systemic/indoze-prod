@@ -10,12 +10,14 @@ import CompletarPerfil from './pages/CompletarPerfil'
 import Pagamento from './pages/Pagamento'
 import PagamentoRetorno from './pages/PagamentoRetorno'
 import Legal from './pages/Legal'
+import Vendas from './pages/Vendas'
+import CompraRetorno from './pages/CompraRetorno'
 
 /** Só entra no ninho quem tem crachá, já contou o WhatsApp — e já pagou. */
 function Protegida({ children }) {
   const { logado, carregando, perfil } = useNinho()
   if (carregando) return <TelaCarregando />
-  if (!logado) return <Navigate to="/" replace />
+  if (!logado) return <Navigate to="/inicio" replace />
   if (perfil && !perfil.whatsapp) return <CompletarPerfil />
   // PAGAMENTO DESATIVADO TEMPORARIAMENTE para os testes. Para reativar, descomente a linha abaixo.
   // if (perfil && !perfil.pago) return <Pagamento />
@@ -52,10 +54,14 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={logado && !carregando ? <Navigate to="/ninho" replace /> : <Entrada />} />
+      {/* A página inicial é a de vendas. A antiga tela de entrada fica em /inicio (botão "Entrar"). */}
+      <Route path="/" element={<Vendas />} />
+      <Route path="/inicio" element={logado && !carregando ? <Navigate to="/ninho" replace /> : <Entrada />} />
+      <Route path="/compra/retorno" element={<CompraRetorno />} />
       <Route path="/entrar" element={<SoDeslogado><Login /></SoDeslogado>} />
       <Route path="/criar-ninho" element={<SoDeslogado><Cadastro /></SoDeslogado>} />
       <Route path="/nova-senha" element={<NovaSenha />} />
+      <Route path="/conheca" element={<Navigate to="/" replace />} />
       <Route path="/termos" element={<Legal id="termos" />} />
       <Route path="/privacidade" element={<Legal id="privacidade" />} />
       <Route path="/pagamento/retorno" element={<SoLogado><PagamentoRetorno /></SoLogado>} />

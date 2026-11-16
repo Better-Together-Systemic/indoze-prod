@@ -7,3 +7,9 @@
 # supabase/functions/infinitepay-webhook/index.ts).
 [functions.infinitepay-webhook]
 verify_jwt = false
+
+# A compra pela página de vendas acontece antes de existir conta — por isso
+# esta função também roda sem a checagem de JWT. Ela calcula o preço no
+# servidor e confere cada pagamento com a InfinitePay antes de liberar acesso.
+[functions.checkout-planos]
+verify_jwt = false
