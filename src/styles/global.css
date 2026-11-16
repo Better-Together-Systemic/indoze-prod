@@ -761,6 +761,10 @@ textarea.reflexao:focus{outline:none;border-color:var(--dourado);background:#fff
 .origem-autora p{font-size:var(--txt-base);line-height:1.75;color:#3a3a3f;margin-bottom:16px}
 .origem-autora-assinatura{display:block;margin-top:10px;font-size:16px;font-weight:700;color:var(--dourado);letter-spacing:0}
 .origem-autora-assinatura em{font-weight:500;color:var(--tinta-suave)}
+/* Como o INDOZE nasceu: texto justificado (com hifenização para não abrir buracos entre as palavras) */
+.origem-corpo p,.origem-def dd,.origem-lista li,.origem-autora p{
+  text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+}
 .assinatura-eli{
   margin-top:28px;padding:22px 24px;border-radius:var(--raio-l);
   background:var(--papel);border:1px solid var(--linha);

@@ -39,7 +39,7 @@ export default function Rodape({ variante = 'claro' }) {
       <p className="rodape-direitos">
         © {ano} INDOZE. Todos os direitos reservados.
         <br />
-        Desenvolvido por Better Together Systemic.
+        Desenvolvido por Eli Simões, In.T. - Better Together Systemic
       </p>
       {aberto && <ModalDocumentoLegal id={aberto} aoFechar={() => setAberto(null)} />}
     </footer>
