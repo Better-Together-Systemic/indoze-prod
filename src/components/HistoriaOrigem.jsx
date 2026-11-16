@@ -214,9 +214,9 @@ export default function HistoriaOrigem() {
     <article className="origem">
       <header className="origem-topo">
         <span className="origem-selo">Como o INDOZE nasceu</span>
-        <h2 className="origem-titulo">Como Nasceu o INDOZE: O Efeito Indez</h2>
+        <h2 className="origem-titulo">O Efeito Indez</h2>
         <p className="origem-sub">
-          Da memória ancestral à arquitetura digital — a história de uma solução que já estava pronta antes de nascer.
+          Da memória ancestral à arquitetura digital. A história de uma solução que já estava pronta antes de nascer.
         </p>
         <ol className="origem-trilha" aria-label="Capítulos">
           {CAPITULOS.map((c) => (
