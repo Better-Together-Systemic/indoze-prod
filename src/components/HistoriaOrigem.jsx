@@ -130,11 +130,11 @@ const FECHAMENTO = [
   'O seu ninho está pronto. Coloque sua pequena ação no mundo, organize seus pensamentos e faça diferente.',
 ]
 
-// "Quem está por trás do INDOZE" — o último bloco da página, depois do fechamento.
+// "A quem pertence o INDOZE" — o último bloco da página, depois do fechamento.
 const AUTORA = {
-  titulo: 'Quem está por trás do INDOZE',
+  titulo: 'A quem pertence o INDOZE',
   paragrafos: [
-    'Meu nome é **Eliane Simões Cruz (Eli)**. Sou a criadora da **Better Together Systemic** e da metodologia integrada na plataforma INDOZE.',
+    'Meu nome é **Eliane Simões Cruz (Eli)**. Criei o **Better Together Systemic** e a metodologia integrada na plataforma INDOZE.',
     'Eu não criei este caminho a partir de teorias abstratas ou promessas fáceis — **eu o criei porque precisei percorrê-lo primeiro**.',
     'Durante muito tempo, conheci de perto o que significa acumular um cansaço silencioso, travar brigas diárias com os acontecimentos da vida e carregar pesos que não me pertenciam. Foi preciso passar por um processo consistente de amadurecimento e observação para perceber que **o sofrimento não nasce dos fatos em si, mas da disputa constante da mente com a realidade**.',
     'Ao colocar a escrita transparente como ferramenta diária de autoinvestigação, descobri que quando paramos de brigar com o que já aconteceu, a névoa mental baixa. A postura muda: saímos do lugar de queixa e paralisia e assumimos a direção da vida a partir de uma **postura adulta funcional**, capaz de transformar clareza interna em ações práticas e pequenos começos reais no mundo.',
