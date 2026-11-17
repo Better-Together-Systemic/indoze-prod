@@ -21,32 +21,32 @@ const PILARES = [
   {
     icone: '🗓️',
     titulo: 'Os 12 Dias',
-    texto: 'Doze etapas estruturadas de alinhamento mental e sistêmico. Cada dia traz um foco claro, uma investigação consciente e um passo prático na realidade.',
+    texto: 'Cada dia traz um foco, uma investigação consciente e um passo prático na realidade.',
   },
   {
     icone: '🪞',
     titulo: 'O Espelho da Mente',
-    texto: 'A inteligência do INDOZE lê o que você escreve, separa os fatos das histórias da mente e devolve, em poucos minutos, a sua leitura do dia e a sua próxima pequena ação.',
+    texto: 'Você tem a oportunidade de separar os fatos das histórias da mente com possibilidade de agir diferente.',
   },
   {
     icone: '🪺',
     titulo: 'O Indez',
-    texto: 'Inspirado na sabedoria da roça: uma pequena ação concreta, feita no mundo real, que sinaliza que um novo ciclo começou.',
+    texto: 'Inspirado na sabedoria da roça: uma pequena ação concreta, feita no dia, sinaliza que um novo ciclo começou.',
   },
   {
     icone: '👥',
     titulo: 'Encontros ao Vivo',
-    texto: 'Três encontros práticos em grupo: Limpando a Lente (após o Dia 4), A Força da Raiz (após o Dia 8) e O INDOZE que Nasceu (no Dia 12).',
+    texto: 'Três encontros práticos em grupo que serão previamente agendados.',
   },
   {
     icone: '🗂️',
     titulo: 'Seus Registros',
-    texto: 'Cada reflexão, devolutiva e conversa fica guardada no seu histórico. Você relê quando quiser e acompanha a própria evolução.',
+    texto: 'Cada reflexão fica guardada no seu histórico. Você relê quando quiser e acompanha a própria evolução.',
   },
   {
     icone: '📖',
     titulo: 'SUA REALIDADE INDOZE DIAS',
-    texto: 'No fim do percurso, tudo o que você escreveu vira um documento em PDF, com os seus 12 dias e a sua história. Um registro concreto da sua transformação.',
+    texto: 'No fim do percurso, você pode fazer download do registro da sua transformação.',
   },
 ]
 
@@ -137,7 +137,7 @@ export default function Vendas() {
 
   useEffect(() => {
     const anterior = document.title
-    document.title = 'INDOZE · Sua realidade em doze dias'
+    document.title = 'Sua realidade INDOZE dias'
     return () => { document.title = anterior }
   }, [])
 
@@ -179,8 +179,9 @@ export default function Vendas() {
         {/* ===== Hero ===== */}
         <section className="vd-hero">
           <p className="vd-sobretitulo">Better Together Systemic apresenta</p>
+          <p className="vd-titulo vd-titulo-antes">Sua realidade</p>
           <div className="vd-hero-logo"><LogoIndoze /></div>
-          <h1 className="vd-titulo">Sua realidade<br />em doze dias.</h1>
+          <p className="vd-titulo vd-titulo-depois">dias.</p>
           <p className="vd-hero-texto">
             Organize seus pensamentos, compreenda a mente e faça diferente.
             Um dia de cada vez, com método, presença e ação prática.
@@ -214,7 +215,7 @@ export default function Vendas() {
             <p className="vd-sobretitulo">A plataforma</p>
             <h2 className="vd-h2">Tudo o que você precisa, num só lugar.</h2>
             <p className="vd-lead">
-              Um ambiente seguro e reservado para a sua história ganhar forma e clareza.
+               Um ambiente para a sua história ganhar forma. 
             </p>
             <div className="vd-grade-pilares">
               {PILARES.map((p) => (
@@ -232,7 +233,7 @@ export default function Vendas() {
         <section id="como-funciona" className="vd-secao vd-fundo-branco">
           <div className="vd-largo">
             <p className="vd-sobretitulo">Como funciona</p>
-            <h2 className="vd-h2">Quatro passos por dia.<br />Doze dias de mudança real.</h2>
+            <h2 className="vd-h2">Quatro passos por dia.<br />Doze dias de mudança.</h2>
             <ol className="vd-passos">
               {PASSOS.map((p) => (
                 <li key={p.n}>

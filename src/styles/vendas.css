@@ -80,6 +80,11 @@
   background:radial-gradient(ellipse at 50% 0%, rgba(184,134,58,.10), transparent 60%), var(--areia);
 }
 .vd-hero-logo .indoze-logo{font-size:clamp(56px,10vw,104px)}
+/* "Sua realidade" — logo — "dias." */
+.vd-titulo-antes,.vd-titulo-depois{font-family:var(--fnt-titulo);font-weight:800;color:var(--tinta)}
+.vd-titulo-antes{margin:8px 0 4px}
+.vd-titulo-depois{margin:0 0 22px}
+.vd-hero .vd-hero-logo .indoze-logo{font-size:clamp(68px,14vw,150px);margin:0}
 .vd-hero-texto{
   font-size:clamp(20px,2.4vw,25px);line-height:1.45;color:var(--tinta-suave);
   max-width:640px;margin:0 auto 32px;
