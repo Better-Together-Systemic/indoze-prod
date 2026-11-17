@@ -117,7 +117,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   doc.setDrawColor(...OURO_CLARO); doc.setLineWidth(0.6)
   doc.rect(37, 37, PW - 74, PH - 74)
 
-  // Título principal: INDOZE · SUA REALIDADE EM DOZE DIAS
+  // Título principal: INDOZE · SUA REALIDADE INDOZE DIAS
   let yCapa = 244
   doc.setFont(SERIFA.familia, SERIFA.negrito); doc.setFontSize(20); doc.setTextColor(...OURO)
   doc.text('INDOZE', CX, yCapa, { align: 'center' })
@@ -126,7 +126,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   doc.line(CX + 46, yCapa - 6, CX + 70, yCapa - 6)
   yCapa += 52
   doc.setFont(SERIFA.familia, SERIFA.negrito); doc.setFontSize(34); doc.setTextColor(...PETROLEO)
-  ;['SUA REALIDADE', 'EM DOZE DIAS'].forEach((l) => { doc.text(l, CX, yCapa, { align: 'center' }); yCapa += 42 })
+  ;['SUA REALIDADE', 'INDOZE DIAS'].forEach((l) => { doc.text(l, CX, yCapa, { align: 'center' }); yCapa += 42 })
 
   doc.setDrawColor(...OURO); doc.setLineWidth(0.8)
   doc.line(CX - 36, yCapa - 12, CX + 36, yCapa - 12)

@@ -261,7 +261,7 @@ export default function Vendas() {
                   <h3>{f.nome}</h3>
                   <ul>
                     {f.dias.map((d) => (
-                      <li key={d.n}><span>Dia {d.n}</span>{d.titulo}</li>
+                      <li key={d.n}><span>Dia {d.n}</span></li>
                     ))}
                   </ul>
                 </article>
@@ -275,10 +275,11 @@ export default function Vendas() {
           <div className="vd-dividido">
             <div>
               <p className="vd-sobretitulo">No fim dos doze dias</p>
-              <h2 className="vd-h2">A sua história, registrada.</h2>
+              <h2 className="vd-h2">Pare de brigar com a realidade. Assuma o comando da sua história.</h2>
               <p className="vd-lead vd-esquerda">
-                No Dia 12, você responde quatro perguntas e o INDOZE escreve a sua história em primeira pessoa:
-                como você chegou, o que mudou e qual foi o seu Indez no mundo real.
+              Ao reler o que você escreveu nos 12 dias, você finalmente descobre o pensamento que te impedia de agir 
+              e desmascara a história em que a sua mente acreditou. Você para de brigar com a realidade, compreende 
+              os fatos e assume o comando da sua vida no dia a dia.
               </p>
               <p className="vd-lead vd-esquerda">
                 Depois, tudo vira <strong>SUA REALIDADE INDOZE DIAS</strong>: um documento em PDF, com
@@ -288,7 +289,7 @@ export default function Vendas() {
             <div className="vd-documento" aria-hidden="true">
               <div className="vd-documento-capa">
                 <span className="vd-doc-marca">INDOZE</span>
-                <span className="vd-doc-titulo">SUA REALIDADE<br />EM DOZE DIAS</span>
+                <span className="vd-doc-titulo">SUA REALIDADE<br />INDOZE DIAS</span>
                 <span className="vd-doc-fio" />
                 <span className="vd-doc-sub">12 Dias de Alinhamento, Presença e Ação Prática</span>
                 <span className="vd-doc-rodape">Indez Terapia<br />Better Together Systemic</span>
