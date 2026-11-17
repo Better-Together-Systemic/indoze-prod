@@ -277,13 +277,12 @@ export default function Vendas() {
               <p className="vd-sobretitulo">No fim dos doze dias</p>
               <h2 className="vd-h2">Pare de brigar com a realidade. Assuma o comando da sua história.</h2>
               <p className="vd-lead vd-esquerda">
-              Ao reler o que você escreveu nos 12 dias, você finalmente descobre o pensamento que te impedia de agir 
-              e desmascara a história em que a sua mente acreditou. Você para de brigar com a realidade, compreende 
-              os fatos e assume o comando da sua vida no dia a dia.
+              Ao reler o que escreveu nos 12 dias, você finalmente descobre  e pode fazer download do pensamento que te 
+              impedia de agir e que a sua mente acreditou. 
               </p>
               <p className="vd-lead vd-esquerda">
-                Depois, tudo vira <strong>SUA REALIDADE INDOZE DIAS</strong>: um documento em PDF, com
-                tipografia de livro, para você reler sempre que precisar.
+              Para de brigar com a realidade, compreenda os fatos e assuma o 
+              comando da sua vida no dia a dia.
               </p>
             </div>
             <div className="vd-documento" aria-hidden="true">
