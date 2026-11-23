@@ -401,7 +401,6 @@ export default function Vendas() {
         <section className="vd-faixa-escura vd-final">
           <div className="vd-estreito">
             <img src="/logo-bt-areia.webp" alt="Better Together Systemic" className="vd-logo-bt-final" />
-            <h2 className="vd-manifesto">O seu ninho está pronto.</h2>
             <p className="vd-texto-claro">
               Coloque a sua pequena ação no mundo, organize seus pensamentos e faça diferente.
             </p>

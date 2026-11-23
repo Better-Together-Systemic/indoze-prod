@@ -102,7 +102,7 @@
 .vd-manifesto span{color:var(--dourado-claro)}
 .vd-texto-claro{font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:rgba(245,245,247,.75);max-width:680px;margin:0 auto 8px}
 .vd-final .vd-hero-acoes{margin-top:30px}
-.vd-logo-bt-final{height:44px;width:auto;margin:0 auto 28px;opacity:.9}
+.vd-logo-bt-final{height:clamp(72px,10vw,110px);width:auto;margin:0 auto 32px;opacity:.9}
 
 /* ---------- pilares da plataforma ---------- */
 .vd-grade-pilares{
