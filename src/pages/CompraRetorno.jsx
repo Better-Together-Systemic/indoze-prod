@@ -5,7 +5,7 @@ import { useNinho } from '../lib/NinhoContext'
 import { LogoIndoze } from '../components/LogoIndoze'
 import Rodape from '../components/Rodape'
 
-const NOME_PLANO = { standard: 'Standard', premium: 'Premium' }
+const NOME_PLANO = { standard: 'Padrão', premium: 'Premium' }
 
 /**
  * /compra/retorno — a InfinitePay traz a pessoa de volta para cá depois do pagamento

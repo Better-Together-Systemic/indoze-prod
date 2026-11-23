@@ -249,7 +249,7 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
   })
 
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...CINZACLARO)
-  doc.text('Better Together Systemic · Eliane Simões Cruz · Indez Terapia', CX, PH - 60, { align: 'center' })
+  doc.text('Better Together Systemic · Eliane Simões Cruz · IndezTerapia', CX, PH - 60, { align: 'center' })
   rodape()
 
   /* ======================= UM DIA POR PÁGINA ======================= */
@@ -379,7 +379,7 @@ export async function gerarLivroPDFApple({ nome, genero = 'f', reflexoes, devolu
   doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(...BRANCO)
   doc.text('Eliane Simões Cruz', CX, PH / 2 + 40, { align: 'center' })
   doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(180, 180, 186)
-  doc.text('Indez Terapia · Better Together Systemic', CX, PH / 2 + 58, { align: 'center' })
+  doc.text('IndezTerapia · Better Together Systemic', CX, PH / 2 + 58, { align: 'center' })
 
   doc.setFontSize(10.5); doc.setTextColor(120, 200, 255)
   linkCentro('Instagram: @elianesimoescruz', CX, PH / 2 + 90, INSTAGRAM_URL)

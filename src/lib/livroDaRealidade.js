@@ -142,7 +142,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
 
   // Rodapé da capa: só a identificação institucional (sem nome civil)
   doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...OURO)
-  doc.text('Indez Terapia', CX, PH - 98, { align: 'center' })
+  doc.text('IndezTerapia', CX, PH - 98, { align: 'center' })
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...PETROLEO)
   doc.text('Better Together Systemic', CX, PH - 82, { align: 'center' })
 
@@ -450,7 +450,7 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
   doc.setDrawColor(...OURO); doc.setLineWidth(0.6)
   doc.line(CX - 40, yAssinatura, CX + 40, yAssinatura)
   doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...PETROLEO)
-  doc.text('Indez Terapia · Better Together Systemic', CX, yAssinatura + 20, { align: 'center' })
+  doc.text('IndezTerapia · Better Together Systemic', CX, yAssinatura + 20, { align: 'center' })
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...OURO)
   const linkCentro = (t, y, url) => { const w = doc.getTextWidth(t); doc.textWithLink(t, CX - w / 2, y, { url }) }
   linkCentro('Instagram: @elianesimoescruz', yAssinatura + 38, INSTAGRAM_URL)

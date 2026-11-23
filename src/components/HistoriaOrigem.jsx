@@ -149,7 +149,7 @@ const AUTORA = {
 // Cartão de assinatura e contato da Eli (fim da página).
 const CONTATO_ELI = {
   nome: 'Eliane Simões Cruz (Eli), In.T.',
-  iniciativas: 'Better Together Systemic · Indez Terapia',
+  iniciativas: 'Better Together Systemic · IndezTerapia',
   instagram: { rotulo: '@elianesimoescruz', url: 'https://www.instagram.com/elianesimoescruz' },
   whatsapp: { rotulo: 'WhatsApp — Fale com a Eli', url: 'https://wa.me/13214294517' },
 }

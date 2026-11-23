@@ -3,7 +3,7 @@
 Uma jornada de 12 dias de incubação. Um ninho seguro onde cada pessoa choca as
 próprias descobertas, guiada pelo Indez.
 
-Uma criação de **Eliane Simões Cruz** · Better Together Systemic · Indez Terapia.
+Uma criação de **Eliane Simões Cruz** · Better Together Systemic · IndezTerapia.
 
 ---
 

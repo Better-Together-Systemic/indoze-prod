@@ -4,7 +4,7 @@
 export type Plano = 'standard' | 'premium'
 
 export const PLANOS: Record<Plano, { nome: string; precoCentavos: number; descricao: string }> = {
-  standard: { nome: 'Standard', precoCentavos: 14400, descricao: 'INDOZE · Plano Standard' },
+  standard: { nome: 'Padrão', precoCentavos: 14400, descricao: 'INDOZE · Plano Padrão' },
   premium: { nome: 'Premium', precoCentavos: 51200, descricao: 'INDOZE · Plano Premium' },
 }
 

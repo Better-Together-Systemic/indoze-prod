@@ -82,6 +82,7 @@
 .vd-hero-logo .indoze-logo{font-size:clamp(56px,10vw,104px)}
 /* "Sua realidade" — logo — "dias." */
 .vd-titulo-antes,.vd-titulo-depois{font-family:var(--fnt-titulo);font-weight:800;color:var(--tinta)}
+.vd-titulo-antes,.vd-titulo-depois{font-size:clamp(34px,10.5vw,88px)}
 .vd-titulo-antes{margin:8px 0 4px}
 .vd-titulo-depois{margin:0 0 22px}
 .vd-hero .vd-hero-logo .indoze-logo{font-size:clamp(68px,14vw,150px);margin:0}
@@ -264,9 +265,22 @@
   .vd-grade-planos{grid-template-columns:1fr}
 }
 @media (max-width:480px){
-  .vd-logo-bt{display:none}
-  .vd-nav-dentro{padding:10px 16px}
+  /* celular: Better Together, INDOZE, Entrar e Começar continuam visíveis, só mais compactos */
+  .vd-nav-dentro{padding:10px 16px;gap:10px}
+  .vd-marcas{gap:10px;min-width:0}
+  .vd-logo-bt{height:20px;padding-right:10px}
+  .vd .marca-indoze{font-size:16px}
+  .vd-nav-acoes{gap:12px;flex-shrink:0}
+  .vd-link-entrar{font-size:13px}
+  .vd-btn-pequeno{padding:7px 14px;font-size:13px}
   .vd-secao{padding-left:16px;padding-right:16px}
   .vd-plano{padding:32px 22px}
-  .vd-link-entrar{display:none}
+}
+@media (max-width:360px){
+  .vd-nav-dentro{padding:10px 12px;gap:8px}
+  .vd-marcas{gap:8px}
+  .vd-logo-bt{height:16px;padding-right:8px}
+  .vd .marca-indoze{font-size:14px}
+  .vd-nav-acoes{gap:10px}
+  .vd-btn-pequeno{padding:6px 12px}
 }

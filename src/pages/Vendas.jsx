@@ -52,7 +52,7 @@ const PILARES = [
 
 const PASSOS = [
   { n: '01', titulo: 'Leia o foco do dia', texto: 'Um texto curto apresenta o tema do dia e o que vale observar.' },
-  { n: '02', titulo: 'Responda a pergunta de ativação', texto: 'Escreva do seu jeito. Uma linha já basta: tudo o que você traz é acolhido.' },
+  { n: '02', titulo: 'Responda a pergunta de ativação', texto: 'Escreva do seu jeito. Uma linha já basta: tudo o que você traz do pensamento será útil para você compreender melhor.' },
   { n: '03', titulo: 'Receba o Espelho da Mente', texto: 'Tema, movimento, um Indez para agora e o que ele fortalece em você.' },
   { n: '04', titulo: 'Escolha a sua ação de 24 horas', texto: 'Ação física, assentimento mental ou cuidado emocional. Você escolhe com um clique.' },
 ]
@@ -60,7 +60,7 @@ const PASSOS = [
 const PLANOS = [
   {
     id: 'standard',
-    nome: 'Standard',
+    nome: 'Padrão',
     preco: '144',
     centavos: 14400, // só para mostrar; quem decide o valor cobrado é o servidor
     resumo: 'A jornada completa do INDOZE, no seu ritmo.',
@@ -83,7 +83,7 @@ const PLANOS = [
     centavos: 51200,
     resumo: 'A jornada completa, com a presença da Eli.',
     itens: [
-      'Tudo o que está no Standard',
+      'Tudo o que está no Padrão',
       'Um encontro presencial com a Eli',
       'Um segundo material personalizado, preparado e entregue pela Eli',
     ],
@@ -118,7 +118,7 @@ const PERGUNTAS = [
   },
   {
     p: 'No Premium, como é marcado o encontro com a Eli?',
-    r: 'Depois da compra, a data e o local do encontro presencial são combinados diretamente com a Eli. O material personalizado é preparado e entregue por ela.',
+    r: 'Depois da compra, data e horário online será agendado entre você e Eli. Após o encontro você receberá o material digital por e-mail em até 3 dias úteis.',
   },
 ]
 
@@ -291,7 +291,7 @@ export default function Vendas() {
                 <span className="vd-doc-titulo">SUA REALIDADE<br />INDOZE DIAS</span>
                 <span className="vd-doc-fio" />
                 <span className="vd-doc-sub">12 Dias de Alinhamento, Presença e Ação Prática</span>
-                <span className="vd-doc-rodape">Indez Terapia<br />Better Together Systemic</span>
+                <span className="vd-doc-rodape">IndezTerapia<br />Better Together Systemic</span>
               </div>
             </div>
           </div>
@@ -320,7 +320,7 @@ export default function Vendas() {
               <div className="vd-assinatura">
                 <div>
                   <strong>Eliane Simões Cruz (Eli), In.T.</strong>
-                  <span>Better Together Systemic · Indez Terapia</span>
+                  <span>Better Together Systemic · IndezTerapia</span>
                 </div>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="vd-link-seta">
                   @elianesimoescruz ›

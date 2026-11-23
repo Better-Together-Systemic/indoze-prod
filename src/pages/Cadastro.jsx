@@ -12,7 +12,7 @@ export default function Cadastro() {
   const navegar = useNavigate()
   // Vindo da compra (/compra/retorno): já traz o e-mail usado no pagamento e o plano.
   const [params] = useSearchParams()
-  const planoDaCompra = { standard: 'Standard', premium: 'Premium' }[params.get('plano')] ?? null
+  const planoDaCompra = { standard: 'Padrão', premium: 'Premium' }[params.get('plano')] ?? null
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState(params.get('email') ?? '')
   const [whatsapp, setWhatsapp] = useState('')
