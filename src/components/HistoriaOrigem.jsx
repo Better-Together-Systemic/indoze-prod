@@ -59,7 +59,8 @@ const CAPITULOS = [
           'As mãos da minha bisavó criando ninhos funcionais e o meu pai colhendo os resultados.',
         ],
       },
-      { t: 'p', x: 'Compreendi que o conselho do meu pai nunca foi sobre vender ovos na feira, e sim sobre **criar ecossistemas seguros para que as pessoas organizem suas dores, clareiem os pensamentos e façam diferente**. Ao validar a minha história, a metodologia ganhou forma.' },
+      { t: 'p', x: 'Compreendi que o conselho do meu pai nunca foi sobre vender ovos na feira, e sim era para eu pensar e criar uma forma diferente de trabalhar. Que eu encontrasse um meio de multiplicar e oferecer algo que nutrisse as pessoas.' },
+      { t: 'p', x: 'Ao validar minha história, esta metodologia ganhou forma e as pessoas podem organizar o que pensam, clareando seus pensamentos para viver melhor com conhecimento.' },
     ],
   },
   {
