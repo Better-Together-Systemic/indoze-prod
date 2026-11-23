@@ -178,7 +178,7 @@ export default function Vendas() {
       <main id="topo">
         {/* ===== Hero ===== */}
         <section className="vd-hero">
-          <p className="vd-sobretitulo">Better Together Systemic apresenta</p>
+        {/* <p className="vd-sobretitulo">Better Together Systemic apresenta</p> */ }
           <p className="vd-titulo vd-titulo-antes">Sua realidade</p>
           <div className="vd-hero-logo"><LogoIndoze /></div>
           <p className="vd-titulo vd-titulo-depois">dias.</p>
