@@ -131,17 +131,25 @@ async function chamarEspelho(corpo) {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) throw new Error('Entre na sua conta para conversar com o Espelho da Mente.')
 
-  const resposta = await fetch(PROXY_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${session.access_token}`,
-    },
-    body: JSON.stringify(corpo),
-  })
+  let resposta
+  try {
+    resposta = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify(corpo),
+    })
+  } catch (erro) {
+    // "Failed to fetch": a conexão caiu ou a resposta foi bloqueada pelo navegador.
+    console.error('[Espelho] falha de rede:', erro)
+    throw new Error('Não foi possível falar com o Espelho da Mente. Verifique sua conexão e tente de novo.')
+  }
 
   if (!resposta.ok) {
+    if (import.meta.env.DEV) console.error('[Espelho]', resposta.status, await resposta.clone().text())
     if (resposta.status === 401 || resposta.status === 403) {
       throw new Error('Sua sessão expirou. Saia e entre de novo na sua conta.')
     }

@@ -5,6 +5,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2'
 const origensPermitidas = [
   'https://indoze.vercel.app',
   'https://indoze-prod.vercel.app',
+  'https://indoze.bettertogethersystemic.com',
   'http://localhost:5173',
 ]
 
@@ -69,20 +70,36 @@ Deno.serve(async (req) => {
     })
   }
 
-  const respostaAnthropic = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': Deno.env.get('ANTHROPIC_API_KEY') ?? '',
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({ model, max_tokens, system, messages, ...(output_config ? { output_config } : {}) }),
-  })
+  // Qualquer falha daqui para baixo precisa voltar COM os cabeçalhos de CORS;
+  // sem eles o navegador só mostra "Failed to fetch" e o erro real se perde.
+  try {
+    const respostaAnthropic = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': Deno.env.get('ANTHROPIC_API_KEY') ?? '',
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({ model, max_tokens, system, messages, ...(output_config ? { output_config } : {}) }),
+    })
 
-  const dados = await respostaAnthropic.json()
+    const texto = await respostaAnthropic.text()
+    if (!respostaAnthropic.ok) {
+      console.error('[anthropic-proxy] Anthropic', respostaAnthropic.status, texto.slice(0, 1000))
+    }
+    // A Anthropic devolve 401 se a chave estiver errada; trocamos por 502 para o
+    // front não confundir com sessão expirada da pessoa.
+    const status = respostaAnthropic.status === 401 ? 502 : respostaAnthropic.status
 
-  return new Response(JSON.stringify(dados), {
-    status: respostaAnthropic.status,
-    headers: { ...cors, 'Content-Type': 'application/json' },
-  })
+    return new Response(texto, {
+      status,
+      headers: { ...cors, 'Content-Type': 'application/json' },
+    })
+  } catch (erro) {
+    console.error('[anthropic-proxy] falha ao falar com a Anthropic:', erro)
+    return new Response(JSON.stringify({ error: 'falha ao falar com a Anthropic', detalhe: String(erro) }), {
+      status: 502,
+      headers: { ...cors, 'Content-Type': 'application/json' },
+    })
+  }
 })

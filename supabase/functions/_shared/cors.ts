@@ -3,6 +3,7 @@
 const origensPermitidas = [
   'https://indoze.vercel.app',
   'https://indoze-prod.vercel.app',
+  'https://indoze.bettertogethersystemic.com',
   'http://localhost:5173',
 ]
 

@@ -319,7 +319,7 @@ export default function Vendas() {
               </p>
               <div className="vd-assinatura">
                 <div>
-                  <strong>Eliane Simões Cruz (Eli), In.T.</strong>
+                  <strong>Eliane Simões Cruz, In.T.</strong>
                   <span>Better Together Systemic · IndezTerapia</span>
                 </div>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="vd-link-seta">
