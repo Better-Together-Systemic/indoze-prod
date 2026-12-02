@@ -8,11 +8,13 @@ import { LogoIndoze } from '../components/LogoIndoze'
 import Rodape from '../components/Rodape'
 import '../styles/vendas.css'
 
+
 /**
  * Página de vendas do INDOZE — a página inicial do site ("/").
  * Mesmo conceito visual da plataforma: estilo Apple, muito respiro,
  * tipografia grande e o dourado como único acento.
  */
+
 
 const INSTAGRAM_URL = 'https://www.instagram.com/elianesimoescruz'
 const WHATSAPP_URL = 'https://wa.me/13214294517'
