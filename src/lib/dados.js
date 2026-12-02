@@ -70,13 +70,67 @@ export async function definirWhatsapp(whatsapp) {
   return data
 }
 
+/* --------------------------------- SÉRIES ---------------------------------- */
+/*
+ * Cada passagem pelos 12 dias é uma "série". Quem decide a série atual é o banco
+ * (migração 008). Se a migração ainda não rodou, `serie` vem null e as buscas
+ * abaixo simplesmente não filtram — o ninho funciona como antes.
+ */
+
+/** Filtra pela série, quando ela é conhecida. */
+function daSerie(query, serie) {
+  return serie ? query.eq('serie', serie) : query
+}
+
+/** O número da série em andamento (ou null, se o banco ainda não tem séries). */
+export async function buscarSerieAtual() {
+  const { data, error } = await supabase.rpc('serie_atual')
+  if (error) {
+    console.error('Não consegui ler a série atual (a migração 008 já rodou?):', error)
+    return null
+  }
+  return data ?? 1
+}
+
+/** As séries da pessoa: [{ numero, iniciada_em, concluida_em }], da mais nova para a mais antiga. */
+export async function buscarSeries() {
+  const { data, error } = await supabase
+    .from('series')
+    .select('numero, iniciada_em, concluida_em')
+    .order('numero', { ascending: false })
+
+  if (error) throw error
+  return data ?? []
+}
+
+/** Fecha a série atual (o banco confere os 12 dias) e abre a próxima. Devolve o número da nova. */
+export async function iniciarNovaSerie() {
+  const { data, error } = await supabase.rpc('iniciar_nova_serie')
+  if (error) {
+    if (error.code === 'P0001') throw new Error(error.message)
+    throw error
+  }
+  return data
+}
+
+/** Tudo o que foi registrado numa série, para reler no histórico. */
+export async function buscarRegistrosDaSerie(serie) {
+  const [reflexoes, devolutivas, conversas, historia] = await Promise.all([
+    buscarReflexoes(serie),
+    buscarDevolutivas(serie),
+    buscarConversas(serie),
+    buscarMinhaHistoria(serie).catch(() => null),
+  ])
+  return { reflexoes, devolutivas, conversas, historia }
+}
+
 /* -------------------------------- REFLEXÕES -------------------------------- */
 
-/** Todas as reflexões da pessoa, no formato { 1: 'texto', 2: 'texto', ... } */
-export async function buscarReflexoes() {
-  const { data, error } = await supabase
+/** As reflexões da pessoa numa série, no formato { 1: 'texto', 2: 'texto', ... } */
+export async function buscarReflexoes(serie = null) {
+  const { data, error } = await daSerie(supabase
     .from('reflexoes')
-    .select('dia, texto, criado_em')
+    .select('dia, texto, criado_em'), serie)
     .order('dia')
 
   if (error) throw error
@@ -119,10 +173,10 @@ export async function guardarReflexao(dia, texto) {
  * As devolutivas do Espelho da Mente, no formato
  * { 1: { devolutiva: {...}, escolha: 1|2|3|null }, ... }
  */
-export async function buscarDevolutivas() {
-  const { data, error } = await supabase
+export async function buscarDevolutivas(serie = null) {
+  const { data, error } = await daSerie(supabase
     .from('devolutivas')
-    .select('dia, devolutiva, escolha_24h')
+    .select('dia, devolutiva, escolha_24h'), serie)
     .order('dia')
 
   if (error) throw error
@@ -147,13 +201,13 @@ export async function guardarDevolutiva(dia, devolutiva) {
 }
 
 /** Grava a ação escolhida para as próximas 24 horas (1, 2 ou 3). */
-export async function guardarEscolha24h(dia, escolha) {
+export async function guardarEscolha24h(dia, escolha, serie = null) {
   if (![1, 2, 3].includes(escolha)) throw new Error('Escolha inválida.')
 
-  const { data, error } = await supabase
+  const { data, error } = await daSerie(supabase
     .from('devolutivas')
     .update({ escolha_24h: escolha })
-    .eq('dia', dia)
+    .eq('dia', dia), serie)
     .select('dia')
 
   if (error) throw error
@@ -162,37 +216,38 @@ export async function guardarEscolha24h(dia, escolha) {
 
 /* -------------------------------- CONVERSAS -------------------------------- */
 
-export async function buscarConversas() {
-  const { data, error } = await supabase
+export async function buscarConversas(serie = null) {
+  const { data, error } = await daSerie(supabase
     .from('conversas')
-    .select('dia, mensagens, atualizado_em')
+    .select('dia, mensagens, atualizado_em'), serie)
     .order('dia')
 
   if (error) throw error
   return data ?? []
 }
 
-export async function buscarConversaDoDia(dia) {
-  const { data, error } = await supabase
+export async function buscarConversaDoDia(dia, serie = null) {
+  const { data, error } = await daSerie(supabase
     .from('conversas')
     .select('dia, mensagens, atualizado_em')
-    .eq('dia', dia)
+    .eq('dia', dia), serie)
     .maybeSingle()
 
   if (error) throw error
   return data
 }
 
-/** Guarda (ou atualiza) a conversa de um dia. Conversa pode ser retomada. */
-export async function guardarConversa(dia, mensagens) {
+/** Guarda (ou atualiza) a conversa de um dia da série atual. Conversa pode ser retomada. */
+export async function guardarConversa(dia, mensagens, serie = null) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
+  // Com séries, o banco carimba a série atual; sem elas (migração 008 não rodada), vale o formato antigo.
   const { data, error } = await supabase
     .from('conversas')
     .upsert(
-      { usuario_id: user.id, dia, mensagens },
-      { onConflict: 'usuario_id,dia' }
+      serie ? { usuario_id: user.id, serie, dia, mensagens } : { usuario_id: user.id, dia, mensagens },
+      { onConflict: serie ? 'usuario_id,serie,dia' : 'usuario_id,dia' }
     )
     .select()
     .single()
@@ -219,15 +274,17 @@ export async function buscarHistorias() {
   return (data ?? []).map(({ usuario_id, ...resto }) => ({ ...resto, minha: usuario_id === user?.id }))
 }
 
-/** A história da pessoa logada (ou null). */
-export async function buscarMinhaHistoria() {
+/** A história da pessoa logada numa série (ou null). */
+export async function buscarMinhaHistoria(serie = null) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null
 
-  const { data, error } = await supabase
+  const { data, error } = await daSerie(supabase
     .from('historias')
     .select(CAMPOS_HISTORIA)
-    .eq('usuario_id', user.id)
+    .eq('usuario_id', user.id), serie)
+    .order('criado_em', { ascending: false })
+    .limit(1)
     .maybeSingle()
 
   if (error) throw error
@@ -253,18 +310,18 @@ export async function publicarHistoria({ autor, historia, respostas }) {
   })
 
   if (error) {
-    if (error.code === '23505') throw new Error('Você já registrou a sua história.')
+    if (error.code === '23505') throw new Error('Você já registrou a sua história nesta série.')
     if (error.code === 'P0001') throw new Error('A história só pode ser registrada depois de concluir os 12 dias.')
     throw error
   }
 }
 
-/** Remove a história da pessoa logada (para ela poder registrar de novo). */
-export async function removerMinhaHistoria() {
+/** Remove a história da pessoa logada nesta série (para ela poder registrar de novo). */
+export async function removerMinhaHistoria(serie = null) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Você precisa entrar na sua conta primeiro.')
 
-  const { error } = await supabase.from('historias').delete().eq('usuario_id', user.id)
+  const { error } = await daSerie(supabase.from('historias').delete().eq('usuario_id', user.id), serie)
   if (error) throw error
 }
 

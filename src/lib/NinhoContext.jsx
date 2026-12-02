@@ -8,12 +8,14 @@ import {
   guardarDevolutiva as salvarDevolutivaNoBanco,
   guardarEscolha24h,
   buscarMinhaHistoria,
+  buscarSerieAtual,
+  iniciarNovaSerie as abrirNovaSerieNoBanco,
 } from './dados'
 
 /** Se a tabela de histórias ainda não existir no banco, a plataforma segue funcionando sem ela. */
-async function buscarHistoriaSemQuebrar() {
+async function buscarHistoriaSemQuebrar(serie) {
   try {
-    return await buscarMinhaHistoria()
+    return await buscarMinhaHistoria(serie)
   } catch (e) {
     console.error('Não consegui buscar a sua história (a migração 006 já rodou?):', e)
     return null
@@ -21,9 +23,9 @@ async function buscarHistoriaSemQuebrar() {
 }
 
 /** Se a tabela de devolutivas ainda não existir no banco, o ninho segue funcionando sem elas. */
-async function buscarDevolutivasSemQuebrar() {
+async function buscarDevolutivasSemQuebrar(serie) {
   try {
-    return await buscarDevolutivas()
+    return await buscarDevolutivas(serie)
   } catch (e) {
     console.error('Não consegui buscar as devolutivas (a migração 005 já rodou?):', e)
     return {}
@@ -31,6 +33,15 @@ async function buscarDevolutivasSemQuebrar() {
 }
 
 const NinhoContext = createContext(null)
+
+/** O ninho inteiro da série em andamento: primeiro descobre a série, depois busca o que é dela. */
+async function buscarNinho() {
+  const serie = await buscarSerieAtual()
+  const [p, r, dv, h] = await Promise.all([
+    buscarPerfil(), buscarReflexoes(serie), buscarDevolutivasSemQuebrar(serie), buscarHistoriaSemQuebrar(serie),
+  ])
+  return { serie, perfil: p, reflexoes: r, devolutivas: dv, historia: h }
+}
 
 /**
  * O estado do ninho: quem está dentro e o que já chocou.
@@ -43,7 +54,17 @@ export function NinhoProvider({ children }) {
   const [devolutivas, setDevolutivas] = useState({})
   // a história do encerramento do Dia 12 (null enquanto não foi gerada)
   const [historia, setHistoria] = useState(null)
+  // a série em andamento (null se o banco ainda não tem séries — migração 008)
+  const [serieAtual, setSerieAtual] = useState(null)
   const [carregando, setCarregando] = useState(true)
+
+  const aplicar = useCallback((n) => {
+    setSerieAtual(n.serie)
+    setPerfil(n.perfil)
+    setReflexoes(n.reflexoes)
+    setDevolutivas(n.devolutivas)
+    setHistoria(n.historia)
+  }, [])
 
   // Escuta o login: se a pessoa sai numa aba, sai em todas.
   useEffect(() => {
@@ -63,6 +84,7 @@ export function NinhoProvider({ children }) {
         setReflexoes({})
         setDevolutivas({})
         setHistoria(null)
+        setSerieAtual(null)
         setCarregando(false)
       }
     })
@@ -78,14 +100,9 @@ export function NinhoProvider({ children }) {
     ;(async () => {
       setCarregando(true)
       try {
-        const [p, r, dv, h] = await Promise.all([
-          buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar(), buscarHistoriaSemQuebrar(),
-        ])
+        const n = await buscarNinho()
         if (!vivo) return
-        setPerfil(p)
-        setReflexoes(r)
-        setDevolutivas(dv)
-        setHistoria(h)
+        aplicar(n)
       } catch (e) {
         console.error('Não consegui abrir seu ninho:', e)
       } finally {
@@ -94,7 +111,7 @@ export function NinhoProvider({ children }) {
     })()
 
     return () => { vivo = false }
-  }, [sessao])
+  }, [sessao, aplicar])
 
   /** Guarda a reflexão e já atualiza a tela (o banco é a fonte da verdade). */
   const guardarReflexao = useCallback(async (dia, texto) => {
@@ -106,25 +123,25 @@ export function NinhoProvider({ children }) {
   const guardarDevolutiva = useCallback(async (dia, devolutiva) => {
     await salvarDevolutivaNoBanco(dia, devolutiva)
     setDevolutivas((atual) => ({ ...atual, [dia]: { devolutiva, escolha: null } }))
-    const dv = await buscarDevolutivasSemQuebrar()
+    const dv = await buscarDevolutivasSemQuebrar(serieAtual)
     if (dv[dia]) setDevolutivas(dv)
-  }, [])
+  }, [serieAtual])
 
   /** Registra a ação escolhida para as próximas 24 horas: 1, 2 ou 3. */
   const escolherAcao24h = useCallback(async (dia, escolha) => {
-    await guardarEscolha24h(dia, escolha)
+    await guardarEscolha24h(dia, escolha, serieAtual)
     setDevolutivas((atual) => ({ ...atual, [dia]: { ...atual[dia], escolha } }))
-  }, [])
+  }, [serieAtual])
 
   const recarregar = useCallback(async () => {
-    const [p, r, dv, h] = await Promise.all([
-      buscarPerfil(), buscarReflexoes(), buscarDevolutivasSemQuebrar(), buscarHistoriaSemQuebrar(),
-    ])
-    setPerfil(p)
-    setReflexoes(r)
-    setDevolutivas(dv)
-    setHistoria(h)
-  }, [])
+    aplicar(await buscarNinho())
+  }, [aplicar])
+
+  /** Fecha a série atual (com os 12 dias registrados) e começa a próxima, do Dia 1. */
+  const iniciarNovaSerie = useCallback(async () => {
+    await abrirNovaSerieNoBanco()
+    aplicar(await buscarNinho())
+  }, [aplicar])
 
   const valor = {
     sessao,
@@ -133,6 +150,8 @@ export function NinhoProvider({ children }) {
     devolutivas,
     historia,
     setHistoria,
+    serieAtual,
+    iniciarNovaSerie,
     carregando,
     logado: Boolean(sessao),
     genero: perfil?.genero ?? 'n',

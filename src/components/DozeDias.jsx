@@ -8,7 +8,7 @@ import { PERGUNTAS_HISTORIA, nomeDeExibicao } from '../data/escrivao'
 import CartaoHistoria from './CartaoHistoria'
 
 export default function DozeDias({ aoConversar }) {
-  const { reflexoes } = useNinho()
+  const { reflexoes, serieAtual } = useNinho()
   const [diaAberto, setDiaAberto] = useState(null)
   const [focarHistoria, setFocarHistoria] = useState(false)
   const [aviso, setAviso] = useState('')
@@ -46,7 +46,9 @@ export default function DozeDias({ aoConversar }) {
 
   return (
     <div className="painel ativa container">
-      <h2 className="titulo-painel">Os 12 Dias</h2>
+      <h2 className="titulo-painel">
+        Os 12 Dias{serieAtual > 1 && <span className="selo-serie">Série {serieAtual}</span>}
+      </h2>
       <p className="intro">
         Os 12 dias para organizar seus pensamentos, compreender a mente e fazer diferente.
       </p>
@@ -144,28 +146,77 @@ function BotaoDocumento() {
   )
 }
 
-/** Bloco abaixo do Dia 12 na lista: registrar a história → gerar o PDF. */
+/** Bloco abaixo do Dia 12 na lista: registrar a história → gerar o PDF → (se quiser) nova série. */
 function EncerramentoDaJornada({ aoRegistrarHistoria }) {
   const { reflexoes, devolutivas, historia } = useNinho()
   if (!dia12Concluido(reflexoes, devolutivas)) return null
 
   return (
-    <div className={`encerramento${historia ? ' pronto' : ''}`}>
-      {historia ? (
-        <>
-          <strong>✓ Sua história foi registrada</strong>
-          <span>SUA REALIDADE INDOZE DIAS está disponível para ser gerado.</span>
-          <div className="dia-acoes"><BotaoDocumento /></div>
-        </>
-      ) : (
-        <>
-          <strong>Seu percurso de 12 dias foi concluído</strong>
-          <span>Registre a sua história. Em seguida, você poderá gerar SUA REALIDADE INDOZE DIAS.</span>
-          <div className="dia-acoes">
-            <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
-          </div>
-        </>
-      )}
+    <>
+      <div className={`encerramento${historia ? ' pronto' : ''}`}>
+        {historia ? (
+          <>
+            <strong>✓ Sua história foi registrada</strong>
+            <span>SUA REALIDADE INDOZE DIAS está disponível para ser gerado.</span>
+            <div className="dia-acoes"><BotaoDocumento /></div>
+          </>
+        ) : (
+          <>
+            <strong>Seu percurso de 12 dias foi concluído</strong>
+            <span>Registre a sua história. Em seguida, você poderá gerar SUA REALIDADE INDOZE DIAS.</span>
+            <div className="dia-acoes">
+              <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
+            </div>
+          </>
+        )}
+      </div>
+      <NovaSerie />
+    </>
+  )
+}
+
+/** Depois dos 12 dias: começar outra série, do Dia 1, guardando a atual no histórico. */
+function NovaSerie() {
+  const { serieAtual, iniciarNovaSerie, historia } = useNinho()
+  const [abrindo, setAbrindo] = useState(false)
+  const [erro, setErro] = useState('')
+
+  // sem a migração 008 no banco, não há como separar as séries
+  if (!serieAtual) return null
+
+  async function iniciar() {
+    const ok = window.confirm(
+      `Iniciar a Série ${serieAtual + 1}?\n\n` +
+      'Você volta ao Dia 1 com uma jornada nova. A série atual fica guardada, completa, em ' +
+      '"Registros → Histórico de séries": reflexões, devolutivas, conversas' +
+      (historia ? ', a sua história' : '') + ' e o PDF.' +
+      (historia ? '' : '\n\nAtenção: a história desta série ainda não foi registrada e não poderá ser registrada depois.')
+    )
+    if (!ok) return
+    setErro(''); setAbrindo(true)
+    try {
+      await iniciarNovaSerie()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch (e) {
+      setErro('Não consegui iniciar a nova série: ' + e.message)
+    } finally {
+      setAbrindo(false)
+    }
+  }
+
+  return (
+    <div className="encerramento nova-serie">
+      <strong>Quer percorrer os 12 dias de novo?</strong>
+      <span>
+        Inicie uma nova série quando sentir que é o momento. Tudo o que você registrou na
+        Série {serieAtual} continua guardado no seu histórico.
+      </span>
+      {erro && <div className="erro-msg" role="alert">{erro}</div>}
+      <div className="dia-acoes">
+        <button className="btn btn-linha" onClick={iniciar} disabled={abrindo}>
+          {abrindo ? 'Iniciando…' : `Iniciar a Série ${serieAtual + 1} →`}
+        </button>
+      </div>
     </div>
   )
 }
@@ -481,7 +532,7 @@ function Devolutiva({ dev }) {
 /* ------------------- encerramento do Dia 12: a sua história ------------------- */
 
 function RegistroDaHistoria() {
-  const { nome, genero, historia, setHistoria } = useNinho()
+  const { nome, genero, historia, setHistoria, serieAtual } = useNinho()
   const [respostas, setRespostas] = useState({ antes: '', virada: '', acao: '', frase: '' })
   const [etapa, setEtapa] = useState('') // '' | 'gerando' | 'publicando' | 'removendo'
   const [erro, setErro] = useState('')
@@ -496,7 +547,7 @@ function RegistroDaHistoria() {
       const gerada = await gerarHistoria({ nome, genero, respostas })
       setEtapa('publicando')
       await publicarHistoria({ autor: nomeDeExibicao(nome), historia: gerada, respostas })
-      setHistoria((await buscarMinhaHistoria()) ?? { ...gerada, autor: nomeDeExibicao(nome) })
+      setHistoria((await buscarMinhaHistoria(serieAtual)) ?? { ...gerada, autor: nomeDeExibicao(nome) })
     } catch (e2) {
       setErro(e2.message)
     } finally {
@@ -508,7 +559,7 @@ function RegistroDaHistoria() {
     if (!window.confirm('Remover a sua história da página "Histórias" para registrar uma nova?')) return
     setErro(''); setEtapa('removendo')
     try {
-      await removerMinhaHistoria()
+      await removerMinhaHistoria(serieAtual)
       setHistoria(null)
     } catch (e) {
       setErro('Não consegui remover a sua história: ' + e.message)

@@ -6,7 +6,7 @@ import { guardarConversa, buscarConversaDoDia } from '../lib/dados'
 import { DIAS } from '../data/conteudo'
 
 export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
-  const { nome, genero, reflexoes } = useNinho()
+  const { nome, genero, reflexoes, serieAtual } = useNinho()
   const [historico, setHistorico] = useState([])
   const [entrada, setEntrada] = useState('')
   const [pensando, setPensando] = useState(false)
@@ -21,7 +21,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     ;(async () => {
       if (diaDaConversa) {
         try {
-          const c = await buscarConversaDoDia(diaDaConversa)
+          const c = await buscarConversaDoDia(diaDaConversa, serieAtual)
           if (!vivo) return
           if (c?.mensagens?.length) { setHistorico(c.mensagens); return }
         } catch { /* segue com a saudação */ }
@@ -30,7 +30,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
       setHistorico((h) => (h.length ? h : [{ role: 'assistant', content: saudacaoIndez(nome, genero) }]))
     })()
     return () => { vivo = false }
-  }, [diaDaConversa, nome, genero])
+  }, [diaDaConversa, nome, genero, serieAtual])
 
   // Quando vem de um dia, já deixa o contexto pronto no campo.
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     if (!diaDaConversa) return
     setGuardando(true)
     try {
-      await guardarConversa(diaDaConversa, historico)
+      await guardarConversa(diaDaConversa, historico, serieAtual)
       setDiaDaConversa(null)
       setHistorico([{ role: 'assistant', content: saudacaoIndez(nome, genero) }])
       alert('Conversa registrada no seu histórico. Você pode reler quando quiser em "Registros".')

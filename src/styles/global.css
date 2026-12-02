@@ -382,6 +382,17 @@ input,textarea{font-family:inherit;color:var(--tinta)}
 .encerramento strong{display:block;font-size:18px;color:var(--tinta);margin-bottom:4px;font-weight:700}
 .encerramento span{font-size:15px;color:var(--tinta-suave)}
 .encerramento .dia-acoes{margin-top:14px}
+.encerramento.nova-serie{margin-top:14px;border-color:rgba(0,0,0,.1);background:transparent}
+.encerramento .erro-msg{margin-top:10px}
+
+/* Séries: o selo ao lado do título e o resumo da devolutiva no histórico */
+.selo-serie{
+  display:inline-block;margin-left:12px;padding:4px 12px;border-radius:999px;vertical-align:middle;
+  font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--dourado);
+  background:rgba(184,134,58,.1);border:1px solid rgba(184,134,58,.3);
+}
+.indez-item .conteudo p.registro-devolutiva{font-size:15px;margin-top:6px}
+.indez-item .conteudo p.registro-devolutiva strong{color:var(--tinta)}
 .documento-autoral{
   margin-top:22px;padding:clamp(20px,3vw,28px);border-radius:var(--raio-m);
   border:1px solid rgba(47,168,79,.35);background:rgba(47,168,79,.06);
