@@ -136,7 +136,9 @@ export async function gerarLivroDaRealidade({ nome, genero = 'f', reflexoes, dev
 
   // Nome da pessoa e a data em que o PDF foi gerado
   doc.setFont(SERIFA.familia, SERIFA.negrito); doc.setFontSize(18); doc.setTextColor(...PETROLEO)
-  doc.text(limparTexto(nome) || 'Registro pessoal', CX, PH / 2 + 118, { align: 'center' })
+  // Só o primeiro nome, como a pessoa é chamada na plataforma
+  const primeiroNome = limparTexto(nome).trim().split(/\s+/)[0]
+  doc.text(primeiroNome || 'Registro pessoal', CX, PH / 2 + 118, { align: 'center' })
   doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...SUAVE)
   doc.text(`Concluído e gerado em ${geradoEm}`, CX, PH / 2 + 140, { align: 'center' })
 

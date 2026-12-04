@@ -156,14 +156,20 @@ function EncerramentoDaJornada({ aoRegistrarHistoria }) {
       <div className={`encerramento${historia ? ' pronto' : ''}`}>
         {historia ? (
           <>
-            <strong>✓ Sua história foi registrada</strong>
-            <span>SUA REALIDADE INDOZE DIAS está disponível para ser gerado.</span>
+            <strong>🌿 Os seus 12 dias foram percebidos e registrados.</strong>
+            <span>
+              O seu percurso na plataforma está concluído. Agora, o seu documento autoral SUA REALIDADE
+              INDOZE DIAS está pronto para ser baixado e levado para a sua vida.
+            </span>
             <div className="dia-acoes"><BotaoDocumento /></div>
           </>
         ) : (
           <>
-            <strong>Seu percurso de 12 dias foi concluído</strong>
-            <span>Registre a sua história. Em seguida, você poderá gerar SUA REALIDADE INDOZE DIAS.</span>
+            <strong>🌿 Os seus 12 dias foram percebidos e registrados.</strong>
+            <span>
+              O seu percurso na plataforma está concluído. Registre a sua história para liberar o seu
+              documento autoral SUA REALIDADE INDOZE DIAS.
+            </span>
             <div className="dia-acoes">
               <button className="btn btn-ouro" onClick={aoRegistrarHistoria}>Registrar minha história →</button>
             </div>
@@ -451,7 +457,13 @@ function DetalheDoDia({ n, focarHistoria = false, aoVoltar, aoAvancar, aoConvers
         )}
 
         {/* 4. Fechamento */}
-        {concluido && <div className="status-concluido">✓ Concluído e registrado no seu histórico</div>}
+        {concluido && (
+          <div className="status-concluido">
+            {n === 12
+              ? '🌿 Os seus 12 dias foram percebidos e registrados. O seu percurso na plataforma está concluído.'
+              : '✓ Concluído e registrado no seu histórico'}
+          </div>
+        )}
 
         {/* Encerramento do Dia 12: a história que vai para a página "Histórias" */}
         {concluido && n === 12 && (

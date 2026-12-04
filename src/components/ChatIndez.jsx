@@ -63,7 +63,7 @@ export default function ChatIndez({ diaDaConversa, setDiaDaConversa }) {
     setPensando(true)
     try {
       // O Espelho sempre sabe em que dia a pessoa está: o dia escolhido no card
-      // ou, se ela abriu o chat direto, o dia em que está na travessia.
+      // ou, se ela abriu o chat direto, o dia em que está no percurso.
       const dia = diaDaConversa ?? diaAtualDaJornada(reflexoes)
       const resposta = await perguntarAoIndez({ historico: novo, nome, genero, dia })
       setHistorico([...novo, { role: 'assistant', content: resposta }])

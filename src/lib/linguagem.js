@@ -94,7 +94,7 @@ export function estadoDoDia(dia, reflexoes) {
   return 'trancado'
 }
 
-/** O dia em que a pessoa está na travessia: o primeiro ainda sem reflexão (12 se já concluiu tudo). */
+/** O dia em que a pessoa está no percurso: o primeiro ainda sem reflexão (12 se já concluiu tudo). */
 export function diaAtualDaJornada(reflexoes) {
   for (let d = 1; d <= 12; d++) if (!reflexoes?.[d]?.trim()) return d
   return 12
