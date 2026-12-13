@@ -4,6 +4,8 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/meuninho2027", "destination": "/meuninho2027/index.html" },
+    { "source": "/meuninho2027/", "destination": "/meuninho2027/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
