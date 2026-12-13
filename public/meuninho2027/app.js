@@ -81,13 +81,13 @@ function render(){
     $('#add').disabled=n>=7;$('#word').disabled=n>=7;
   }
   if(s===3){
-    drawNest($('#nest3'),{pop:o3});o3=-1;const nf=st.eggs.filter(e=>e.w).length;$('#cnt3').textContent=nf===6?'Os seis ovos estão pintados!':`${nf} de 6 ovos pintados`;
+    drawNest($('#nest3'),{pop:o3});o3=-1; /* o contador "x de 6 ovos pintados" foi trocado por um texto fixo no HTML (#cnt3) */
     $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">✓ pronto</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
   }
   if(s===4){
     $('#dec').value=st.dec;$('#first').value=st.first;
     $('#reach').innerHTML=st.eggs.map((e,i)=>`<button class="chip ${st.reach.includes(i)?'on':''}" data-r="${i}">${esc(e.a)}</button>`).join('');
-    $('#sup').innerHTML=st.strips.length?st.strips.map(x=>`<button class="chip ${st.sup===x.t?'on':''}" data-sp="${esc(x.t)}">${esc(x.t)}</button>`).join(''):'<span class="note">Volte ao cesto para escrever uma palavra.</span>';
+    $('#sup').innerHTML=st.strips.length?st.strips.map(x=>`<button class="chip ${st.sup===x.t?'on':''}" data-sp="${esc(x.t)}">${esc(x.t)}</button>`).join(''):'<span class="note">Volte ao ninho para escrever uma palavra.</span>';
   }
   if(s===5){
     drawNest($('#nest5'),{full:true});
@@ -138,7 +138,7 @@ $('#place').onclick=()=>{if(!st.dec.trim()){toast('Escreva a sua decisão primei
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 $('#copy').onclick=async()=>{
   const r=st.reach.map(i=>st.eggs[i].a).join(', ');
-  const txt=['Meu ninho · IndezTerapia','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do cesto: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
+  const txt=['Meu ninho · IndezTerapia','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do ninho: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
   try{await navigator.clipboard.writeText(txt);toast('Copiado. Cole no seu bloco de notas.')}catch(e){toast('Não deu para copiar. Tire um print.')}
 };
 $('#del').onclick=()=>$('#modal').classList.add('on');
@@ -148,9 +148,9 @@ $('#mYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st=fresh();$(
 /* ---------- modo facilitadora ---------- */
 const G=[
  {t:'Como nasceu o Indez',m:4,q:'Qual é o primeiro objeto significativo que vem à sua cabeça? Que lembrança ele traz para você neste momento?',d:'Conte o rascunho do “Vende ovos. Compra galinhas!”, a aula sobre o indez e os ninhos de taquara da bisa. Vale responder “ainda não sei”.'},
- {t:'O cesto',m:5,q:'O que te sustenta?',d:'Escrevam nas tiras apoios, habilidades ou experiências e coloquem no cesto. Três já bastam para começar.'},
- {t:'Os seis ovos',m:5,q:'Saúde · Vínculos · Trabalho · Prosperidade · Alegria · Propósito',d:'Um desejo em cada ovo. Pode trocar as áreas ou deixar ovo vazio.'},
- {t:'Indez',m:6,q:'Qual decisão ajudaria mais de uma dessas áreas?',d:'Coloquem o Indez no centro. No celular, registrem a decisão e um apoio do cesto.'}
+ {t:'O ninho',m:5,q:'O que te sustenta?',d:'Escrevam nas tiras apoios, habilidades ou experiências e coloquem no ninho. Três já bastam para começar.'},
+ {t:'Meus ovos',m:5,q:'Saúde · Vínculos · Trabalho · Prosperidade · Alegria · Propósito',d:'Um desejo em cada ovo. Pode trocar as áreas ou deixar ovo vazio.'},
+ {t:'Indez',m:6,q:'Qual decisão ajudaria mais de uma dessas áreas?',d:'Coloquem o Indez no centro. No celular, registrem a decisão e um apoio do ninho.'}
 ];
 let gi=0,left=G[0].m*60,run=null;
 function gDraw(){

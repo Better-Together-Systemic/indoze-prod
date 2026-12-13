@@ -131,7 +131,7 @@ body.guia .rodape{max-width:none}
 
   <!-- 2 -->
   <section class="step" data-s="2">
-    <h2>O cesto</h2>
+    <h2>O ninho</h2>
     <p>Cada palavra é como uma tira de taquara para você começar a trançar o seu ninho. Como estamos no digital, vamos fazer a construção com palavras.</p>
     <p>Pense em algo que te <b>sustenta</b>, como, por exemplo, pessoas, habilidades ou algo que você já viveu.</p>
     <svg class="nest" id="nest2" viewBox="0 0 400 290" role="img" aria-label="Seu ninho sendo trançado"></svg>
@@ -148,10 +148,11 @@ body.guia .rodape{max-width:none}
 
   <!-- 3 -->
   <section class="step" data-s="3">
-    <h2>Os seis ovos</h2>
-    <p>Toque em cada ovo e escreva um desejo para essa área. Cada ovo preenchido ganha cor no seu ninho.</p>
+    <h2>Meus ovos</h2>
+    <p>Pense na sua vida relacionada à saúde, ao trabalho, à alegria, aos vínculos, à prosperidade e ao propósito. Escreva algo que você quer transformar.</p>
     <svg class="nest" id="nest3" viewBox="0 0 400 290" role="img" aria-label="Seu ninho com os ovos pintados"></svg>
-    <p class="count" id="cnt3"></p>
+    <p class="count" id="cnt3" style="margin-bottom:0">Áreas da sua vida</p>
+    <p class="note" style="margin-top:2px">Clique em cada área e escreva o que você quer melhorar.</p>
     <div class="eggs" id="eggs"></div>
     <button data-next>Escolher o meu Indez</button>
     <button class="alt voltar" data-back>Voltar</button>
@@ -161,10 +162,11 @@ body.guia .rodape{max-width:none}
   <section class="step" data-s="4">
     <h2 class="indez">Indez</h2>
     <label for="dec">Qual decisão ajudaria mais de uma dessas áreas?</label>
+    <p class="note" id="decAjuda" style="margin-top:0">Pense numa ação que você vai fazer para alcançar o que escreveu nos seus ovos. Uma atitude concreta, que dependa de você.</p>
     <textarea id="dec" maxlength="500" placeholder="Ex.: marcar a data antes de esperar tudo ficar pronto"></textarea>
     <label>Quais ovos ela vai alcançar? <span class="note">(toque para marcar)</span></label>
     <div class="chips" id="reach"></div>
-    <label>Qual apoio do seu cesto vai junto?</label>
+    <label>Qual apoio do seu ninho vai junto?</label>
     <div class="chips" id="sup"></div>
     <label for="first">Primeiro passo e data</label>
     <input id="first" maxlength="120" placeholder="Ex.: 16/12, convidar minha amiga">
@@ -195,7 +197,7 @@ body.guia .rodape{max-width:none}
   <input id="area" maxlength="24">
   <label for="wish">Meu desejo</label>
   <textarea id="wish" maxlength="500" placeholder="Escreva com suas palavras"></textarea>
-  <button id="shOk">Guardar o ovo</button>
+  <button id="shOk">Chocar</button>
   <button class="alt" id="shNo">Cancelar</button>
 </div>
 
