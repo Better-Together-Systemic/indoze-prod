@@ -462,6 +462,7 @@ function ComprarPlano({ plano, aoFechar }) {
     }
   }
 
+  
   async function irParaPagamento(e) {
     e.preventDefault()
     setErro('')
