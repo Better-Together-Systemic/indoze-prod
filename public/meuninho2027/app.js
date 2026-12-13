@@ -82,7 +82,7 @@ function render(){
   }
   if(s===3){
     drawNest($('#nest3'),{pop:o3});o3=-1; /* o contador "x de 6 ovos pintados" foi trocado por um texto fixo no HTML (#cnt3) */
-    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">✓ pronto</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
+    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">✓ chocando</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
   }
   if(s===4){
     $('#dec').value=st.dec;$('#first').value=st.first;
