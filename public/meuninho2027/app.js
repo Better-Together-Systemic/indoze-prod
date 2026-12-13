@@ -114,7 +114,17 @@ $('#mem').oninput=e=>{st.mem=e.target.value;save()};
 $('#obj').oninput=e=>{st.obj=e.target.value;save()};
 function addWord(){
   const w=$('#word').value.trim();if(!w||st.strips.length>=7)return;
-  st.strips.push({t:w,k:KINDS[st.kind]});$('#word').value='';save();render();
+  /* Enquanto faltar algum tipo (Apoio, Habilidade, Experiência), o dourado passa sozinho
+     para o próximo que ainda falta, nessa ordem. Quando o terceiro tipo entra, volta para Apoio.
+     Com um de cada, o dourado não muda mais sozinho: a pessoa escolhe o que quer adicionar. */
+  const falta=i=>!st.strips.some(x=>x.k===KINDS[i]);
+  const faltavaAlgum=KINDS.some((_,i)=>falta(i));
+  st.strips.push({t:w,k:KINDS[st.kind]});
+  if(faltavaAlgum){
+    const usado=st.kind;st.kind=0; /* se nada mais falta, volta para Apoio */
+    for(let p=1;p<=KINDS.length;p++){const i=(usado+p)%KINDS.length;if(falta(i)){st.kind=i;break}}
+  }
+  $('#word').value='';save();render();
   drawNest($('#nest2'),{eggs:false,anim:st.strips.length-1});$('#word').focus();
 }
 $('#add').onclick=addWord;
@@ -156,7 +166,9 @@ function gGo(i){gi=Math.max(0,Math.min(G.length-1,i));left=G[gi].m*60;clearInter
 $('#gPlay').onclick=()=>{if(run){clearInterval(run);run=null}else{run=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(run);run=null}gDraw()},1000)}gDraw()};
 $('#gNext').onclick=()=>gGo(gi+1);$('#gPrev').onclick=()=>gGo(gi-1);
 function route(){const on=location.hash==='#guia';document.body.classList.toggle('guia',on);if(on)gGo(gi)}
+/* Botão "Sou a facilitadora" comentado no HTML; a linha abaixo fica comentada junto para não dar erro.
 $('#toGuia').onclick=()=>{location.hash='guia'};
+*/
 $('#sair').onclick=()=>{location.hash='';route()};
 addEventListener('hashchange',route);
 addEventListener('popstate',e=>{if(location.hash==='#guia')return;const s=e.state&&e.state.s;if(Number.isInteger(s))show(s,'pop')});
