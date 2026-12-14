@@ -33,6 +33,13 @@ const KEYS=['s','v','t','p','a','o'];
 const cen=k=>[SPR[k].x+SPR[k].w/2,SPR[k].y+SPR[k].h/2];
 const EGG=KEYS.map(cen);const [IX,IY]=cen('i');
 const spr=(k,cls='')=>`<g class="${cls}"><image href="${SPR[k].d}" x="${SPR[k].x}" y="${SPR[k].y}" width="${SPR[k].w}" height="${SPR[k].h}"/></g>`;
+/* tiras do ninho distribuídas em até 4 fileiras (usado no desenho da tela e no PDF) */
+const RW=[[330,262],[300,292],[260,320],[200,348]];
+function tagRows(strips){
+  let ri=0,row=[];const rowsT=[];
+  strips.slice(0,7).forEach((x,i)=>{const w=Math.min(240,Math.max(56,(x.t.length+1)*8.6+18));const used=row.reduce((a,b)=>a+b.w+6,0);if(row.length&&used+w>RW[ri][0]&&ri<3){rowsT.push(row);row=[];ri++}row.push({t:x.t,w,i})});if(row.length)rowsT.push(row);
+  return rowsT;
+}
 function drawNest(svg,o={}){
   const strips=o.strips??st.strips, full=o.full??false, id=svg.id;
   let h=`<defs><radialGradient id="gl${id}"><stop offset="0" stop-color="#fff7c2" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd447" stop-opacity=".5"/><stop offset="1" stop-color="#ffd447" stop-opacity="0"/></radialGradient>
@@ -42,8 +49,7 @@ function drawNest(svg,o={}){
   KEYS.forEach((k,i)=>{if(o.eggsAll!==undefined?o.eggsAll:st.eggs[i]?.w)h+=spr(k,o.pop===i?'pop':'')});
   if(full||o.ghost){h+=`<circle cx="${IX}" cy="${IY}" r="58" fill="url(#gl${id})" opacity=".35"/>`+spr('i',full?'drop':'');
     if(full)st.reach.forEach(i=>{const [x,y]=EGG[i];h+=`<line x1="${IX}" y1="${IY}" x2="${x}" y2="${y}" stroke="#ffe39a" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round"/>`});}
-  const RW=[[330,262],[300,292],[260,320],[200,348]];let ri=0,row=[],rowsT=[];
-  strips.slice(0,7).forEach((x,i)=>{const w=Math.min(240,Math.max(56,(x.t.length+1)*8.6+18));const used=row.reduce((a,b)=>a+b.w+6,0);if(row.length&&used+w>RW[ri][0]&&ri<3){rowsT.push(row);row=[];ri++}row.push({t:x.t,w,i})});if(row.length)rowsT.push(row);
+  const rowsT=tagRows(strips);
   rowsT.forEach((rw,ri)=>{const tot=rw.reduce((a,b)=>a+b.w,0)+(rw.length-1)*6;let x=200-tot/2;rw.forEach(tg=>{const cx=x+tg.w/2,cy=RW[ri][1],rot=((tg.i*37)%9)-4;
     h+=`<g class="${o.anim===tg.i?'pop':''}"><g transform="translate(${cx.toFixed(1)} ${cy}) rotate(${rot})"><rect x="${(-tg.w/2+2).toFixed(1)}" y="-13" width="${tg.w.toFixed(1)}" height="30" rx="3" fill="#0006"/><rect x="${(-tg.w/2).toFixed(1)}" y="-16" width="${tg.w.toFixed(1)}" height="30" rx="3" fill="#f7eed6" stroke="#cdb98d"/><text x="0" y="4.5" text-anchor="middle" font-family="Lora,Georgia,serif" font-style="italic" font-size="16" font-weight="700" fill="#3a2508">#${esc(tg.t)}</text></g></g>`;x+=tg.w+6})});
   const lastY=rowsT.length?RW[rowsT.length-1][1]+20:256;
@@ -140,6 +146,205 @@ $('#copy').onclick=async()=>{
   const r=st.reach.map(i=>st.eggs[i].a).join(', ');
   const txt=['Meu ninho · IndezTerapia','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do ninho: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
   try{await navigator.clipboard.writeText(txt);toast('Copiado. Cole no seu bloco de notas.')}catch(e){toast('Não deu para copiar. Tire um print.')}
+};
+/* ---------- PDF do resultado ----------
+   A tela final é redesenhada num canvas (mesmas cores, fontes, ninho e ovos) e vira um PDF de uma página.
+   Tudo acontece no aparelho: nada é enviado para servidor. O texto da pessoa só é desenhado no canvas,
+   nunca entra na estrutura do PDF; os únicos textos do PDF são fixos (título e os dois links). */
+const PW=600,PAD=28,SC=2,INK='#f8eed6',SOFT='#d8c59c',STRAW='#e3c27a';
+const LINKS={ig:'https://instagram.com/elianesimoescruz',wa:'https://wa.me/13214294517'};
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(src));i.src=src});
+const last=a=>a[a.length-1];
+function metal(c,x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);[[0,'#fff1c4'],[.28,'#e8c16a'],[.52,'#b9862f'],[.74,'#f3d68b'],[1,'#c99a45']].forEach(([o,col])=>g.addColorStop(o,col));return g}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function txt(c,t,f,col,x,y,al='left'){c.font=f;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(t,x,y)}
+/* quebra de linha com trechos de estilos diferentes (rótulo em negrito + valor); \n força nova linha */
+function wrap(c,segs,maxW){
+  const lines=[[]];let lw=0;
+  const br=()=>{const L=last(lines);if(L.length&&L[L.length-1].t===' ')L.pop();lines.push([]);lw=0};
+  for(const s of segs){
+    c.font=s.f;
+    for(let p of String(s.t).split(/(\n|[ \t\r]+)/)){
+      if(!p)continue;
+      if(p==='\n'){br();continue}
+      if(/^[ \t\r]+$/.test(p)){if(lw>0){const w=c.measureText(' ').width;last(lines).push({t:' ',f:s.f,col:s.col,w});lw+=w}continue}
+      let w=c.measureText(p).width;
+      while(w>maxW){/* palavra maior que a linha: corta em pedaços */
+        if(lw>0)br();
+        let k=p.length;while(k>1&&c.measureText(p.slice(0,k)).width>maxW)k--;
+        last(lines).push({t:p.slice(0,k),f:s.f,col:s.col,w:c.measureText(p.slice(0,k)).width});br();
+        p=p.slice(k);w=c.measureText(p).width;
+      }
+      if(lw>0&&lw+w>maxW)br();
+      last(lines).push({t:p,f:s.f,col:s.col,w});lw+=w;
+    }
+  }
+  return lines.filter(l=>l.length);
+}
+function lineW(L){return L.reduce((a,r)=>a+r.w,0)}
+function drawLines(c,lines,x,y,lh,draw,al='left',maxW=0){
+  if(draw)lines.forEach((L,i)=>{let xx=al==='center'?x+(maxW-lineW(L))/2:x;L.forEach(r=>{txt(c,r.t,r.f,r.col,xx,y+i*lh+lh/2);xx+=r.w})});
+  return lines.length*lh;
+}
+function nestVH(){const rows=tagRows(st.strips);return Math.max(256,rows.length?RW[rows.length-1][1]+20:256)}
+function drawNestC(c,x,y,w,R){
+  const k=w/400,vh=nestVH();
+  const oc=document.createElement('canvas');oc.width=Math.ceil(w*SC);oc.height=Math.ceil(vh*k*SC);
+  const o=oc.getContext('2d');o.scale(k*SC,k*SC);
+  /* foto do ninho com as bordas esfumadas (igual à máscara do SVG) */
+  const mc=document.createElement('canvas');mc.width=Math.ceil(400*k*SC);mc.height=Math.ceil(251*k*SC);
+  const m=mc.getContext('2d');m.scale(k*SC,k*SC);m.drawImage(R.ninho,0,0,400,251);
+  m.globalCompositeOperation='destination-in';m.translate(200,125.5);m.scale(220,138.05);
+  const vg=m.createRadialGradient(0,0,0,0,0,1);vg.addColorStop(0,'#000');vg.addColorStop(.72,'#000');vg.addColorStop(1,'rgba(0,0,0,0)');
+  m.fillStyle=vg;m.fillRect(-2,-2,4,4);
+  o.drawImage(mc,0,0,400,251);
+  KEYS.forEach((kk,i)=>{if(st.eggs[i]&&st.eggs[i].w){const p=SPR[kk];o.drawImage(R.im[kk],p.x,p.y,p.w,p.h)}});
+  const gl=o.createRadialGradient(IX,IY,0,IX,IY,58);gl.addColorStop(0,'rgba(255,247,194,.95)');gl.addColorStop(.5,'rgba(255,212,71,.5)');gl.addColorStop(1,'rgba(255,212,71,0)');
+  o.globalAlpha=.35;o.fillStyle=gl;o.beginPath();o.arc(IX,IY,58,0,Math.PI*2);o.fill();o.globalAlpha=1;
+  const pi=SPR.i;o.drawImage(R.im.i,pi.x,pi.y,pi.w,pi.h);
+  o.strokeStyle='#ffe39a';o.lineWidth=3.5;o.lineCap='round';o.setLineDash([2,8]);
+  st.reach.forEach(i=>{const [ex,ey]=EGG[i];o.beginPath();o.moveTo(IX,IY);o.lineTo(ex,ey);o.stroke()});
+  o.setLineDash([]);
+  tagRows(st.strips).forEach((rw,ri)=>{const tot=rw.reduce((a,b)=>a+b.w,0)+(rw.length-1)*6;let tx=200-tot/2;rw.forEach(tg=>{
+    o.save();o.translate(tx+tg.w/2,RW[ri][1]);o.rotate((((tg.i*37)%9)-4)*Math.PI/180);
+    rr(o,-tg.w/2+2,-13,tg.w,30,3);o.fillStyle='rgba(0,0,0,.4)';o.fill();
+    rr(o,-tg.w/2,-16,tg.w,30,3);o.fillStyle='#f7eed6';o.fill();o.strokeStyle='#cdb98d';o.lineWidth=1;o.stroke();
+    o.font='italic 700 16px Lora, Georgia, serif';o.fillStyle='#3a2508';o.textAlign='center';o.textBaseline='alphabetic';o.fillText('#'+tg.t,0,4.5);
+    o.restore();tx+=tg.w+6})});
+  /* sombra do ninho (a sombra do canvas não segue a escala, por isso multiplica por SC) */
+  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowOffsetY=18*SC;c.shadowBlur=24*SC;c.drawImage(oc,x,y,w,vh*k);c.restore();
+}
+function eggShape(c,x,y,col){/* 44x56, formato do .shape */
+  const cx=x+22,cy=y+33.6;
+  c.save();c.beginPath();c.ellipse(cx,cy,22,33.6,0,Math.PI,Math.PI*2);c.ellipse(cx,cy,22,22.4,0,0,Math.PI);c.closePath();
+  c.shadowColor=col;c.shadowBlur=14*SC;c.fillStyle=col;c.fill();c.shadowColor='transparent';
+  const h=c.createRadialGradient(x+15.4,y+16.8,0,x+15.4,y+16.8,26);h.addColorStop(0,'rgba(255,255,255,.8)');h.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=h;c.fill();c.restore();
+}
+function icoIg(c,x,y,s,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=s*.1;rr(c,x+s*.08,y+s*.08,s*.84,s*.84,s*.26);c.stroke();c.beginPath();c.arc(x+s/2,y+s/2,s*.2,0,Math.PI*2);c.stroke();c.beginPath();c.arc(x+s*.73,y+s*.27,s*.06,0,Math.PI*2);c.fill();c.restore()}
+function icoWa(c,x,y,s,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=s*.09;
+  const cx=x+s*.53,cy=y+s*.47,r=s*.4;c.beginPath();c.arc(cx,cy,r,Math.PI*.75,Math.PI*2.62);c.lineTo(x+s*.08,y+s*.94);c.closePath();c.stroke();
+  c.translate(cx-s*.21,cy-s*.21);c.scale(s*.42/24,s*.42/24);
+  c.fill(new Path2D('M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'));c.restore()}
+function paintBg(c,W,H){
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a1d0e');g.addColorStop(.55,'#1a1209');g.addColorStop(1,'#130d06');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const glow=(x,y,rx,ry,col)=>{c.save();c.translate(x,y);c.scale(rx,ry);const r=c.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,col);r.addColorStop(.7,'rgba(0,0,0,0)');c.fillStyle=r;c.fillRect(-1,-1,2,2);c.restore()};
+  glow(W/2,-40,W*.9,480,'rgba(240,196,104,.32)');glow(W,H,W*.7,420,'rgba(176,120,40,.22)');
+}
+function compose(c,H,meas,R){
+  const W=PW,draw=H>0,links=[];let y=PAD;
+  if(draw)paintBg(c,W,H);
+  /* cabeçalho: logo */
+  const lh=46,lw=lh*R.logo.naturalWidth/R.logo.naturalHeight;y+=6;
+  if(draw){c.globalAlpha=.95;c.drawImage(R.logo,(W-lw)/2,y,lw,lh);c.globalAlpha=1}
+  y+=lh+10;
+  /* linha "IndezTerapia" + bolinhas das etapas (todas completas) */
+  if(draw){txt(c,'IndezTerapia','italic 600 22px Lora, Georgia, serif',STRAW,PAD,y+17);
+    for(let i=0;i<5;i++){const dx=W-PAD-6-(4-i)*19;c.beginPath();c.arc(dx,y+17,6,0,Math.PI*2);c.fillStyle=metal(c,dx-6,y+11,12,12);c.fill()}}
+  y+=40;
+  /* cartão do resultado (.final) */
+  const cx=PAD,cw=W-2*PAD,ix=cx+20,iw=cw-40,y0=y;
+  if(draw){const ch=meas.cardH;rr(c,cx,y0,cw,ch,28);
+    const lg=c.createLinearGradient(cx,y0,cx+cw*.17,y0+ch);lg.addColorStop(0,'#2e2010');lg.addColorStop(1,'#1a1108');c.fillStyle=lg;c.fill();
+    c.save();c.clip();c.translate(cx+cw/2,y0+ch*.3);c.scale(cw*.8,ch*.5);const rg=c.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,'rgba(255,214,120,.18)');rg.addColorStop(.7,'rgba(255,214,120,0)');c.fillStyle=rg;c.fillRect(-2,-2,4,4);c.restore();
+    rr(c,cx,y0,cw,ch,28);c.lineWidth=1.5;c.strokeStyle=metal(c,cx,y0,cw,ch);c.stroke()}
+  y+=20;
+  if(draw)txt(c,'Meu ninho','italic 600 22px Lora, Georgia, serif',STRAW,ix,y+17);
+  y+=34;
+  c.font='700 44px "Playfair Display", Georgia, serif';
+  if(draw){const tw=c.measureText('O meu Indez').width;txt(c,'O meu Indez',c.font,metal(c,ix,y,tw,47),ix,y+24)}
+  y+=47.5+19.8+6;
+  if(draw)drawNestC(c,ix,y,iw,R);
+  y+=nestVH()*iw/400+10+6;
+  y+=drawLines(c,wrap(c,[{t:st.dec||'Minha decisão',f:'italic 600 28px Lora, Georgia, serif',col:'#fbe3a2'}],iw),ix,y,36.4,draw)+14;
+  const r=st.reach.map(i=>st.eggs[i].a).join(', ');
+  const info=[['Alcançar',r],['Apoio',st.sup],['Primeiro passo',st.first],['Objeto',st.obj],['Lembrança',st.mem]].filter(e=>e[1]);
+  if(info.length){
+    const segs=[];info.forEach(([k,v],i)=>{segs.push({t:k+': ',f:'700 18px Nunito, sans-serif',col:INK},{t:v,f:'500 18px Nunito, sans-serif',col:SOFT});if(i<info.length-1)segs.push({t:'\n',f:'500 18px Nunito'})});
+    y+=9;y+=drawLines(c,wrap(c,segs,iw),ix,y,27.9,draw)+16;
+  }
+  y+=20;meas.cardH=y-y0;
+  /* ovos com desejo escrito */
+  const eggs=st.eggs.map((e,i)=>({...e,col:EC[i]})).filter(e=>e.w);
+  if(eggs.length){
+    y+=28;c.font='700 40px "Playfair Display", Georgia, serif';
+    if(draw){const tw=c.measureText('Meus ovos').width;txt(c,'Meus ovos',c.font,metal(c,PAD,y,tw,43),PAD,y+22)}
+    y+=43+16;
+    eggs.forEach(e=>{
+      const tx=PAD+16+44+14,tw=W-PAD-16-tx;
+      c.font='800 16px Nunito, sans-serif';const bw=c.measureText('✓ chocando').width+20;
+      const al=wrap(c,[{t:e.a,f:'500 20px Nunito, sans-serif',col:INK}],tw-bw-8),wl=wrap(c,[{t:e.w,f:'600 18px Nunito, sans-serif',col:SOFT}],tw);
+      const th=Math.max(80,24+al.length*31+wl.length*27.9);
+      if(draw){
+        rr(c,PAD,y,W-2*PAD,th,22);c.fillStyle='rgba(255,236,190,.07)';c.fill();c.lineWidth=1.5;c.strokeStyle=e.col;c.stroke();
+        eggShape(c,PAD+16,y+(th-56)/2,e.col);
+        rr(c,W-PAD-12-bw,y+10,bw,26,13);c.fillStyle=e.col;c.fill();txt(c,'✓ chocando','800 16px Nunito, sans-serif','#1a1209',W-PAD-12-bw/2,y+23,'center');
+      }
+      let ty=y+12;ty+=drawLines(c,al,tx,ty,31,draw);drawLines(c,wl,tx,ty,27.9,draw);
+      y+=th+12;
+    });
+  }
+  /* rodapé */
+  y+=28;
+  if(draw){c.fillStyle='rgba(214,176,98,.45)';c.fillRect(PAD-10,y,W-2*PAD+20,1)}
+  y+=28;
+  const fh=52,fw=fh*R.logo.naturalWidth/R.logo.naturalHeight;
+  if(draw){c.globalAlpha=.9;c.drawImage(R.logo,(W-fw)/2,y,fw,fh);c.globalAlpha=1}
+  y+=fh+12;
+  const F='500 15px Nunito, sans-serif';
+  y+=drawLines(c,wrap(c,[{t:'© 2026 IndezTerapia. Todos os direitos reservados.',f:F,col:SOFT}],W-2*PAD),PAD,y,22.5,draw,'center',W-2*PAD);
+  y+=drawLines(c,wrap(c,[{t:'Desenvolvido por Eliane Simões Cruz, In.T. - Better Together Systemic',f:F,col:SOFT}],W-2*PAD),PAD,y,22.5,draw,'center',W-2*PAD);
+  /* Instagram | WhatsApp: ícones pequenos e discretos, clicáveis no PDF */
+  c.font=F;const s=14,gap=5,t1='@elianesimoescruz',t2='Fale com a Eli!',sep='   |   ';
+  const w1=s+gap+c.measureText(t1).width,w2=s+gap+c.measureText(t2).width,ws=c.measureText(sep).width;
+  let lx=(W-(w1+ws+w2))/2;const my=y+11.25,col='rgba(216,197,156,.85)';
+  if(draw){icoIg(c,lx,my-s/2,s,col);txt(c,t1,F,SOFT,lx+s+gap,my);txt(c,sep,F,'rgba(216,197,156,.5)',lx+w1,my);icoWa(c,lx+w1+ws,my-s/2,s,col);txt(c,t2,F,SOFT,lx+w1+ws+s+gap,my)}
+  links.push({url:LINKS.ig,x:lx-4,y:y-2,w:w1+8,h:26.5},{url:LINKS.wa,x:lx+w1+ws-4,y:y-2,w:w2+8,h:26.5});
+  y+=22.5+36;
+  return {h:Math.ceil(y),links};
+}
+function pdfFrom(jpg,iw,ih,cssH,links){
+  const pw=595.28,f=pw/PW,ph=+(cssH*f).toFixed(2),n2=v=>(+v.toFixed(2));
+  const enc=new TextEncoder(),chunks=[],offs=[];let len=0;
+  const put=x=>{const b=typeof x==='string'?enc.encode(x):x;chunks.push(b);len+=b.length};
+  const obj=(n,s)=>{offs[n]=len;put(`${n} 0 obj\n${s}\nendobj\n`)};
+  put('%PDF-1.4\n%âãÏÓ\n');
+  const ann=links.map((_,i)=>`${7+i} 0 R`).join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R /Annots [${ann}] >>`);
+  offs[4]=len;put(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);put(jpg);put('\nendstream\nendobj\n');
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(5,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  obj(6,'<< /Title (Meu Ninho para 2027) /Author (IndezTerapia) /Creator (IndezTerapia) >>');
+  links.forEach((l,i)=>obj(7+i,`<< /Type /Annot /Subtype /Link /Rect [${n2(l.x*f)} ${n2(ph-(l.y+l.h)*f)} ${n2((l.x+l.w)*f)} ${n2(ph-l.y*f)}] /Border [0 0 0] /A << /S /URI /URI (${l.url}) >> >>`));
+  const n=7+links.length,xref=len;
+  put(`xref\n0 ${n}\n0000000000 65535 f \n`+offs.slice(1,n).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  put(`trailer\n<< /Size ${n} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+async function makePdf(){
+  if(document.fonts)await Promise.all(['700 44px "Playfair Display"','italic 600 22px Lora','italic 700 16px Lora','500 18px Nunito','600 18px Nunito','700 18px Nunito','800 16px Nunito'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const ks=[...KEYS,'i'];
+  const [logo,ninho,...ov]=await Promise.all(['/logo-bt-areia.webp',NIMG,...ks.map(k=>SPR[k].d)].map(loadImg));
+  const im={};ks.forEach((k,i)=>im[k]=ov[i]);
+  const R={logo,ninho,im},meas={};
+  const first=compose(document.createElement('canvas').getContext('2d'),0,meas,R); /* 1ª passada: só mede */
+  const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=first.h*SC;
+  const c=cv.getContext('2d');c.scale(SC,SC);
+  const res=compose(c,first.h,meas,R);
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
+  if(!blob)throw new Error('canvas');
+  return pdfFrom(new Uint8Array(await blob.arrayBuffer()),cv.width,cv.height,res.h,res.links);
+}
+$('#pdf').onclick=async()=>{
+  const b=$('#pdf');if(b.disabled)return;
+  const old=b.textContent;b.disabled=true;b.textContent='Gerando o PDF…';
+  try{
+    const u=URL.createObjectURL(await makePdf());
+    const a=document.createElement('a');a.href=u;a.download='meu-ninho-2027.pdf';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    toast('PDF pronto. Veja nos seus downloads.');
+  }catch(e){toast('Não deu para gerar o PDF. Tire um print.')}
+  finally{b.disabled=false;b.textContent=old}
 };
 $('#del').onclick=()=>$('#modal').classList.add('on');
 $('#mNo').onclick=()=>$('#modal').classList.remove('on');

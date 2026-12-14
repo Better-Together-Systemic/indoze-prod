@@ -183,11 +183,12 @@ body.guia .rodape{max-width:none}
       <p class="dec" id="fDec"></p>
       <p class="mini" id="fInfo"></p>
     </div>
-    <p class="note">Tire um print desta tela para guardar o seu ninho.</p>
+    <p class="note">Tire um print desta tela, copie ou baixe o PDF para guardar o seu ninho.</p>
     <div class="row">
       <button id="copy">Copiar meu ninho</button>
-      <button class="alt" data-go="2">Editar</button>
+      <button id="pdf">Baixar PDF</button>
     </div>
+    <button class="alt" data-go="2">Editar</button>
     <button class="alt small" id="del" style="width:100%">Apagar meu ninho</button>
   </section>
 </main>
@@ -202,7 +203,7 @@ body.guia .rodape{max-width:none}
 </div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Apagar o ninho"><div class="card"><p style="font-size:22px;font-weight:800">Apagar todo o seu ninho deste aparelho?</p><div class="row"><button id="mYes" style="background:var(--terra);color:#fff">Apagar</button><button class="alt" id="mNo">Voltar</button></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <section id="guia">
   <div class="marca"><img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="128" height="46"></div>
