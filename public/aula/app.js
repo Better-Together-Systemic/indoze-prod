@@ -4,7 +4,10 @@ const $=id=>document.getElementById(id);
 const btn=$('tapEgg'),g=$('eggG'),svg=btn.querySelector('svg'),dots=[...document.querySelectorAll('.taps i')];
 const msgs=['Este ovo está chocando há nove meses. Toque para ver o pintinho nascer.','Viu? Ele bicou a casca… Toque de novo!','A casca está rachando… Mais um toque!','Uhul! Aqui tem vida! Você também pode descobrir o seu Indez, botar os seus ovos e multiplicar os seus ninhos.'];
 let t=0;
-const hatch=()=>{t=3;dots.forEach(d=>d.classList.add('on'));svg.classList.add('hatched');$('reveal').classList.add('show');$('hint').textContent=msgs[3];btn.setAttribute('aria-label','O pintinho nasceu');setTimeout(()=>$('revealTitle').focus(),600)};
+const hatch=()=>{t=3;dots.forEach(d=>d.classList.add('on'));svg.classList.add('hatched');$('reveal').classList.add('show');/* o leitor de tela recebe essa frase junto com os detalhes; o aviso ao vivo é desligado para não ser cortado pela mudança de foco */
+ $('hint').setAttribute('aria-live','off');$('hint').setAttribute('aria-hidden','true');$('hint').textContent=msgs[3];
+ btn.setAttribute('aria-label','O pintinho já nasceu. Os detalhes da aula estão logo abaixo.');btn.setAttribute('aria-disabled','true');
+ setTimeout(()=>$('revealTitle').focus(),600)};
 $('skip').addEventListener('click',e=>{e.preventDefault();hatch()});
 btn.addEventListener('click',()=>{
  if(t>=3)return;
