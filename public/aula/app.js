@@ -2,13 +2,14 @@
 {
 const $=id=>document.getElementById(id);
 const btn=$('tapEgg'),g=$('eggG'),svg=btn.querySelector('svg'),dots=[...document.querySelectorAll('.taps i')];
-const msgs=['Este ovo está chocando há nove meses. Toque para ver o pintinho nascer.','Viu? Ele bicou a casca… Toque de novo!','A casca está rachando… Mais um toque!','Uhul! Aqui tem vida! Você também pode descobrir o seu Indez, botar os seus ovos e multiplicar os seus ninhos.'];
+const msgs=['Este ovo está esperando o seu toque. Toque 3 vezes!','A casca começou a rachar… o pintinho está querendo nascer!','Ele está empurrando a casca com toda a força… falta só mais um pouquinho!','Uhul! Aqui tem vida! Você também pode descobrir o seu Indez, botar os seus ovos e multiplicar os seus ninhos.'];
 let t=0;
 const hatch=(espera=2500)=>{if(btn.getAttribute('aria-disabled')==='true'){$('revealTitle').focus();return}
  t=3;btn.parentNode.classList.add('nasceu');dots.forEach(d=>d.classList.add('on'));svg.classList.add('hatched');$('reveal').classList.add('show');
  /* o leitor de tela recebe a frase final junto com os detalhes; o aviso ao vivo é desligado para não ser cortado pela mudança de foco */
  $('hint').setAttribute('aria-live','off');$('hint').setAttribute('aria-hidden','true');$('hint').textContent=msgs[3];
  btn.setAttribute('aria-label','O pintinho já nasceu. Os detalhes da aula estão logo abaixo.');btn.setAttribute('aria-disabled','true');
+ $('denovo').hidden=false;$('fechar').hidden=false;
  setTimeout(()=>$('revealTitle').focus(),espera)};
 $('skip').addEventListener('click',e=>{e.preventDefault();hatch(80)});
 // sons (feitos no próprio navegador, sem arquivo)
@@ -73,19 +74,34 @@ const casca=(t0,dur)=>{for(let i=0;i<Math.floor(dur*45);i++){const t=t0+Math.ran
 const racha=(t0,forca)=>{const n=Math.floor(6+forca*8);let t=t0;
  for(let i=0;i<n;i++){t+=0.004+Math.random()*0.014;ruido(t,0.004+Math.random()*0.006,'highpass',2800+Math.random()*2500,0.7,(0.35+Math.random()*0.4)*forca,2)}
  ruido(t0,0.03,'bandpass',1300,1.2,0.5*forca,4)};
+const grita=(t0,f,v)=>{v*=1.7;let t=t0;const n=8+Math.floor(Math.random()*5);
+ for(let k=0;k<n;k++){co(t,f*(0.94+Math.random()*0.12),0.07,v*(0.75+Math.random()*0.15),false);ruido(t,0.008,'bandpass',2200,1,v*0.2,2);t+=0.095+Math.random()*0.03}
+ co(t+0.05,f*1.15,0.16,v,false);co(t+0.24,f*0.9,0.1,v*0.9,false)};
+let galBuf=null,galLoad=null;
+const carregaGalinha=()=>{if(galLoad||!ac)return;galLoad=Promise.resolve().then(()=>{return fetch('/aula/galinha.mp3').then(r=>{if(!r.ok)throw new Error('som');return r.arrayBuffer()}).then(b=>new Promise((ok,er)=>ac.decodeAudioData(b,ok,er)))}).then(buf=>{galBuf=buf}).catch(()=>{})};
+let galSrc=null;
+const tocaGalinha=(t0,fim)=>{const go=()=>{if(!galBuf)return;if(galSrc){try{galSrc.stop()}catch(e){}}const src=ac.createBufferSource(),g=ac.createGain();galSrc=src;src.buffer=galBuf;src.loop=true;
+ const ini=Math.max(t0,ac.currentTime),fim=ini+40;g.gain.setValueAtTime(1.4,ini);g.gain.setValueAtTime(1.4,fim-1.5);g.gain.linearRampToValueAtTime(0.0001,fim);
+ src.connect(g).connect(mix);src.start(ini);src.stop(fim+0.05)};
+ if(galBuf)go();else if(galLoad)galLoad.then(go)};
 const festa=s=>{ // s = momento em que a casca se abre e o pintinho nasce
  racha(s-0.12,1);racha(s,1);racha(s+0.08,0.7);ruido(s+0.1,0.25,'bandpass',4000,0.8,0.12,3);
+ // as galinhas gritam bem alto quando o pintinho aparece
+ // cacarejo real (vídeo enviado pela Eli), repetido enquanto o pintinho se mexe
+ tocaGalinha(s+0.1); // repete por 40 segundos
  let t=s+0.35;const fim=s+1.1+7.2;
- for(let h=s+0.42;h<fim;h+=1.2)co(h,470,0.12,0.28,false);
  while(t<fim){const k=1-0.5*(t-s)/(fim-s),n=2+Math.floor(Math.random()*2); // pios em grupos curtos, como um pintinho de verdade
   for(let j=0;j<n;j++){const f=3200+Math.random()*500;piu(t,f,0.13*k);piu(t,f*2,0.025*k);t+=0.15+Math.random()*0.05}
   t+=0.35+Math.random()*0.35}
 };
-const som=n=>{if(!somOn||!AC())return;const t0=ac.currentTime+0.01;
+const som=n=>{if(!somOn||!AC())return;carregaGalinha();const t0=ac.currentTime+0.01;
  if(n===1)racha(t0,0.6);
  if(n===2){racha(t0,0.8);racha(t0+0.12,0.5)}
  if(n===3){racha(t0,1);[0.4,0.75,1.05,1.3,1.5].forEach((d,i)=>racha(t0+d,0.5+i*0.1));festa(t0+1.8)}
 };
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(somOn)ac.resume()});
+$('fechar').addEventListener('click',()=>{try{if(galSrc)galSrc.stop();if(ac)ac.close()}catch(e){}scrollTo(0,0);location.reload()});
+$('denovo').addEventListener('click',()=>{if(!somOn){somOn=true;const b=$('som');b.setAttribute('aria-pressed','true');b.textContent='🔊 Som ligado';if(mix)mix.gain.setTargetAtTime(0.8,ac.currentTime,0.05)}if(!AC())return;if(ac.state==='suspended')ac.resume();carregaGalinha();tocaGalinha(ac.currentTime+0.05)});
 $('som').addEventListener('click',e=>{somOn=!somOn;e.currentTarget.setAttribute('aria-pressed',String(somOn));e.currentTarget.textContent=somOn?'🔊 Som ligado':'🔇 Som desligado';if(mix)mix.gain.setTargetAtTime(somOn?0.8:0,ac.currentTime,0.05)});
 
 btn.addEventListener('click',()=>{
