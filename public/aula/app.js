@@ -14,7 +14,14 @@ const hatch=(espera=2500)=>{if(btn.getAttribute('aria-disabled')==='true'){$('re
 $('skip').addEventListener('click',e=>{e.preventDefault();hatch(80)});
 // sons (feitos no próprio navegador, sem arquivo)
 let ac=null,mix=null,somOn=true;
-const AC=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();mix=ac.createGain();mix.gain.value=0.8;const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;mix.connect(cp).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+/* No iPhone, o Web Audio fica mudo com a chave de silêncio ligada. Pedir o modo "mídia" (iOS 17+)
+   e tocar um <audio> silencioso (iOS antigos) faz os sons saírem como os de um vídeo. */
+let mudo=null;
+const destrava=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!mudo){mudo=new Audio('/aula/silencio.wav');mudo.loop=true;mudo.preload='auto';mudo.setAttribute('playsinline','')}
+ if(mudo.paused){const p=mudo.play();if(p&&p.catch)p.catch(()=>{})}};
+const calaMudo=()=>{if(mudo&&!mudo.paused)mudo.pause()};
+const AC=()=>{destrava();if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();mix=ac.createGain();mix.gain.value=0.8;const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;mix.connect(cp).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
 const env=(g,t0,a,peak,d)=>{g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+a);g.gain.exponentialRampToValueAtTime(0.0001,t0+a+d)};
 const ruido=(t0,dur,tipo,freq,q,vol,dec)=>{const c=ac,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,dec);
@@ -82,7 +89,7 @@ const carregaGalinha=()=>{if(galLoad||!ac)return;galLoad=Promise.resolve().then(
 let galSrc=null;
 const tocaGalinha=(t0,fim)=>{const go=()=>{if(!galBuf)return;if(galSrc){try{galSrc.stop()}catch(e){}}const src=ac.createBufferSource(),g=ac.createGain();galSrc=src;src.buffer=galBuf;src.loop=true;
  const ini=Math.max(t0,ac.currentTime),fim=ini+40;g.gain.setValueAtTime(1.4,ini);g.gain.setValueAtTime(1.4,fim-1.5);g.gain.linearRampToValueAtTime(0.0001,fim);
- src.connect(g).connect(mix);src.start(ini);src.stop(fim+0.05)};
+ src.connect(g).connect(mix);src.onended=()=>{if(galSrc===src)calaMudo()};src.start(ini);src.stop(fim+0.05)};
  if(galBuf)go();else if(galLoad)galLoad.then(go)};
 const festa=s=>{ // s = momento em que a casca se abre e o pintinho nasce
  racha(s-0.12,1);racha(s,1);racha(s+0.08,0.7);ruido(s+0.1,0.25,'bandpass',4000,0.8,0.12,3);
@@ -99,10 +106,10 @@ const som=n=>{if(!somOn||!AC())return;carregaGalinha();const t0=ac.currentTime+0
  if(n===2){racha(t0,0.8);racha(t0+0.12,0.5)}
  if(n===3){racha(t0,1);[0.4,0.75,1.05,1.3,1.5].forEach((d,i)=>racha(t0+d,0.5+i*0.1));festa(t0+1.8)}
 };
-document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(somOn)ac.resume()});
-$('fechar').addEventListener('click',()=>{try{if(galSrc)galSrc.stop();if(ac)ac.close()}catch(e){}scrollTo(0,0);location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();calaMudo()}else if(somOn){ac.resume();destrava()}});
+$('fechar').addEventListener('click',()=>{try{calaMudo();if(galSrc)galSrc.stop();if(ac)ac.close()}catch(e){}scrollTo(0,0);location.reload()});
 $('denovo').addEventListener('click',()=>{if(!somOn){somOn=true;const b=$('som');b.setAttribute('aria-pressed','true');b.textContent='🔊 Som ligado';if(mix)mix.gain.setTargetAtTime(0.8,ac.currentTime,0.05)}if(!AC())return;if(ac.state==='suspended')ac.resume();carregaGalinha();tocaGalinha(ac.currentTime+0.05)});
-$('som').addEventListener('click',e=>{somOn=!somOn;e.currentTarget.setAttribute('aria-pressed',String(somOn));e.currentTarget.textContent=somOn?'🔊 Som ligado':'🔇 Som desligado';if(mix)mix.gain.setTargetAtTime(somOn?0.8:0,ac.currentTime,0.05)});
+$('som').addEventListener('click',e=>{somOn=!somOn;e.currentTarget.setAttribute('aria-pressed',String(somOn));e.currentTarget.textContent=somOn?'🔊 Som ligado':'🔇 Som desligado';if(somOn)destrava();else calaMudo();if(mix)mix.gain.setTargetAtTime(somOn?0.8:0,ac.currentTime,0.05)});
 
 btn.addEventListener('click',()=>{
  if(t>=3)return;
