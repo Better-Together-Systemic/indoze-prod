@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Ninho para 2027</title>
+<meta name="description" content="Meu Ninho para 2027: monte o seu ninho, escreva seis desejos e escolha o seu Indez. Uma dinâmica da IndezTerapia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a1209">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Lora:ital,wght@1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1209;--bg2:rgba(255,236,190,.07);--ink:#f8eed6;--soft:#d8c59c;--straw:#e3c27a;--terra:#e29a72;--hi:#f0cf7e;--line:rgba(214,176,98,.45);
+--metal:linear-gradient(120deg,#fff1c4 0%,#e8c16a 28%,#b9862f 52%,#f3d68b 74%,#c99a45 100%)}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:#130d06}body{min-height:100%}
+body{margin:0;color:var(--ink);font:500 20px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(90% 55% at 50% -5%,rgba(240,196,104,.32),transparent 70%),radial-gradient(70% 50% at 100% 100%,rgba(176,120,40,.22),transparent 70%),linear-gradient(180deg,#2a1d0e,#1a1209 55%,#130d06);background-color:var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#ffe9b0,transparent),radial-gradient(1px 1px at 78% 9%,#ffe9b0,transparent),radial-gradient(1.5px 1.5px at 88% 42%,#f6d68a,transparent),radial-gradient(1px 1px at 22% 66%,#f6d68a,transparent),radial-gradient(1.5px 1.5px at 60% 85%,#ffe9b0,transparent),radial-gradient(1px 1px at 40% 30%,#ffe9b0,transparent)}
+main{position:relative;max-width:640px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-left,0px)) 120px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:.2em 0 .45em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(38px,10vw,54px)}
+h2{font-size:clamp(32px,8vw,44px)}
+h2.indez{font-size:clamp(64px,18vw,96px);font-style:italic;font-weight:800;letter-spacing:.01em;line-height:1;margin:.05em 0 .25em;filter:drop-shadow(0 0 18px rgba(245,200,90,.45)) drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+p{margin:.5em 0 .9em}
+.hand{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600}
+.lead{font-size:22px;color:var(--soft)}
+.step{display:none}.step.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;color:var(--soft);margin-bottom:6px}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)}.dots i.on{background:var(--metal);border-color:transparent}
+svg.nest{width:100%;height:auto;display:block;margin:6px 0 10px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+button,.btn{font:800 21px/1.2 Nunito,sans-serif;min-height:58px;padding:14px 22px;border-radius:999px;border:0;background:var(--metal);color:#2a1906;cursor:pointer;width:100%;margin:8px 0;box-shadow:0 6px 20px rgba(201,154,69,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+button.small{font-size:18px;min-height:48px;width:auto;padding:10px 18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff1c4;outline-offset:2px}
+button:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 160px}
+label{display:block;font-weight:800;font-size:21px;margin:16px 0 6px}
+input,textarea{width:100%;font:600 21px/1.4 Nunito,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+input::placeholder,textarea::placeholder{color:#a8946b}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:700 19px Nunito,sans-serif;min-height:48px;width:auto;margin:0;padding:8px 18px;border-radius:999px;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.chip.on{background:var(--metal);color:#2a1906;border-color:transparent}
+.card{background:#241809;border:1.5px solid var(--line);border-radius:22px;padding:18px 18px 10px;margin:14px 0}
+.story p{font-size:22px}
+.story b{color:var(--hi)}
+.kid{border-left:3px solid #d6b062;padding:6px 0 6px 16px;color:var(--soft);font-family:Lora,Georgia,serif;font-style:italic}
+.eggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0}
+.egg{display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;margin:0;font-size:20px;padding:12px 16px;box-shadow:none}
+.egg .shape{flex:none;width:44px;height:56px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#ffffff,#efe7d6);opacity:.75}.egg.full .shape{opacity:1}
+.egg.full .shape{background:radial-gradient(circle at 35% 30%,#ffffffcc,transparent 45%),var(--ec);box-shadow:0 0 14px var(--ec)}
+.egg{position:relative}.egg.full{border-color:var(--ec)}
+.egg .ok{position:absolute;right:12px;top:10px;font-weight:800;font-size:16px;color:#1a1209;background:var(--ec);border-radius:20px;padding:2px 10px}
+.egg small{display:block;font-weight:600;color:var(--soft);font-size:18px;overflow-wrap:anywhere}
+.sheet{position:fixed;inset:auto 0 0 0;background:linear-gradient(180deg,#352410,#21160a);border-top:1.5px solid var(--line);border-radius:26px 26px 0 0;padding:18px max(18px,env(safe-area-inset-left,0px)) max(22px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px #000a;transform:translateY(110%);transition:transform .3s;z-index:5;max-width:640px;margin:0 auto}
+.sheet{visibility:hidden}.sheet.on{transform:none;visibility:visible}
+.note{font-size:17px;color:var(--soft)}
+.count{font-size:18px;color:var(--hi);font-weight:800}
+.final{position:relative;background:radial-gradient(80% 50% at 50% 30%,rgba(255,214,120,.18),transparent 70%),linear-gradient(170deg,#2e2010,#1a1108);border-radius:28px;padding:20px;border:1.5px solid transparent;background-clip:padding-box}
+.final::before{content:"";position:absolute;inset:-1.5px;border-radius:29px;padding:1.5px;background:var(--metal);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.final h2{margin-top:0}
+.dec{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:28px;line-height:1.3;color:#fbe3a2;margin:6px 0 14px;overflow-wrap:anywhere}
+.mini{font-size:18px;color:var(--soft)}
+.mini b{color:var(--ink)}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+#modal.on{display:flex}
+#modal .card{max-width:440px;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--metal);color:#2a1906;font-weight:800;padding:12px 22px;border-radius:30px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+#guia{display:none;position:relative;min-height:100%;padding:20px max(20px,4vw)}
+body.guia main{display:none}body.guia #guia{display:block}
+.g-step{font-size:clamp(22px,3vw,30px);color:var(--soft)}
+.g-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,7vw,84px);font-weight:700;line-height:1.05;margin:.1em 0;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-q{font-size:clamp(26px,3.8vw,46px);font-family:Lora,Georgia,serif;font-style:italic;color:#fbe3a2;line-height:1.25;margin:.4em 0}
+.g-do{font-size:clamp(22px,2.6vw,32px);max-width:1100px}
+.g-time{font-size:clamp(72px,14vw,170px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:14px;background:rgba(255,236,190,.12);border-radius:10px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--metal);width:0}
+.g-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:800px){.g-grid{grid-template-columns:minmax(0,1fr)}}
+.g-ctrl{display:flex;flex-wrap:wrap;gap:10px}.g-ctrl button{width:auto;flex:1 1 160px}
+
+.marca{display:flex;justify-content:center;padding:6px 0 10px}
+.marca img{height:46px;width:auto;opacity:.95}
+.rodape{max-width:640px;margin:0 auto;padding:28px 18px max(36px,env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.5}
+.rodape img{height:52px;width:auto;opacity:.9;margin:0 auto 12px;display:block}
+.rodape p{margin:.2em 0}
+main{padding-bottom:40px}
+body.guia .rodape{max-width:none}
+.voltar{margin-top:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="eg" cx=".38" cy=".3" r=".8"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3a14" stop-opacity=".38"/></radialGradient></defs></svg>
+<main>
+  <div class="marca"><img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="128" height="46"></div>
+  <div class="top"><span class="hand" style="font-size:22px;color:var(--straw)">IndezTerapia</span><div class="dots" id="dots"></div></div>
+
+  <!-- 0 -->
+  <section class="step on" data-s="0">
+    <h1>Meu Ninho para 2027</h1>
+    <p class="lead">Em 20 minutos, você pode descobrir um Indez e colocar os ovos no seu ninho.</p>
+    <svg class="nest" id="nest0" viewBox="0 0 400 290" role="img" aria-label="Ninho de taquara com o indez dourado no centro"></svg>
+    <button id="go">Abrir meu ninho</button>
+    <!-- Botão do modo facilitadora oculto. O modo continua acessível pelo endereço /meuninho2027#guia.
+    <button class="alt small" id="toGuia" style="width:100%">Sou a facilitadora (tela para compartilhar)</button>
+    -->
+    <p class="note"><label style="display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600"><input type="checkbox" id="temp" style="width:26px;height:26px"> Não guardar neste aparelho (modo temporário)</label>Tudo o que você escreve fica só no seu celular. Ninguém do grupo vê.</p>
+  </section>
+
+  <!-- 1 -->
+  <section class="step" data-s="1">
+    <h2>Como nasceu o Indez</h2>
+    <div class="story">
+      <p>Em 2021, pedi exoneração de um cargo público estável na educação para empreender. Foi um salto no escuro. Perguntei ao meu pai: “Pai, o que eu faço? Eu só sei trabalhar na escola.” Ele respondeu: <b>“Vende ovos. Compra galinhas!”</b> Anotei a frase num rascunho e guardei.</p>
+      <p>Em março de 2026, numa aula, ouvi falar do <b>indez</b>: um ovo de gesso ou cerâmica que se deixa no ninho. A galinha olha, reconhece o lugar seguro e passa a botar ali. As outras seguem o mesmo caminho.</p>
+      <p>Na semana seguinte, meu pai me contou que a minha bisa trançava <b>ninhos de taquara</b> com as próprias mãos. Aí eu silenciei. Tudo se conectou. O conselho do meu pai era para eu criar um jeito de multiplicar e nutrir as pessoas.</p>
+      <p class="kid"><b>Indez</b> (s.m.): elemento de referência colocado no ninho para orientar o foco e fazer a vida convergir no lugar certo.</p>
+      <p>Hoje você vai montar o seu ninho e descobrir o seu Indez.</p>
+    </div>
+    <label for="obj">Pense num objeto que é significativo para você. Qual é o primeiro objeto que vem à sua cabeça?</label>
+    <input id="obj" maxlength="40" placeholder="Ex.: a xícara da minha avó">
+    <label for="mem">Que lembrança este objeto traz para você neste momento?</label>
+    <textarea id="mem" maxlength="500" placeholder="Escreva uma frase"></textarea>
+    <div class="chips"><button class="chip" id="naoSei">Ainda não sei</button></div>
+    <button data-next>Trançar o meu ninho</button>
+    <button class="alt voltar" data-back>Voltar</button>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-s="2">
+    <h2>O ninho</h2>
+    <p>Cada palavra é como uma tira de taquara para você começar a trançar o seu ninho. Como estamos no digital, vamos fazer a construção com palavras.</p>
+    <p>Pense em algo que te <b>sustenta</b>, como, por exemplo, pessoas, habilidades ou algo que você já viveu.</p>
+    <svg class="nest" id="nest2" viewBox="0 0 400 290" role="img" aria-label="Seu ninho sendo trançado"></svg>
+    <div class="chips" id="kinds"></div>
+    <div class="row" style="align-items:center">
+      <input id="word" maxlength="22" placeholder="Ex.: minha irmã" style="flex:3 1 200px">
+      <button id="add" class="small" style="flex:1 1 100px;min-height:58px">Trançar</button>
+    </div>
+    <p class="count" id="cnt"></p>
+    <div class="chips" id="strips"></div>
+    <button data-next id="next2">Ir para os ovos</button>
+    <button class="alt voltar" data-back>Voltar</button>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-s="3">
+    <h2>Meus ovos</h2>
+    <p>Pense na sua vida relacionada à saúde, ao trabalho, à alegria, aos vínculos, à prosperidade e ao propósito. Escreva algo que você quer transformar.</p>
+    <svg class="nest" id="nest3" viewBox="0 0 400 290" role="img" aria-label="Seu ninho com os ovos pintados"></svg>
+    <p class="count" id="cnt3" style="margin-bottom:0">Áreas da sua vida</p>
+    <p class="note" style="margin-top:2px">Clique em cada área e escreva o que você quer melhorar.</p>
+    <div class="eggs" id="eggs"></div>
+    <button data-next>Escolher o meu Indez</button>
+    <button class="alt voltar" data-back>Voltar</button>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-s="4">
+    <h2 class="indez">Indez</h2>
+    <label for="dec">Qual decisão sua ajudaria mais de uma dessas áreas?</label>
+    <p class="note" id="decAjuda" style="margin-top:0">Pense numa ação que você vai fazer para alcançar o que escreveu nos seus ovos. Uma atitude concreta, que dependa de você.</p>
+    <textarea id="dec" maxlength="500" placeholder="Ex.: marcar a data antes de esperar tudo ficar pronto"></textarea>
+    <label>Quais áreas sua decisão vai alcançar? <span class="note">(toque para marcar)</span></label>
+    <div class="chips" id="reach"></div>
+    <label>Qual apoio do seu ninho vai junto?</label>
+    <div class="chips" id="sup"></div>
+    <label for="first">Primeiro passo e data: o que eu vou fazer em 24 horas?</label>
+    <input id="first" maxlength="120" placeholder="Ex.: 16/12, convidar minha amiga">
+    <button id="place">Colocar o Indez no ninho</button>
+    <button class="alt voltar" data-back>Voltar</button>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-s="5">
+    <div class="final" id="final">
+      <p class="hand" style="font-size:22px;color:var(--straw);margin:0" id="fName">Meu ninho</p>
+      <h2>O meu Indez</h2>
+      <svg class="nest" id="nest5" viewBox="0 0 400 290" role="img" aria-label="Seu ninho completo com o Indez no centro"></svg>
+      <p class="dec" id="fDec"></p>
+      <p class="mini" id="fInfo"></p>
+    </div>
+    <p class="note">Tire um print desta tela, copie ou baixe o PDF para guardar o seu ninho.</p>
+    <div class="row">
+      <button id="copy">Copiar meu ninho</button>
+      <button id="pdf">Baixar PDF</button>
+    </div>
+    <button class="alt" data-go="2">Editar</button>
+    <button class="alt small" id="del" style="width:100%">Apagar meu ninho</button>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <label for="area" id="shT">Área deste ovo</label>
+  <input id="area" maxlength="24">
+  <label for="wish">Meu desejo</label>
+  <textarea id="wish" maxlength="500" placeholder="Escreva com suas palavras"></textarea>
+  <button id="shOk">Chocar</button>
+  <button class="alt" id="shNo">Cancelar</button>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Apagar o ninho"><div class="card"><p style="font-size:22px;font-weight:800">Apagar todo o seu ninho deste aparelho?</p><div class="row"><button id="mYes" style="background:var(--terra);color:#fff">Apagar</button><button class="alt" id="mNo">Voltar</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section id="guia">
+  <div class="marca"><img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="128" height="46"></div>
+  <div class="top"><span class="hand" style="font-size:26px;color:var(--straw)">IndezTerapia · Meu Ninho para 2027</span><button class="alt small" id="sair">Sair do modo facilitadora</button></div>
+  <div class="g-grid">
+    <div>
+      <div class="g-step" id="gStep"></div>
+      <div class="g-title" id="gTitle"></div>
+      <div class="g-q" id="gQ"></div>
+      <div class="g-do" id="gDo"></div>
+    </div>
+    <div>
+      <svg class="nest" id="nestG" viewBox="0 0 400 290" aria-hidden="true"></svg>
+      <div class="g-time" id="gTime">4:00</div>
+      <div class="bar"><i id="gBar"></i></div>
+      <div class="g-ctrl">
+        <button class="alt" id="gPrev">Voltar</button>
+        <button id="gPlay">Iniciar</button>
+        <button class="alt" id="gNext">Próxima</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="144" height="52">
+  <p>© 2026 IndezTerapia. Todos os direitos reservados.</p>
+  <p>Desenvolvido por Eli Simões, In.T. - Better Together Systemic</p>
+</footer>
+<script src="/meuninho2027/app.js" defer></script>
+</body>
+</html>

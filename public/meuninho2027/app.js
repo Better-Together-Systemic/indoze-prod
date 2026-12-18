@@ -37,7 +37,7 @@ const spr=(k,cls='')=>`<g class="${cls}"><image href="${SPR[k].d}" x="${SPR[k].x
 const RW=[[330,262],[300,292],[260,320],[200,348]];
 function tagRows(strips){
   let ri=0,row=[];const rowsT=[];
-  strips.slice(0,7).forEach((x,i)=>{const w=Math.min(240,Math.max(56,(x.t.length+1)*8.6+18));const used=row.reduce((a,b)=>a+b.w+6,0);if(row.length&&used+w>RW[ri][0]&&ri<3){rowsT.push(row);row=[];ri++}row.push({t:x.t,w,i})});if(row.length)rowsT.push(row);
+  strips.slice(0,7).forEach((x,i)=>{const w=Math.min(280,Math.max(56,(x.t.length+1)*8.6+18));const used=row.reduce((a,b)=>a+b.w+6,0);if(row.length&&used+w>RW[ri][0]&&ri<3){rowsT.push(row);row=[];ri++}row.push({t:x.t,w,i})});if(row.length)rowsT.push(row);
   return rowsT;
 }
 function drawNest(svg,o={}){
@@ -76,7 +76,7 @@ function show(n,how){
 }
 function render(){
   const s=st.s;
-  if(s===0)drawNest($('#nest0'),{strips:[{t:'Coragem'},{t:'Bisa'},{t:'Vida'},{t:'IndezTerapiaEliSimões'}],ghost:true});
+  if(s===0)drawNest($('#nest0'),{strips:[{t:'Coragem'},{t:'Bisa'},{t:'Vida'},{t:'IndezTerapiaElianeSimõesCruz'}],ghost:true});
   if(s===1){$('#mem').value=st.mem;$('#obj').value=st.obj||''}
   if(s===2){
     drawNest($('#nest2'),{eggs:false});
@@ -87,8 +87,8 @@ function render(){
     $('#add').disabled=n>=7;$('#word').disabled=n>=7;
   }
   if(s===3){
-    drawNest($('#nest3'),{pop:o3});o3=-1; /* o contador "x de 6 ovos pintados" foi trocado por um texto fixo no HTML (#cnt3) */
-    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">✓ chocando</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
+    drawNest($('#nest3'),{pop:o3});o3=-1;const nf=st.eggs.filter(e=>e.w).length;$('#cnt3').textContent=nf===6?'Os seis ovos estão pintados!':`${nf} de 6 ovos pintados`;
+    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">chocando</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
   }
   if(s===4){
     $('#dec').value=st.dec;$('#first').value=st.first;
@@ -135,8 +135,14 @@ function addWord(){
 }
 $('#add').onclick=addWord;
 $('#word').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}};
+const GUIDE=[["Antes de escrever, olhe para o seu corpo", ["Ele carrega você todos os dias, e é com ele que os seus desejos vão andar em 2027.", "Lembre do seu dia de ontem. Quanta água você bebeu? Chegou perto dos 3 litros?", "Quando foi a última vez que você mexeu o corpo de verdade, numa caminhada, numa dança, num treino?", "Você sabe como estão os seus hormônios e suas vitaminas?", "E a comida? Você come por fome ou por costume? Termina o café da manhã já pensando no almoço? As medicinas milenares falam de um tempo para comer, um tempo para digerir e um tempo para o corpo eliminar. O seu corpo tem tido esse descanso?", "Muitas das nossas avós conheceram a fome de perto, e essa memória pode morar no nosso prato. Vale olhar para isso com carinho.", "Às vezes o cansaço, a tristeza ou aquela sensação de estar doente têm uma parte que vem do corpo. A mente abre o caminho, e o corpo nutrido dá força para caminhar.", "O pensamento nasce no cérebro, e o cérebro é feito do que você come, bebe e vive. Cansado, intoxicado ou desnutrido, ele tem dificuldade de produzir bons pensamentos e bons sentimentos, por mais que você se esforce.", "!Lembre-se: às vezes, antes de mudar o pensamento e o sentimento, é preciso mudar a atitude."], "Agora escreva: o que você quer para a sua saúde em 2027?"], ["Antes de escrever, pense nas pessoas", ["Lembre de quem faz você se sentir em casa.", "Com quem você quer estar mais perto em 2027? Tem alguém esperando uma ligação sua, um abraço, um convite ou um pedido de desculpas?", "E tem alguma relação que pede um limite, com carinho?", "Os vínculos crescem nos pequenos encontros que entram na agenda."], "Agora escreva: que vínculo você quer cuidar em 2027?"], ["Antes de escrever, olhe para o seu trabalho", ["Lembre de um dia em que você voltou para casa feliz com o que fez. O que você estava fazendo?", "No seu trabalho de hoje, o que te dá energia e o que te esgota?", "Tem uma habilidade sua esperando para ser usada, um curso, um projeto, uma conversa que você vem adiando?"], "Agora escreva: o que você quer viver no seu trabalho em 2027?"], ["Antes de escrever, olhe para a sua prosperidade", ["Prosperidade vem da natureza: é a semente que vira árvore, a fruta que volta todo ano. É usufruir do que a vida oferece.", "Olhe em volta. O que já é farto na sua vida? Tempo com quem você ama, saúde, talentos, uma casa, uma mesa cheia, um pôr do sol?", "O que a vida está oferecendo e você ainda não se permitiu aproveitar?", "O dinheiro faz parte dessa colheita, e organizar ajuda. Você sabe quanto entra e quanto sai por mês?"], "Agora escreva: o que você quer que floresça na sua prosperidade em 2027?"], ["Antes de escrever, lembre do que te faz rir", ["Quando foi a última vez que você riu até doer a barriga?", "O que você fazia na infância que te deixava feliz e parou de fazer?", "Música, dança, um passeio, um café com quem você gosta, um hobby esquecido. A alegria precisa de um lugar na agenda."], "Agora escreva: o que vai trazer alegria para os seus dias em 2027?"], ["Antes de escrever, olhe para o seu caminho", ["Pense no que faz você perder a noção do tempo, e no que as pessoas costumam pedir a sua ajuda.", "Que marca você quer deixar na vida de alguém?", "Se 2027 terminasse hoje, do que você sentiria orgulho?"], "Agora escreva: qual propósito você quer alimentar em 2027?"]];
 let cur=0,o3=-1;
-function openEgg(i){cur=i;$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs[i].w;$('#sheet').classList.add('on');setTimeout(()=>$('#wish').focus(),300)}
+/* o texto de apoio de cada ovo é fixo (GUIDE) e passa por esc() antes de entrar no HTML */
+function openEgg(i){cur=i;$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs[i].w;const g=GUIDE[i];
+  $('#eGuide').innerHTML=g?`<h3 tabindex="-1">${esc(g[0])}</h3>${g[1].map(x=>x[0]==='!'?`<p class="dir">${esc(x.slice(1))}</p>`:`<p>${esc(x)}</p>`).join('')}<p class="go">${esc(g[2])}</p>`:'';
+  $('#eGuide').hidden=!g;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');
+  /* o foco vai para o título do texto de apoio (leitor de tela começa por ele e o teclado do celular não cobre o texto) */
+  setTimeout(()=>{const t=$('#eGuide h3');(t||$('#wish')).focus({preventScroll:true})},300)}
 $('#shOk').onclick=()=>{const w=$('#wish').value.trim();if(w&&!st.eggs[cur].w)o3=cur;st.eggs[cur]={a:$('#area').value.trim()||AREAS[cur],w};$('#sheet').classList.remove('on');save();render()};
 $('#dec').oninput=e=>{st.dec=e.target.value;save()};
 $('#first').oninput=e=>{st.first=e.target.value;save()};
@@ -144,7 +150,7 @@ $('#place').onclick=()=>{if(!st.dec.trim()){toast('Escreva a sua decisão primei
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 $('#copy').onclick=async()=>{
   const r=st.reach.map(i=>st.eggs[i].a).join(', ');
-  const txt=['Meu ninho · IndezTerapia','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do ninho: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
+  const txt=['Meu ninho · IndezTerapia · Eliane Simões Cruz','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do ninho: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
   try{await navigator.clipboard.writeText(txt);toast('Copiado. Cole no seu bloco de notas.')}catch(e){toast('Não deu para copiar. Tire um print.')}
 };
 /* ---------- PDF do resultado ----------
@@ -238,7 +244,7 @@ function compose(c,H,meas,R){
   if(draw){c.globalAlpha=.95;c.drawImage(R.logo,(W-lw)/2,y,lw,lh);c.globalAlpha=1}
   y+=lh+10;
   /* linha "IndezTerapia" + bolinhas das etapas (todas completas) */
-  if(draw){txt(c,'IndezTerapia','italic 600 22px Lora, Georgia, serif',STRAW,PAD,y+17);
+  if(draw){txt(c,'IndezTerapia · Eliane Simões Cruz','italic 600 22px Lora, Georgia, serif',STRAW,PAD,y+17);
     for(let i=0;i<5;i++){const dx=W-PAD-6-(4-i)*19;c.beginPath();c.arc(dx,y+17,6,0,Math.PI*2);c.fillStyle=metal(c,dx-6,y+11,12,12);c.fill()}}
   y+=40;
   /* cartão do resultado (.final) */
@@ -267,17 +273,17 @@ function compose(c,H,meas,R){
   const eggs=st.eggs.map((e,i)=>({...e,col:EC[i]})).filter(e=>e.w);
   if(eggs.length){
     y+=28;c.font='700 40px "Playfair Display", Georgia, serif';
-    if(draw){const tw=c.measureText('Meus ovos').width;txt(c,'Meus ovos',c.font,metal(c,PAD,y,tw,43),PAD,y+22)}
+    if(draw){const tw=c.measureText('Os seis ovos').width;txt(c,'Os seis ovos',c.font,metal(c,PAD,y,tw,43),PAD,y+22)}
     y+=43+16;
     eggs.forEach(e=>{
       const tx=PAD+16+44+14,tw=W-PAD-16-tx;
-      c.font='800 16px Nunito, sans-serif';const bw=c.measureText('✓ chocando').width+20;
+      c.font='800 16px Nunito, sans-serif';const bw=c.measureText('chocando').width+20;
       const al=wrap(c,[{t:e.a,f:'500 20px Nunito, sans-serif',col:INK}],tw-bw-8),wl=wrap(c,[{t:e.w,f:'600 18px Nunito, sans-serif',col:SOFT}],tw);
       const th=Math.max(80,24+al.length*31+wl.length*27.9);
       if(draw){
         rr(c,PAD,y,W-2*PAD,th,22);c.fillStyle='rgba(255,236,190,.07)';c.fill();c.lineWidth=1.5;c.strokeStyle=e.col;c.stroke();
         eggShape(c,PAD+16,y+(th-56)/2,e.col);
-        rr(c,W-PAD-12-bw,y+10,bw,26,13);c.fillStyle=e.col;c.fill();txt(c,'✓ chocando','800 16px Nunito, sans-serif','#1a1209',W-PAD-12-bw/2,y+23,'center');
+        rr(c,W-PAD-12-bw,y+10,bw,26,13);c.fillStyle=e.col;c.fill();txt(c,'chocando','800 16px Nunito, sans-serif','#1a1209',W-PAD-12-bw/2,y+23,'center');
       }
       let ty=y+12;ty+=drawLines(c,al,tx,ty,31,draw);drawLines(c,wl,tx,ty,27.9,draw);
       y+=th+12;
@@ -354,8 +360,8 @@ $('#mYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st=fresh();$(
 const G=[
  {t:'Como nasceu o Indez',m:4,q:'Qual é o primeiro objeto significativo que vem à sua cabeça? Que lembrança ele traz para você neste momento?',d:'Conte o rascunho do “Vende ovos. Compra galinhas!”, a aula sobre o indez e os ninhos de taquara da bisa. Vale responder “ainda não sei”.'},
  {t:'O ninho',m:5,q:'O que te sustenta?',d:'Escrevam nas tiras apoios, habilidades ou experiências e coloquem no ninho. Três já bastam para começar.'},
- {t:'Meus ovos',m:5,q:'Saúde · Vínculos · Trabalho · Prosperidade · Alegria · Propósito',d:'Um desejo em cada ovo. Pode trocar as áreas ou deixar ovo vazio.'},
- {t:'Indez',m:6,q:'Qual decisão ajudaria mais de uma dessas áreas?',d:'Coloquem o Indez no centro. No celular, registrem a decisão e um apoio do ninho.'}
+ {t:'Os seis ovos',m:5,q:'Saúde · Vínculos · Trabalho · Prosperidade · Alegria · Propósito',d:'Na Saúde, lembre: o pensamento nasce no cérebro, e o cérebro precisa de um corpo nutrido. Um desejo em cada ovo. Pode trocar as áreas ou deixar ovo vazio.'},
+ {t:'Indez',m:6,q:'Qual decisão ajudaria mais de uma dessas áreas?',d:'Coloquem o Indez no centro. No celular, registrem a decisão, um apoio do ninho e uma ação concreta para as próximas 24 horas. “Ter metas” é amplo demais.'}
 ];
 let gi=0,left=G[0].m*60,run=null;
 function gDraw(){
@@ -366,7 +372,7 @@ function gDraw(){
   $('#gBar').style.width=(100-left/(g.m*60)*100)+'%';
   $('#gPlay').textContent=run?'Pausar':left<g.m*60?'Continuar':'Iniciar';
 }
-function gNest(){const demo=[{t:'Coragem'},{t:'Bisa'},{t:'Vida'},{t:'IndezTerapiaEliSimões'}];drawNest($('#nestG'),{strips:gi>=1?demo:[],eggsAll:gi>=2,ghost:gi>=3})}
+function gNest(){const demo=[{t:'Coragem'},{t:'Bisa'},{t:'Vida'},{t:'IndezTerapiaElianeSimõesCruz'}];drawNest($('#nestG'),{strips:gi>=1?demo:[],eggsAll:gi>=2,ghost:gi>=3})}
 function gGo(i){gi=Math.max(0,Math.min(G.length-1,i));left=G[gi].m*60;clearInterval(run);run=null;gNest();gDraw()}
 $('#gPlay').onclick=()=>{if(run){clearInterval(run);run=null}else{run=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(run);run=null}gDraw()},1000)}gDraw()};
 $('#gNext').onclick=()=>gGo(gi+1);$('#gPrev').onclick=()=>gGo(gi-1);
