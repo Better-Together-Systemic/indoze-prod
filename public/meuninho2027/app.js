@@ -55,6 +55,15 @@ function drawNest(svg,o={}){
   const lastY=rowsT.length?RW[rowsT.length-1][1]+20:256;
   svg.setAttribute('viewBox',`0 0 400 ${Math.max(256,lastY)}`);
   svg.innerHTML=h;
+  /* descrição do desenho para leitor de tela, sempre igual ao que está desenhado */
+  if(svg.getAttribute('role')==='img'&&svg.id!=='nest0'){
+    const parts=[];
+    if(strips.length)parts.push(`${strips.length===1?'a tira':'as tiras'} ${strips.map(x=>x.t).join(', ')}`);
+    const ch=st.eggs.filter(e=>e.w).map(e=>e.a);
+    if(ch.length)parts.push(`${ch.length===1?'o ovo chocando':'os ovos chocando'}: ${ch.join(', ')}`);
+    if(full){const r=st.reach.map(i=>st.eggs[i].a);parts.push(`o Indez dourado no centro${r.length?', ligado a '+r.join(', '):''}`)}
+    svg.setAttribute('aria-label',parts.length?`Seu ninho com ${parts.join('; ')}.`:'Seu ninho, ainda sem tiras.');
+  }
 }
 const css=document.createElement('style');
 css.textContent=`.weave{stroke-dasharray:420;stroke-dashoffset:420;animation:wv .9s ease forwards}@keyframes wv{to{stroke-dashoffset:0}}.pop{animation:pp .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes pp{from{transform:scale(.6)}}.drop{animation:dp 1s cubic-bezier(.3,1.4,.5,1) both}@keyframes dp{from{transform:translateY(-70px);opacity:0}}@media (prefers-reduced-motion:reduce){.weave,.drop,.pop{animation:none;stroke-dashoffset:0}}`;
@@ -69,11 +78,16 @@ function show(n,how){
   if(how==='replace'||how==='init')history.replaceState({s:n,d:how==='init'?0:d},'');
   else if(how!=='pop'&&!(history.state&&history.state.s===n))history.pushState({s:n,d:d+1},'');
   $('#sheet').classList.remove('on');$('#modal').classList.remove('on');$('#give').classList.remove('on');$('#hist').classList.remove('on');document.body.classList.remove('travado');
-  $('#reler').hidden=n<2;
+  $('#reler').hidden=n<2;$('#pgT').hidden=n===0;
   st.s=n;save();
   $$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
   $$('#dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
   render();scrollTo({top:0,behavior:'smooth'});
+  /* leitor de tela: ao trocar de etapa, o foco vai para o título da nova etapa, que começa com "Etapa n de 5" */
+  const hd=$('.step.on h1,.step.on h2');
+  if(hd){let et=hd.querySelector('.etp');if(!et){et=document.createElement('span');et.className='sr etp';hd.prepend(et)}
+    et.textContent=n>0?`Etapa ${n} de 5. `:'';
+    if(how!=='init'){hd.tabIndex=-1;hd.focus({preventScroll:true})}}
 }
 function render(){
   const s=st.s;
@@ -81,7 +95,7 @@ function render(){
   if(s===1){$('#mem').value=st.mem;$('#obj').value=st.obj||''}
   if(s===2){
     drawNest($('#nest2'),{eggs:false});
-    $('#kinds').innerHTML=KINDS.map((k,i)=>`<button class="chip ${st.kind===i?'on':''}" data-k="${i}">${k}</button>`).join('');
+    $('#kinds').innerHTML=KINDS.map((k,i)=>`<button class="chip ${st.kind===i?'on':''}" data-k="${i}" aria-pressed="${st.kind===i}">${k}</button>`).join('');
     $('#strips').innerHTML=st.strips.map((x,i)=>`<button class="chip" data-rm="${i}" aria-label="Tirar ${esc(x.t)}">${esc(x.t)} ✕</button>`).join('');
     const n=st.strips.length;
     $('#cnt').textContent=n===0?'Escreva a primeira palavra.':n<7?`Você escreveu ${n} ${n===1?'palavra':'palavras'}. Você pode criar até 7.`:'Você escreveu 7 palavras. Seu ninho está completo.';
@@ -89,12 +103,12 @@ function render(){
   }
   if(s===3){
     drawNest($('#nest3'),{pop:o3});o3=-1;const nf=st.eggs.filter(e=>e.w).length;$('#cnt3').textContent=nf===6?'Os seis ovos estão chocando!':`${nf} de 6 ovos chocando`;
-    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">chocando</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
+    $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${'<span class="shape" aria-hidden="true"></span>'}<span>${esc(e.a)}<span class="sr">: </span><small>${e.w?'<span class="sr">seu desejo: </span>'+esc(e.w):'Toque para escrever'}</small></span>${e.w?'<span class="sr">. </span><span class="ok">chocando</span>':''}</button>`).join('');
   }
   if(s===4){
     $('#dec').value=st.dec;$('#first').value=st.first;
-    $('#reach').innerHTML=st.eggs.map((e,i)=>`<button class="chip ${st.reach.includes(i)?'on':''}" data-r="${i}">${esc(e.a)}</button>`).join('');
-    $('#sup').innerHTML=st.strips.length?st.strips.map(x=>`<button class="chip ${st.sup===x.t?'on':''}" data-sp="${esc(x.t)}">${esc(x.t)}</button>`).join(''):'<span class="note">Volte ao ninho para escrever uma palavra.</span>';
+    $('#reach').innerHTML=st.eggs.map((e,i)=>`<button class="chip ${st.reach.includes(i)?'on':''}" data-r="${i}" aria-pressed="${st.reach.includes(i)}">${esc(e.a)}</button>`).join('');
+    $('#sup').innerHTML=st.strips.length?st.strips.map(x=>`<button class="chip ${st.sup===x.t?'on':''}" data-sp="${esc(x.t)}" aria-pressed="${st.sup===x.t}">${esc(x.t)}</button>`).join(''):'<span class="note">Volte ao ninho para escrever uma palavra.</span>';
   }
   if(s===5){
     drawNest($('#nest5'),{full:true});
@@ -108,15 +122,17 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-next'))show(st.s+1);
   if(t.hasAttribute('data-back')){if(history.state&&history.state.d>0)history.back();else show(st.s-1,'replace')}
   if(t.dataset.go)show(+t.dataset.go);
-  if(t.dataset.k){st.kind=+t.dataset.k;render();save()}
-  if(t.dataset.rm){st.strips.splice(+t.dataset.rm,1);if(!st.strips.some(x=>x.t===st.sup))st.sup='';save();render()}
+  /* depois de redesenhar os botões, o foco volta para o mesmo botão (o leitor de tela não se perde) */
+  const volta=sel=>{const b=$(sel);if(b&&b.offsetParent)b.focus()};
+  if(t.dataset.k){const i=+t.dataset.k;st.kind=i;render();save();volta(`[data-k="${i}"]`)}
+  if(t.dataset.rm){const [x]=st.strips.splice(+t.dataset.rm,1);if(!st.strips.some(y=>y.t===st.sup))st.sup='';save();render();toast(`“${x.t}” saiu do ninho`);volta('#word')}
   if(t.dataset.e){openEgg(+t.dataset.e)}
-  if(t.dataset.r){const i=+t.dataset.r;st.reach=st.reach.includes(i)?st.reach.filter(x=>x!==i):[...st.reach,i];save();render()}
-  if(t.dataset.sp!==undefined){st.sup=st.sup===t.dataset.sp?'':t.dataset.sp;save();render()}
+  if(t.dataset.r){const i=+t.dataset.r;st.reach=st.reach.includes(i)?st.reach.filter(x=>x!==i):[...st.reach,i];save();render();volta(`[data-r="${i}"]`)}
+  if(t.dataset.sp!==undefined){const v=t.dataset.sp;st.sup=st.sup===v?'':v;save();render();volta(`[data-sp="${CSS.escape(v)}"]`)}
 });
 $('#go').onclick=()=>{st.temp=$('#temp').checked;if(st.temp){try{localStorage.removeItem(KEY)}catch(e){}}show(1)};
 $('#temp').checked=st.temp;
-$('#naoSei').onclick=()=>{$('#mem').value='Ainda não sei';st.mem='Ainda não sei';save()};
+$('#naoSei').onclick=()=>{$('#mem').value='Ainda não sei';st.mem='Ainda não sei';save();toast('Anotado: ainda não sei')};
 $('#mem').oninput=e=>{st.mem=e.target.value;save()};
 $('#obj').oninput=e=>{st.obj=e.target.value;save()};
 function addWord(){
@@ -139,16 +155,18 @@ $('#word').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}};
 const GUIDE=[["Antes de escrever, olhe para o seu corpo", ["Ele carrega você todos os dias, e é com ele que os seus desejos vão andar em 2027.", "Lembre do seu dia de ontem. Quanta água você bebeu? Chegou perto dos 3 litros?", "Quando foi a última vez que você mexeu o corpo de verdade, numa caminhada, numa dança, num treino?", "Você sabe como estão os seus hormônios e suas vitaminas?", "E a comida? Você come por fome ou por costume? Termina o café da manhã já pensando no almoço? As medicinas milenares falam de um tempo para comer, um tempo para digerir e um tempo para o corpo eliminar. O seu corpo tem tido esse descanso?", "Muitas das nossas avós conheceram a fome de perto, e essa memória pode morar no nosso prato. Vale olhar para isso com responsabilidade e com um novo olhar de consciência.", "Às vezes o cansaço, a tristeza ou aquela sensação de estar doente têm uma parte que vem do corpo. A mente abre o caminho, e o corpo nutrido dá força para caminhar.", "O pensamento nasce no cérebro, e o cérebro é feito do que você come, bebe e vive. Cansado, intoxicado ou desnutrido, ele tem dificuldade de produzir bons pensamentos e bons sentimentos, por mais que você se esforce.", "!Lembre-se: às vezes, antes de mudar o pensamento e o sentimento, é preciso mudar a atitude."], "Agora escreva: o que você quer para a sua saúde em 2027?"], ["Antes de escrever, pense nas pessoas", ["Lembre de quem faz você se sentir em casa.", "Com quem você quer estar mais perto em 2027? Tem alguém esperando uma ligação sua, um abraço, um convite ou um pedido de desculpas?", "E tem alguma relação que pede um limite?", "Os vínculos crescem nos pequenos encontros que entram na agenda."], "Agora escreva: que vínculo você quer cuidar em 2027?"], ["Antes de escrever, olhe para o seu trabalho", ["Lembre de um dia em que você voltou para casa feliz com o que fez. O que você estava fazendo?", "No seu trabalho de hoje, o que te dá energia e o que te esgota?", "Tem uma habilidade sua esperando para ser usada, um curso, um projeto, uma conversa que você vem adiando?"], "Agora escreva: o que você quer viver no seu trabalho em 2027?"], ["Antes de escrever, olhe para a sua prosperidade", ["Prosperidade vem da natureza: é a semente que vira árvore, a fruta que volta todo ano. É usufruir do que a vida oferece.", "Olhe em volta. O que já é farto na sua vida? Tempo com quem você ama, saúde, talentos, uma casa, uma mesa cheia, um pôr do sol?", "O que a vida está oferecendo e você ainda não se permitiu aproveitar?", "O dinheiro faz parte dessa colheita, e organizar ajuda. Você sabe quanto entra e quanto sai por mês?"], "Agora escreva: o que você quer que floresça na sua prosperidade em 2027?"], ["Antes de escrever, lembre do que te faz rir", ["Quando foi a última vez que você riu até doer a barriga?", "O que você fazia na infância que te deixava feliz e parou de fazer?", "Música, dança, um passeio, um café com quem você gosta, um hobby esquecido. A alegria precisa de um lugar na agenda."], "Agora escreva: o que vai trazer alegria para os seus dias em 2027?"], ["Antes de escrever, olhe para o seu caminho", ["Pense no que faz você perder a noção do tempo, e no que as pessoas costumam pedir a sua ajuda.", "Que marca você quer deixar na vida de alguém?", "Se 2027 terminasse hoje, do que você sentiria orgulho?"], "Agora escreva: qual propósito você quer alimentar em 2027?"]];
 let cur=0,o3=-1;
 /* o texto de apoio de cada ovo é fixo (GUIDE) e passa por esc() antes de entrar no HTML */
-function openEgg(i){cur=i;$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs[i].w;const g=GUIDE[i];
+function openEgg(i){cur=i;$('#sheet').setAttribute('aria-label','Ovo: '+st.eggs[i].a);$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs[i].w;const g=GUIDE[i];
   $('#eGuide').innerHTML=g?`<h3 tabindex="-1">${esc(g[0])}</h3>${g[1].map(x=>x[0]==='!'?`<p class="dir">${esc(x.slice(1))}</p>`:`<p>${esc(x)}</p>`).join('')}<p class="go">${esc(g[2])}</p>`:'';
   $('#eGuide').hidden=!g;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');
   /* o foco vai para o título do texto de apoio (leitor de tela começa por ele e o teclado do celular não cobre o texto) */
   setTimeout(()=>{const t=$('#eGuide h3');(t||$('#wish')).focus({preventScroll:true})},300)}
-$('#shOk').onclick=()=>{const w=$('#wish').value.trim();if(w&&!st.eggs[cur].w)o3=cur;st.eggs[cur]={a:$('#area').value.trim()||AREAS[cur],w};$('#sheet').classList.remove('on');save();render()};
+function voltaOvo(){setTimeout(()=>{const b=$(`[data-e="${cur}"]`);if(b&&b.offsetParent)b.focus({preventScroll:true})},60)}
+function closeSheet(){$('#sheet').classList.remove('on');voltaOvo()}
+$('#shOk').onclick=()=>{const w=$('#wish').value.trim();if(w&&!st.eggs[cur].w)o3=cur;st.eggs[cur]={a:$('#area').value.trim()||AREAS[cur],w};$('#sheet').classList.remove('on');save();render();voltaOvo()};
 $('#dec').oninput=e=>{st.dec=e.target.value;save()};
 $('#first').oninput=e=>{st.first=e.target.value;save()};
 $('#place').onclick=()=>{if(!st.dec.trim()){toast('Escreva a sua decisão primeiro');$('#dec').focus();return}show(5);giveLater()};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),Math.max(2200,m.length*65))}
 $('#copy').onclick=async()=>{
   const r=st.reach.map(i=>st.eggs[i].a).join(', ');
   const txt=['Meu ninho · IndezTerapia · Eliane Simões Cruz','','Meu Indez: '+(st.dec||''),r&&'Alcançar: '+r,st.sup&&'Apoio: '+st.sup,st.first&&'Primeiro passo: '+st.first,'','Tiras do ninho: '+st.strips.map(x=>x.t).join(', '),'Ovos:',...st.eggs.filter(e=>e.w).map(e=>'· '+e.a+': '+e.w),st.obj&&'Objeto: '+st.obj,st.mem&&'Lembrança: '+st.mem].filter(x=>x!=='' && x!=null && x!==false).join('\n');
@@ -356,8 +374,9 @@ $('#pdf').onclick=async()=>{
   }catch(e){toast('Não deu para gerar o PDF. Tire um print.')}
   finally{b.disabled=false;b.textContent=old}
 };
-$('#del').onclick=()=>$('#modal').classList.add('on');
-$('#mNo').onclick=()=>$('#modal').classList.remove('on');
+$('#del').onclick=()=>{$('#modal').classList.add('on');setTimeout(()=>$('#mNo').focus(),30)};
+function closeModal(){$('#modal').classList.remove('on');syncInert();const d=$('#del');if(d.offsetParent)d.focus()}
+$('#mNo').onclick=closeModal;
 $('#mYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st=fresh();$('#modal').classList.remove('on');$('#temp').checked=false;show(0);toast('Seu ninho foi apagado')};
 
 /* ---------- Retribuir: convite depois que o Indez entra no ninho ----------
@@ -383,7 +402,7 @@ function openGive(){
   setTimeout(()=>$('#giveT').focus({preventScroll:true}),60);
 }
 function closeGive(){
-  $('#give').classList.remove('on');document.body.classList.remove('travado');
+  $('#give').classList.remove('on');document.body.classList.remove('travado');syncInert();
   /* o foco volta para onde estava; se aquele botão sumiu (troca de etapa), vai para o cartão "Quero retribuir" */
   const alvo=giveBack&&giveBack.offsetParent?giveBack:$('#abrirGive');if(alvo&&alvo.offsetParent)alvo.focus({preventScroll:true});
 }
@@ -396,7 +415,7 @@ $('#give').addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
 });
 $('#give').onclick=e=>{if(e.target.id==='give')closeGive()};
-$('#giveNo').onclick=closeGive;
+$('#giveNo').onclick=()=>{closeGive();toast('Quem recebe, compartilha. O botão Quero retribuir fica aqui embaixo.')};
 $('#abrirGive').onclick=openGive;
 /* imagem vertical para os stories (1080 x 1920): ninho, ovos coloridos e o Indez, sem os textos da pessoa */
 async function storyImg(){
@@ -450,7 +469,7 @@ $('#gEli').href='https://wa.me/13214294517?text='+encodeURIComponent(msgEli);
 $('#histTxt').innerHTML=$('section[data-s="1"] .story').innerHTML;
 let histBack=null;
 function openHist(){histBack=document.activeElement;$('#hist').scrollTop=0;$('#hist .gbox').scrollTop=0;$('#hist').classList.add('on');document.body.classList.add('travado');setTimeout(()=>$('#histT').focus({preventScroll:true}),60)}
-function closeHist(){$('#hist').classList.remove('on');document.body.classList.remove('travado');const a=histBack&&histBack.offsetParent?histBack:$('#reler');if(a&&a.offsetParent)a.focus({preventScroll:true})}
+function closeHist(){$('#hist').classList.remove('on');document.body.classList.remove('travado');syncInert();const a=histBack&&histBack.offsetParent?histBack:$('#reler');if(a&&a.offsetParent)a.focus({preventScroll:true})}
 $('#reler').onclick=openHist;$('#histOk').onclick=closeHist;
 $('#hist').onclick=e=>{if(e.target.id==='hist')closeHist()};
 $('#hist').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('#histOk').focus()}});
@@ -483,8 +502,13 @@ $('#sair').onclick=()=>{location.hash='';route()};
 addEventListener('hashchange',route);
 addEventListener('popstate',e=>{if(location.hash==='#guia')return;const s=e.state&&e.state.s;if(Number.isInteger(s))show(s,'pop')});
 /* Esc fecha a janela do ovo e a confirmação */
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#hist').classList.contains('on')){closeHist();return}if($('#give').classList.contains('on')){closeGive();return}$('#sheet').classList.remove('on');$('#modal').classList.remove('on')}});
-$('#shNo').onclick=()=>$('#sheet').classList.remove('on');
-$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#hist').classList.contains('on')){closeHist();return}if($('#give').classList.contains('on')){closeGive();return}if($('#sheet').classList.contains('on')){closeSheet();return}if($('#modal').classList.contains('on')){closeModal();return}}});
+$('#shNo').onclick=closeSheet;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+/* Enquanto uma janela está aberta (ovo, apagar, retribuir, história), o resto da página fica inerte:
+   o leitor de tela e a tecla Tab ficam só dentro da janela. */
+const LAYERS=['#sheet','#modal','#give','#hist'];
+function syncInert(){const open=LAYERS.some(s=>$(s).classList.contains('on'));['main','.rodape','#guia'].forEach(s=>{const el=$(s);if(el)el.inert=open})}
+const mo=new MutationObserver(syncInert);LAYERS.forEach(s=>mo.observe($(s),{attributes:true,attributeFilter:['class']}));
 route();show(st.s||0,'init');
 }

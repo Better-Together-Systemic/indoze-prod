@@ -139,8 +139,9 @@ body.guia .rodape{max-width:none}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="eg" cx=".38" cy=".3" r=".8"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3a14" stop-opacity=".38"/></radialGradient></defs></svg>
 <main>
+  <h1 class="sr" id="pgT" hidden>Meu Ninho para 2027</h1>
   <div class="marca"><img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="128" height="46"></div>
-  <div class="top"><span class="hand" style="font-size:22px;color:var(--straw)">IndezTerapia · Eliane Simões Cruz</span><div class="dots" id="dots"></div></div>
+  <div class="top"><span class="hand" style="font-size:22px;color:var(--straw)">IndezTerapia · Eliane Simões Cruz</span><div class="dots" id="dots" aria-hidden="true"></div></div>
   <button class="reler" id="reler" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10.3 5.3 7.9 4.6 4 4.6v13.2c3.9 0 6.3.7 8 1.9 1.7-1.2 4.1-1.9 8-1.9V4.6c-3.9 0-6.3.7-8 1.9zm0 0v13.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Reler a história do Indez</button>
 
   <!-- 0 -->
@@ -180,13 +181,13 @@ body.guia .rodape{max-width:none}
     <p>Cada palavra é como uma tira de taquara para você começar a trançar o seu ninho. Como estamos no digital, vamos fazer a construção com palavras.</p>
     <p>Pense em algo que te <b>sustenta</b>, como, por exemplo, pessoas, habilidades ou algo que você já viveu.</p>
     <svg class="nest" id="nest2" viewBox="0 0 400 290" role="img" aria-label="Seu ninho sendo trançado"></svg>
-    <div class="chips" id="kinds"></div>
+    <div class="chips" id="kinds" role="group" aria-label="Tipo da palavra"></div>
     <div class="row" style="align-items:center">
-      <input id="word" maxlength="22" placeholder="Ex.: minha irmã" style="flex:3 1 200px">
+      <input id="word" maxlength="22" aria-label="Palavra para trançar no ninho" aria-describedby="cnt" placeholder="Ex.: minha irmã" style="flex:3 1 200px">
       <button id="add" class="small" style="flex:1 1 100px;min-height:58px">Trançar</button>
     </div>
-    <p class="count" id="cnt"></p>
-    <div class="chips" id="strips"></div>
+    <p class="count" id="cnt" aria-live="polite"></p>
+    <div class="chips" id="strips" role="group" aria-label="Palavras do seu ninho (toque para tirar)"></div>
     <button data-next id="next2">Ir para os ovos</button>
     <button class="alt voltar" data-back>Voltar</button>
   </section>
@@ -230,8 +231,9 @@ body.guia .rodape{max-width:none}
     <p class="note">Tire um print desta tela para guardar o seu ninho ou baixe o PDF.</p>
     <div class="row">
       <button id="copy">Copiar meu ninho</button>
-      <button id="pdf">Baixar PDF</button>
+      <button id="pdf" aria-describedby="pdfNota">Baixar PDF</button>
     </div>
+    <p class="sr" id="pdfNota">O PDF é uma imagem do seu ninho. Para ouvir o conteúdo com leitor de tela, use o botão Copiar meu ninho e cole num bloco de notas.</p>
     <button class="alt" data-go="2">Editar</button>
     <div class="presente">
       <p class="hand">Este ninho foi um presente.</p>
@@ -242,7 +244,7 @@ body.guia .rodape{max-width:none}
   </section>
 </main>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ovo">
   <label for="area" id="shT">A área da vida que este ovo guarda</label>
   <input id="area" maxlength="24">
   <div class="guide" id="eGuide"></div>
@@ -252,14 +254,14 @@ body.guia .rodape{max-width:none}
   <button class="alt" id="shNo">Cancelar</button>
 </div>
 
-<div id="modal" role="dialog" aria-modal="true" aria-label="Apagar o ninho"><div class="card"><p style="font-size:22px;font-weight:800">Apagar todo o seu ninho deste aparelho?</p><div class="row"><button id="mYes" style="background:var(--terra);color:#fff">Apagar</button><button class="alt" id="mNo">Voltar</button></div></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Apagar o ninho" aria-describedby="mTxt"><div class="card"><p id="mTxt" style="font-size:22px;font-weight:800">Apagar todo o seu ninho deste aparelho?</p><div class="row"><button id="mYes" style="background:var(--terra);color:#2a1906">Apagar</button><button class="alt" id="mNo">Voltar</button></div></div></div>
 <div id="give" role="dialog" aria-modal="true" aria-labelledby="giveT" aria-describedby="giveD">
   <div class="gbox">
     <p class="geye">Antes de ir…</p>
     <h2 id="giveT" tabindex="-1">Seu Indez está no ninho.</h2>
     <div id="giveD">
       <p>Lembra da galinha? Ela vê o indez, reconhece o lugar seguro e volta. As outras seguem o mesmo caminho.</p>
-      <p>Este material chegou até você de presente. <b>Se ele tocou você, você pode ser o indez de alguém.</b></p>
+      <p>Este material chegou até você de presente. <b>Se ele serviu para você, você pode ser o indez de alguém.</b></p>
       <p class="gsub">Escolha um gesto. Leva menos de um minuto:</p>
     </div>
     <div class="gopt">
@@ -279,7 +281,7 @@ body.guia .rodape{max-width:none}
       <a class="btn" id="gEli" href="https://wa.me/13214294517" target="_blank" rel="noopener noreferrer">Mandar mensagem para a Eli<span class="sr"> no WhatsApp (abre em nova aba)</span></a>
     </div>
     <p class="note">O que você escreveu continua só no seu celular. Você decide o que mostrar.</p>
-    <button class="alt" id="giveNo">Agora não</button>
+    <button class="alt" id="giveNo">Recebi, e vou retribuir depois</button>
   </div>
 </div>
 <div id="hist" role="dialog" aria-modal="true" aria-labelledby="histT">
