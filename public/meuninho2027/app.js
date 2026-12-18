@@ -68,7 +68,8 @@ function show(n,how){
   const d=(history.state&&Number.isInteger(history.state.d))?history.state.d:0;
   if(how==='replace'||how==='init')history.replaceState({s:n,d:how==='init'?0:d},'');
   else if(how!=='pop'&&!(history.state&&history.state.s===n))history.pushState({s:n,d:d+1},'');
-  $('#sheet').classList.remove('on');$('#modal').classList.remove('on');
+  $('#sheet').classList.remove('on');$('#modal').classList.remove('on');$('#give').classList.remove('on');$('#hist').classList.remove('on');document.body.classList.remove('travado');
+  $('#reler').hidden=n<2;
   st.s=n;save();
   $$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
   $$('#dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
@@ -87,7 +88,7 @@ function render(){
     $('#add').disabled=n>=7;$('#word').disabled=n>=7;
   }
   if(s===3){
-    drawNest($('#nest3'),{pop:o3});o3=-1;const nf=st.eggs.filter(e=>e.w).length;$('#cnt3').textContent=nf===6?'Os seis ovos estão pintados!':`${nf} de 6 ovos pintados`;
+    drawNest($('#nest3'),{pop:o3});o3=-1;const nf=st.eggs.filter(e=>e.w).length;$('#cnt3').textContent=nf===6?'Os seis ovos estão chocando!':`${nf} de 6 ovos chocando`;
     $('#eggs').innerHTML=st.eggs.map((e,i)=>`<button class="egg ${e.w?'full':''}" data-e="${i}" style="--ec:${EC[i]}">${e.w?'<span class="ok">chocando</span>':''}<span class="shape"></span><span>${esc(e.a)}<small>${e.w?esc(e.w):'Toque para escrever'}</small></span></button>`).join('');
   }
   if(s===4){
@@ -135,7 +136,7 @@ function addWord(){
 }
 $('#add').onclick=addWord;
 $('#word').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}};
-const GUIDE=[["Antes de escrever, olhe para o seu corpo", ["Ele carrega você todos os dias, e é com ele que os seus desejos vão andar em 2027.", "Lembre do seu dia de ontem. Quanta água você bebeu? Chegou perto dos 3 litros?", "Quando foi a última vez que você mexeu o corpo de verdade, numa caminhada, numa dança, num treino?", "Você sabe como estão os seus hormônios e suas vitaminas?", "E a comida? Você come por fome ou por costume? Termina o café da manhã já pensando no almoço? As medicinas milenares falam de um tempo para comer, um tempo para digerir e um tempo para o corpo eliminar. O seu corpo tem tido esse descanso?", "Muitas das nossas avós conheceram a fome de perto, e essa memória pode morar no nosso prato. Vale olhar para isso com carinho.", "Às vezes o cansaço, a tristeza ou aquela sensação de estar doente têm uma parte que vem do corpo. A mente abre o caminho, e o corpo nutrido dá força para caminhar.", "O pensamento nasce no cérebro, e o cérebro é feito do que você come, bebe e vive. Cansado, intoxicado ou desnutrido, ele tem dificuldade de produzir bons pensamentos e bons sentimentos, por mais que você se esforce.", "!Lembre-se: às vezes, antes de mudar o pensamento e o sentimento, é preciso mudar a atitude."], "Agora escreva: o que você quer para a sua saúde em 2027?"], ["Antes de escrever, pense nas pessoas", ["Lembre de quem faz você se sentir em casa.", "Com quem você quer estar mais perto em 2027? Tem alguém esperando uma ligação sua, um abraço, um convite ou um pedido de desculpas?", "E tem alguma relação que pede um limite, com carinho?", "Os vínculos crescem nos pequenos encontros que entram na agenda."], "Agora escreva: que vínculo você quer cuidar em 2027?"], ["Antes de escrever, olhe para o seu trabalho", ["Lembre de um dia em que você voltou para casa feliz com o que fez. O que você estava fazendo?", "No seu trabalho de hoje, o que te dá energia e o que te esgota?", "Tem uma habilidade sua esperando para ser usada, um curso, um projeto, uma conversa que você vem adiando?"], "Agora escreva: o que você quer viver no seu trabalho em 2027?"], ["Antes de escrever, olhe para a sua prosperidade", ["Prosperidade vem da natureza: é a semente que vira árvore, a fruta que volta todo ano. É usufruir do que a vida oferece.", "Olhe em volta. O que já é farto na sua vida? Tempo com quem você ama, saúde, talentos, uma casa, uma mesa cheia, um pôr do sol?", "O que a vida está oferecendo e você ainda não se permitiu aproveitar?", "O dinheiro faz parte dessa colheita, e organizar ajuda. Você sabe quanto entra e quanto sai por mês?"], "Agora escreva: o que você quer que floresça na sua prosperidade em 2027?"], ["Antes de escrever, lembre do que te faz rir", ["Quando foi a última vez que você riu até doer a barriga?", "O que você fazia na infância que te deixava feliz e parou de fazer?", "Música, dança, um passeio, um café com quem você gosta, um hobby esquecido. A alegria precisa de um lugar na agenda."], "Agora escreva: o que vai trazer alegria para os seus dias em 2027?"], ["Antes de escrever, olhe para o seu caminho", ["Pense no que faz você perder a noção do tempo, e no que as pessoas costumam pedir a sua ajuda.", "Que marca você quer deixar na vida de alguém?", "Se 2027 terminasse hoje, do que você sentiria orgulho?"], "Agora escreva: qual propósito você quer alimentar em 2027?"]];
+const GUIDE=[["Antes de escrever, olhe para o seu corpo", ["Ele carrega você todos os dias, e é com ele que os seus desejos vão andar em 2027.", "Lembre do seu dia de ontem. Quanta água você bebeu? Chegou perto dos 3 litros?", "Quando foi a última vez que você mexeu o corpo de verdade, numa caminhada, numa dança, num treino?", "Você sabe como estão os seus hormônios e suas vitaminas?", "E a comida? Você come por fome ou por costume? Termina o café da manhã já pensando no almoço? As medicinas milenares falam de um tempo para comer, um tempo para digerir e um tempo para o corpo eliminar. O seu corpo tem tido esse descanso?", "Muitas das nossas avós conheceram a fome de perto, e essa memória pode morar no nosso prato. Vale olhar para isso com responsabilidade e com um novo olhar de consciência.", "Às vezes o cansaço, a tristeza ou aquela sensação de estar doente têm uma parte que vem do corpo. A mente abre o caminho, e o corpo nutrido dá força para caminhar.", "O pensamento nasce no cérebro, e o cérebro é feito do que você come, bebe e vive. Cansado, intoxicado ou desnutrido, ele tem dificuldade de produzir bons pensamentos e bons sentimentos, por mais que você se esforce.", "!Lembre-se: às vezes, antes de mudar o pensamento e o sentimento, é preciso mudar a atitude."], "Agora escreva: o que você quer para a sua saúde em 2027?"], ["Antes de escrever, pense nas pessoas", ["Lembre de quem faz você se sentir em casa.", "Com quem você quer estar mais perto em 2027? Tem alguém esperando uma ligação sua, um abraço, um convite ou um pedido de desculpas?", "E tem alguma relação que pede um limite, com carinho?", "Os vínculos crescem nos pequenos encontros que entram na agenda."], "Agora escreva: que vínculo você quer cuidar em 2027?"], ["Antes de escrever, olhe para o seu trabalho", ["Lembre de um dia em que você voltou para casa feliz com o que fez. O que você estava fazendo?", "No seu trabalho de hoje, o que te dá energia e o que te esgota?", "Tem uma habilidade sua esperando para ser usada, um curso, um projeto, uma conversa que você vem adiando?"], "Agora escreva: o que você quer viver no seu trabalho em 2027?"], ["Antes de escrever, olhe para a sua prosperidade", ["Prosperidade vem da natureza: é a semente que vira árvore, a fruta que volta todo ano. É usufruir do que a vida oferece.", "Olhe em volta. O que já é farto na sua vida? Tempo com quem você ama, saúde, talentos, uma casa, uma mesa cheia, um pôr do sol?", "O que a vida está oferecendo e você ainda não se permitiu aproveitar?", "O dinheiro faz parte dessa colheita, e organizar ajuda. Você sabe quanto entra e quanto sai por mês?"], "Agora escreva: o que você quer que floresça na sua prosperidade em 2027?"], ["Antes de escrever, lembre do que te faz rir", ["Quando foi a última vez que você riu até doer a barriga?", "O que você fazia na infância que te deixava feliz e parou de fazer?", "Música, dança, um passeio, um café com quem você gosta, um hobby esquecido. A alegria precisa de um lugar na agenda."], "Agora escreva: o que vai trazer alegria para os seus dias em 2027?"], ["Antes de escrever, olhe para o seu caminho", ["Pense no que faz você perder a noção do tempo, e no que as pessoas costumam pedir a sua ajuda.", "Que marca você quer deixar na vida de alguém?", "Se 2027 terminasse hoje, do que você sentiria orgulho?"], "Agora escreva: qual propósito você quer alimentar em 2027?"]];
 let cur=0,o3=-1;
 /* o texto de apoio de cada ovo é fixo (GUIDE) e passa por esc() antes de entrar no HTML */
 function openEgg(i){cur=i;$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs[i].w;const g=GUIDE[i];
@@ -146,7 +147,7 @@ function openEgg(i){cur=i;$('#area').value=st.eggs[i].a;$('#wish').value=st.eggs
 $('#shOk').onclick=()=>{const w=$('#wish').value.trim();if(w&&!st.eggs[cur].w)o3=cur;st.eggs[cur]={a:$('#area').value.trim()||AREAS[cur],w};$('#sheet').classList.remove('on');save();render()};
 $('#dec').oninput=e=>{st.dec=e.target.value;save()};
 $('#first').oninput=e=>{st.first=e.target.value;save()};
-$('#place').onclick=()=>{if(!st.dec.trim()){toast('Escreva a sua decisão primeiro');$('#dec').focus();return}show(5)};
+$('#place').onclick=()=>{if(!st.dec.trim()){toast('Escreva a sua decisão primeiro');$('#dec').focus();return}show(5);giveLater()};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 $('#copy').onclick=async()=>{
   const r=st.reach.map(i=>st.eggs[i].a).join(', ');
@@ -193,8 +194,8 @@ function drawLines(c,lines,x,y,lh,draw,al='left',maxW=0){
   return lines.length*lh;
 }
 function nestVH(){const rows=tagRows(st.strips);return Math.max(256,rows.length?RW[rows.length-1][1]+20:256)}
-function drawNestC(c,x,y,w,R){
-  const k=w/400,vh=nestVH();
+function drawNestC(c,x,y,w,R,noTags){
+  const k=w/400,vh=noTags?256:nestVH();
   const oc=document.createElement('canvas');oc.width=Math.ceil(w*SC);oc.height=Math.ceil(vh*k*SC);
   const o=oc.getContext('2d');o.scale(k*SC,k*SC);
   /* foto do ninho com as bordas esfumadas (igual à máscara do SVG) */
@@ -211,7 +212,7 @@ function drawNestC(c,x,y,w,R){
   o.strokeStyle='#ffe39a';o.lineWidth=3.5;o.lineCap='round';o.setLineDash([2,8]);
   st.reach.forEach(i=>{const [ex,ey]=EGG[i];o.beginPath();o.moveTo(IX,IY);o.lineTo(ex,ey);o.stroke()});
   o.setLineDash([]);
-  tagRows(st.strips).forEach((rw,ri)=>{const tot=rw.reduce((a,b)=>a+b.w,0)+(rw.length-1)*6;let tx=200-tot/2;rw.forEach(tg=>{
+  if(!noTags)tagRows(st.strips).forEach((rw,ri)=>{const tot=rw.reduce((a,b)=>a+b.w,0)+(rw.length-1)*6;let tx=200-tot/2;rw.forEach(tg=>{
     o.save();o.translate(tx+tg.w/2,RW[ri][1]);o.rotate((((tg.i*37)%9)-4)*Math.PI/180);
     rr(o,-tg.w/2+2,-13,tg.w,30,3);o.fillStyle='rgba(0,0,0,.4)';o.fill();
     rr(o,-tg.w/2,-16,tg.w,30,3);o.fillStyle='#f7eed6';o.fill();o.strokeStyle='#cdb98d';o.lineWidth=1;o.stroke();
@@ -327,12 +328,15 @@ function pdfFrom(jpg,iw,ih,cssH,links){
   put(`trailer\n<< /Size ${n} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(chunks,{type:'application/pdf'});
 }
-async function makePdf(){
+async function loadRes(){
   if(document.fonts)await Promise.all(['700 44px "Playfair Display"','italic 600 22px Lora','italic 700 16px Lora','500 18px Nunito','600 18px Nunito','700 18px Nunito','800 16px Nunito'].map(f=>document.fonts.load(f).catch(()=>{})));
   const ks=[...KEYS,'i'];
   const [logo,ninho,...ov]=await Promise.all(['/logo-bt-areia.webp',NIMG,...ks.map(k=>SPR[k].d)].map(loadImg));
   const im={};ks.forEach((k,i)=>im[k]=ov[i]);
-  const R={logo,ninho,im},meas={};
+  return {logo,ninho,im};
+}
+async function makePdf(){
+  const R=await loadRes(),meas={};
   const first=compose(document.createElement('canvas').getContext('2d'),0,meas,R); /* 1ª passada: só mede */
   const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=first.h*SC;
   const c=cv.getContext('2d');c.scale(SC,SC);
@@ -355,6 +359,101 @@ $('#pdf').onclick=async()=>{
 $('#del').onclick=()=>$('#modal').classList.add('on');
 $('#mNo').onclick=()=>$('#modal').classList.remove('on');
 $('#mYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st=fresh();$('#modal').classList.remove('on');$('#temp').checked=false;show(0);toast('Seu ninho foi apagado')};
+
+/* ---------- Retribuir: convite depois que o Indez entra no ninho ----------
+   Aparece sozinho uma única vez, 2,5 s depois que a pessoa coloca o Indez no ninho
+   (o momento em que ela acabou de receber o valor). Depois fica sempre disponível
+   pelo cartão "Este ninho foi um presente" na tela final. Nada do que a pessoa escreveu
+   sai do aparelho: a imagem dos stories leva só o ninho e os ovos, sem os textos. */
+const GKEY='ninho-indez-retribuir';
+const IG='@elianesimoescruz';
+const pageUrl=()=>location.origin+'/meuninho2027';
+const legenda=()=>`Montei o meu ninho para 2027 🪺 e escolhi o meu Indez: uma ação para as próximas 24 horas. É gratuito e leva uns 20 minutos. Faça o seu: ${pageUrl()} · com ${IG}`;
+const convite=()=>`Fiz um exercício que mexeu comigo: montei o meu ninho para 2027 e escolhi uma ação para as próximas 24 horas. É gratuito, da Eli (IndezTerapia). Faz o seu: ${pageUrl()}`;
+const msgEli='Oi, Eli! Fiz o Meu Ninho para 2027. O que mais mexeu comigo foi: ';
+let giveBack=null,storyP=null,giveT=0;
+function vistoGive(){try{return (st.temp?sessionStorage:localStorage).getItem(GKEY)==='1'}catch(e){return false}}
+function marcaGive(){try{(st.temp?sessionStorage:localStorage).setItem(GKEY,'1')}catch(e){}}
+function giveLater(){clearTimeout(giveT);if(vistoGive())return;giveT=setTimeout(()=>{if(st.s===5&&!document.body.classList.contains('guia'))openGive()},2500)}
+function openGive(){
+  clearTimeout(giveT);marcaGive();
+  giveBack=document.activeElement;
+  storyP=storyImg().catch(()=>null); /* prepara a imagem já, para o compartilhar abrir na hora do toque */
+  $('#give').classList.add('on');document.body.classList.add('travado');
+  setTimeout(()=>$('#giveT').focus({preventScroll:true}),60);
+}
+function closeGive(){
+  $('#give').classList.remove('on');document.body.classList.remove('travado');
+  /* o foco volta para onde estava; se aquele botão sumiu (troca de etapa), vai para o cartão "Quero retribuir" */
+  const alvo=giveBack&&giveBack.offsetParent?giveBack:$('#abrirGive');if(alvo&&alvo.offsetParent)alvo.focus({preventScroll:true});
+}
+/* foco preso dentro da janela enquanto ela está aberta */
+$('#give').addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const f=[...$('#give').querySelectorAll('button,a[href]')].filter(x=>x.offsetParent);
+  if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||document.activeElement===$('#giveT'))){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+$('#give').onclick=e=>{if(e.target.id==='give')closeGive()};
+$('#giveNo').onclick=closeGive;
+$('#abrirGive').onclick=openGive;
+/* imagem vertical para os stories (1080 x 1920): ninho, ovos coloridos e o Indez, sem os textos da pessoa */
+async function storyImg(){
+  const R=await loadRes(),W=540,H=960;
+  const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;
+  const c=cv.getContext('2d');c.scale(SC,SC);
+  paintBg(c,W,H);
+  const lh=40,lw=lh*R.logo.naturalWidth/R.logo.naturalHeight;
+  c.globalAlpha=.95;c.drawImage(R.logo,(W-lw)/2,100,lw,lh);c.globalAlpha=1;
+  txt(c,'IndezTerapia · Eliane Simões Cruz','italic 600 22px Lora, Georgia, serif',STRAW,W/2,168,'center');
+  c.font='700 46px "Playfair Display", Georgia, serif';
+  [['Montei o meu ninho',212],['para 2027',264]].forEach(([t,yy])=>{const tw=c.measureText(t).width;txt(c,t,c.font,metal(c,(W-tw)/2,yy-24,tw,48),W/2,yy,'center')});
+  drawNestC(c,30,300,480,R,true);
+  const nf=st.eggs.filter(e=>e.w).length;
+  txt(c,`${nf} ${nf===1?'desejo chocando':'desejos chocando'} e 1 Indez:`,'italic 600 24px Lora, Georgia, serif','#fbe3a2',W/2,646,'center');
+  txt(c,'uma ação para as próximas 24 horas.','italic 600 24px Lora, Georgia, serif','#fbe3a2',W/2,678,'center');
+  rr(c,W/2-170,712,340,52,26);c.fillStyle=metal(c,W/2-170,712,340,52);c.fill();
+  txt(c,'Faça o seu também','800 22px Nunito, sans-serif','#2a1906',W/2,739,'center');
+  txt(c,location.host+'/meuninho2027','600 18px Nunito, sans-serif',SOFT,W/2,792,'center');
+  txt(c,IG,'800 20px Nunito, sans-serif',STRAW,W/2,822,'center');
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
+  if(!blob)throw new Error('canvas');
+  return new File([blob],'meu-ninho-2027-stories.png',{type:'image/png'});
+}
+function baixar(blob,nome){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function copiar(t,ok){try{await navigator.clipboard.writeText(t);toast(ok);return true}catch(e){return false}}
+$('#gStory').onclick=async()=>{
+  const b=$('#gStory');if(b.disabled)return;const old=b.textContent;b.disabled=true;b.textContent='Preparando a imagem…';
+  try{
+    const f=(await storyP)||(await (storyP=storyImg()));
+    let foi=false;
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f]});foi=true}catch(e){if(e&&e.name==='AbortError'){return}}
+    }
+    if(!foi)baixar(f,f.name);
+    toast(`No story, use a figurinha de menção e marque ${IG}`);
+  }catch(e){toast('Não deu para criar a imagem. Tire um print do seu ninho.')}
+  finally{b.disabled=false;b.textContent=old}
+};
+$('#gLeg').onclick=async()=>{if(!await copiar(legenda(),'Legenda copiada. Cole no seu story ou post.'))toast('Não deu para copiar. Escreva '+IG+' no seu story.')};
+$('#gIndica').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:'Meu Ninho para 2027',text:convite()});return}catch(e){if(e&&e.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(convite()),'_blank','noopener');
+};
+$('#gEli').href='https://wa.me/13214294517?text='+encodeURIComponent(msgEli);
+
+/* ---------- Reler a história ----------
+   A história aparece só na etapa 1. Da etapa 2 em diante, o botão "Reler a história do Indez"
+   (logo abaixo do topo) abre o mesmo texto numa janela, sem sair do exercício nem perder nada.
+   O texto é copiado do próprio HTML fixo da etapa 1, então existe num lugar só. */
+$('#histTxt').innerHTML=$('section[data-s="1"] .story').innerHTML;
+let histBack=null;
+function openHist(){histBack=document.activeElement;$('#hist').scrollTop=0;$('#hist .gbox').scrollTop=0;$('#hist').classList.add('on');document.body.classList.add('travado');setTimeout(()=>$('#histT').focus({preventScroll:true}),60)}
+function closeHist(){$('#hist').classList.remove('on');document.body.classList.remove('travado');const a=histBack&&histBack.offsetParent?histBack:$('#reler');if(a&&a.offsetParent)a.focus({preventScroll:true})}
+$('#reler').onclick=openHist;$('#histOk').onclick=closeHist;
+$('#hist').onclick=e=>{if(e.target.id==='hist')closeHist()};
+$('#hist').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('#histOk').focus()}});
 
 /* ---------- modo facilitadora ---------- */
 const G=[
@@ -384,7 +483,7 @@ $('#sair').onclick=()=>{location.hash='';route()};
 addEventListener('hashchange',route);
 addEventListener('popstate',e=>{if(location.hash==='#guia')return;const s=e.state&&e.state.s;if(Number.isInteger(s))show(s,'pop')});
 /* Esc fecha a janela do ovo e a confirmação */
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').classList.remove('on');$('#modal').classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#hist').classList.contains('on')){closeHist();return}if($('#give').classList.contains('on')){closeGive();return}$('#sheet').classList.remove('on');$('#modal').classList.remove('on')}});
 $('#shNo').onclick=()=>$('#sheet').classList.remove('on');
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 route();show(st.s||0,'init');

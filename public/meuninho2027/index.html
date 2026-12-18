@@ -103,6 +103,32 @@ body.guia main{display:none}body.guia #guia{display:block}
 .rodape .soc svg{width:14px;height:14px;opacity:.8;flex:none}
 .rodape .soc:hover,.rodape .soc:focus-visible{color:var(--straw);text-decoration:underline}
 .rodape .soc:focus-visible{outline:3px solid #fff1c4;outline-offset:2px;border-radius:6px}
+ .presente{margin:22px 0 8px;padding:18px 18px 10px;border-radius:22px;border:1.5px solid var(--line);background:radial-gradient(90% 80% at 50% 0%,rgba(255,214,120,.14),transparent 70%),#211609;text-align:center}
+.presente .hand{font-size:24px;color:#fbe3a2;margin:0 0 4px}
+.presente p{font-size:18px;color:var(--soft);margin:0 0 6px}
+#give,#hist{position:fixed;inset:0;z-index:11;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72);padding:12px}
+#give.on,#hist.on{display:flex;animation:in .35s ease}
+body.travado{overflow:hidden}
+.gbox{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 24px);max-height:calc(100vh - 24px);overflow-y:auto;background:radial-gradient(90% 40% at 50% 0%,rgba(255,214,120,.2),transparent 70%),linear-gradient(170deg,#33230f,#1a1108);border:1.5px solid #e9c46a;border-radius:26px;padding:22px 20px max(18px,env(safe-area-inset-bottom,0px));box-shadow:0 20px 60px #000c}
+@media(min-height:760px) and (min-width:600px){#give,#hist{align-items:center}}
+.gbox h2{margin:.1em 0 .35em;font-size:clamp(30px,8vw,40px)}
+.gbox h2:focus{outline:none}
+.gbox p{font-size:18px;line-height:1.5;margin:0 0 10px}
+.gbox b{color:#fbe3a2}
+.geye{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;color:var(--straw);margin:0!important}
+.gsub{font-weight:800;color:var(--hi)}
+.gopt{border-top:1px solid var(--line);padding:14px 0 6px}
+.gopt h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;color:#f3d48a;margin:0 0 6px;font-weight:700}
+.gopt p{color:var(--soft)}
+.gopt button.small{width:100%}
+a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
+a.btn:focus-visible{outline:3px solid #fff1c4;outline-offset:2px}
+.reler{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:44px;margin:0 0 10px;padding:8px 16px;font:700 16px/1.2 Nunito,sans-serif;color:var(--straw);background:rgba(255,214,120,.08);border:1px solid var(--line);border-radius:999px;box-shadow:none}
+.reler[hidden]{display:none}
+.reler svg{width:18px;height:18px;flex:none}
+.reler:hover{background:rgba(255,214,120,.16)}
+#hist .story p{font-size:20px}
+#hist .gbox{max-width:600px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 main{padding-bottom:40px}
 body.guia .rodape{max-width:none}
@@ -115,6 +141,7 @@ body.guia .rodape{max-width:none}
 <main>
   <div class="marca"><img src="/logo-bt-areia.webp" alt="Better Together Systemic" width="128" height="46"></div>
   <div class="top"><span class="hand" style="font-size:22px;color:var(--straw)">IndezTerapia · Eliane Simões Cruz</span><div class="dots" id="dots"></div></div>
+  <button class="reler" id="reler" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10.3 5.3 7.9 4.6 4 4.6v13.2c3.9 0 6.3.7 8 1.9 1.7-1.2 4.1-1.9 8-1.9V4.6c-3.9 0-6.3.7-8 1.9zm0 0v13.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Reler a história do Indez</button>
 
   <!-- 0 -->
   <section class="step on" data-s="0">
@@ -167,8 +194,8 @@ body.guia .rodape{max-width:none}
   <!-- 3 -->
   <section class="step" data-s="3">
     <h2>Os seis ovos</h2>
-    <p>Toque em cada ovo e escreva um desejo para essa área. Cada ovo preenchido ganha cor no seu ninho.</p>
-    <svg class="nest" id="nest3" viewBox="0 0 400 290" role="img" aria-label="Seu ninho com os ovos pintados"></svg>
+    <p>Toque em cada ovo e escreva um desejo para essa área. Cada ovo preenchido se torna um movimento de vida: é nele que você vai chocar aquilo que tanto deseja.</p>
+    <svg class="nest" id="nest3" viewBox="0 0 400 290" role="img" aria-label="Seu ninho com os ovos que você está chocando"></svg>
     <p class="count" id="cnt3" aria-live="polite"></p>
     <div class="eggs" id="eggs"></div>
     <button data-next>Escolher o meu Indez</button>
@@ -206,6 +233,11 @@ body.guia .rodape{max-width:none}
       <button id="pdf">Baixar PDF</button>
     </div>
     <button class="alt" data-go="2">Editar</button>
+    <div class="presente">
+      <p class="hand">Este ninho foi um presente.</p>
+      <p>Se ele fez sentido para você, ajude esse presente a chegar em mais pessoas.</p>
+      <button id="abrirGive">Quero retribuir</button>
+    </div>
     <button class="alt small" id="del" style="width:100%">Apagar meu ninho</button>
   </section>
 </main>
@@ -221,6 +253,44 @@ body.guia .rodape{max-width:none}
 </div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Apagar o ninho"><div class="card"><p style="font-size:22px;font-weight:800">Apagar todo o seu ninho deste aparelho?</p><div class="row"><button id="mYes" style="background:var(--terra);color:#fff">Apagar</button><button class="alt" id="mNo">Voltar</button></div></div></div>
+<div id="give" role="dialog" aria-modal="true" aria-labelledby="giveT" aria-describedby="giveD">
+  <div class="gbox">
+    <p class="geye">Antes de ir…</p>
+    <h2 id="giveT" tabindex="-1">Seu Indez está no ninho.</h2>
+    <div id="giveD">
+      <p>Lembra da galinha? Ela vê o indez, reconhece o lugar seguro e volta. As outras seguem o mesmo caminho.</p>
+      <p>Este material chegou até você de presente. <b>Se ele tocou você, você pode ser o indez de alguém.</b></p>
+      <p class="gsub">Escolha um gesto. Leva menos de um minuto:</p>
+    </div>
+    <div class="gopt">
+      <h3><span aria-hidden="true">1.</span> Mostre o seu ninho nos stories</h3>
+      <p>Criamos uma imagem com o seu ninho e os seus ovos, sem os seus textos. No story, use a figurinha de menção e marque <b>@elianesimoescruz</b>: eu vejo e respondo.</p>
+      <button id="gStory">Criar imagem para os stories</button>
+      <button class="alt small" id="gLeg">Copiar legenda pronta</button>
+    </div>
+    <div class="gopt">
+      <h3><span aria-hidden="true">2.</span> Indique para alguém</h3>
+      <p>Pense numa pessoa que precisa organizar o 2027 dela. Mande o exercício agora, enquanto você lembra.</p>
+      <button id="gIndica">Enviar o exercício para alguém</button>
+    </div>
+    <div class="gopt">
+      <h3><span aria-hidden="true">3.</span> Conte para a Eli como foi</h3>
+      <p>O que veio à tona? Uma frase já me ajuda a continuar criando materiais assim.</p>
+      <a class="btn" id="gEli" href="https://wa.me/13214294517" target="_blank" rel="noopener noreferrer">Mandar mensagem para a Eli<span class="sr"> no WhatsApp (abre em nova aba)</span></a>
+    </div>
+    <p class="note">O que você escreveu continua só no seu celular. Você decide o que mostrar.</p>
+    <button class="alt" id="giveNo">Agora não</button>
+  </div>
+</div>
+<div id="hist" role="dialog" aria-modal="true" aria-labelledby="histT">
+  <div class="gbox">
+    <p class="geye">A história por trás do seu ninho</p>
+    <h2 id="histT" tabindex="-1">Como nasceu o Indez</h2>
+    <div class="story" id="histTxt"></div>
+    <p class="note">Tudo o que você já escreveu continua guardado. É só voltar.</p>
+    <button id="histOk">Voltar ao meu ninho</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <section id="guia">
