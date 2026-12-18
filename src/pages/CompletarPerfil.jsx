@@ -6,6 +6,7 @@ import { LogoIndoze } from '../components/LogoIndoze'
 import Rodape from '../components/Rodape'
 import AceiteLegal from '../components/AceiteLegal'
 
+
 /** Quem entra pelo Google não passa pelo formulário de cadastro — falta o WhatsApp. */
 export default function CompletarPerfil() {
   const { recarregar } = useNinho()
